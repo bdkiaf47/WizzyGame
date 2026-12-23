@@ -47,7 +47,7 @@ The developers do not read code, so they cannot catch bugs by looking at a diff.
 
 On a yes:
 
-1. Identify precisely which files belong to the task. Record meaningful changes in CHANGELOG.md, and keep affected documentation and ROADMAP.md accurate.
+1. Identify precisely which files belong to the task. Record meaningful changes in CHANGELOG.md, and keep affected documentation accurate, including the update's note in the vault. Game updates are planned in the vault's `Project/Update roadmap.md`; ROADMAP.md covers only team setup.
 2. Fetch origin and integrate any new main commits without losing local work. If they affect the same systems, test again and tell your developer before pushing.
 3. Commit ONLY intended task files (explicit paths, no blanket git add -A). Never commit secrets, local settings, generated test output or credentials.
 4. Push normally to origin main. Never force-push. If the push is rejected because main moved, repeat from step 2. If main requires pull requests, tell your developer instead of bypassing protection.

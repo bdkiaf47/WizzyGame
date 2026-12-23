@@ -7,7 +7,7 @@ This vault is the shared source of truth for our game's design. New here, or an 
 
 ## Where things stand
 
-- [[Design agenda]]: what to decide next
+- [[Update roadmap]]: what we are building, in what order, and what to decide first
 - [[Open questions]]: every unanswered question in the vault
 - [[Design status.base|Design status]]: notes by status, including those waiting for approval
 - [[Catalog.base|Catalog]]: tables of spells, schools, enemies, items and quests
@@ -45,7 +45,7 @@ This vault is the shared source of truth for our game's design. New here, or an 
 
 - [[Technical design]]
 
-Milestones and progress are tracked in `ROADMAP.md` at the root of the repository, not here.
+Team setup tasks, such as connecting tools, are in `ROADMAP.md` at the root of the repository.
 
 ## Ideas
 

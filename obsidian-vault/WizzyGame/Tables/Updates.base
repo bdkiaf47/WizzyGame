@@ -1,0 +1,16 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - 'update != null'
+views:
+  - type: table
+    name: Updates
+    order:
+      - update
+      - file.name
+      - goal
+      - size
+      - status
+    sort:
+      - property: update
+        direction: ASC

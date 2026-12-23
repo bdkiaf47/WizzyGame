@@ -1,5 +1,8 @@
 ---
 type: design
+update: 1
+goal: "Find out whether a fight is fun, alone and with a friend"
+size: Medium
 status: proposed
 approved_by: []
 related:
@@ -7,11 +10,15 @@ related:
   - "[[Spells]]"
   - "[[Decks]]"
   - "[[Enemies and bosses]]"
-implemented_in: []
+implemented_in:
+  - src/ReplicatedStorage/Shared/FightData.luau
+  - src/ServerScriptService/Fights
+  - src/ServerScriptService/Main.server.luau
+  - src/StarterPlayer/StarterPlayerScripts/Fight
 ---
 # First playable version
 
-Also called "Update 1".
+Also called "Update 1" on the [[Update roadmap]]. Built and playable.
 
 ## Purpose
 

@@ -38,7 +38,7 @@ Anything under an "Open questions" heading is undecided, even in an approved not
 | `World` | Places, characters and story |
 | `Presentation` | Art, effects, audio and interface |
 | `Technical` | How approved designs are built in Roblox |
-| `Project` | Agenda, open questions and glossary |
+| `Project` | Update roadmap, open questions and glossary |
 | `Tables` | Live tables built from note properties |
 | `Templates` | Starting points for new notes |
 
@@ -63,6 +63,10 @@ Write each fact in one place and link to it from everywhere else. If a spell app
 5. Tick off any open question it answers and link the answer: `- [x] The question → [[The answer]]`.
 
 [[Design status.base#Waiting for approval|Waiting for approval]] shows notes that one of us has approved and the other has not.
+
+## Planning updates
+
+The [[Update roadmap]] sets the order we build in, and each update has a note in `Project/Updates`. An update's note says what is included and links to the designs. The rules themselves stay in the notes for their area, so an update never repeats them.
 
 ## Changing something already approved
 
