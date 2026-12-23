@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Built the first playable version: a test area, one enemy type, two test spell sets, and turn-based fights for one or two players. Added tests for the fight rules.
 - Code now goes straight to main instead of through pull requests. Claude reviews and tests it, the developer tries it in Studio, and Claude pushes after a yes.
 - Shortened the README to setup and the daily routine.
 - Added the Obsidian design vault as the source of truth for game design, replacing the planned DESIGN.md. Updated the agent rules, status script, tests and docs to match.

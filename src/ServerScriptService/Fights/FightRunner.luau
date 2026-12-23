@@ -1,0 +1,403 @@
+-- Runs fights in the world: who joins, where they stand, timing, and telling players what happened.
+-- FightRules decides every result. Players only send requests, which are checked here and in FightRules.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Data = require(ReplicatedStorage.Shared.FightData)
+local Rules = require(script.Parent.FightRules)
+local TestArea = require(script.Parent.TestArea)
+local FighterView = require(script.Parent.FighterView)
+
+local START_DISTANCE = 16 -- stepping onto the stone circle starts a fight
+local JOIN_DISTANCE = 19 -- walk this close to join one
+local FORGET_DISTANCE = 23 -- walk this far to cancel joining, or to fight again after winning
+local RESPAWN_SECONDS = 8
+local IMPACT_SECONDS = 0.7 -- SpellEffects uses the same moment for impacts
+local AFTER_IMPACT_SECONDS = 0.9
+local CAST_ANIMATION = "rbxassetid://507770453" -- Roblox's built-in point emote
+
+local Runner = {}
+local random = Random.new()
+local spots = {}
+local chosenSet = {} -- player -> spell set name
+local spotOf = {} -- player -> the spot where they are fighting
+local queuedAt = {} -- player -> the spot they are about to join
+local waitUntilAway = {} -- player -> the spot they must leave before fighting there again
+local remotes
+
+local function idOf(player)
+	return `player{player.UserId}`
+end
+
+local function bodyOf(player)
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if humanoid and root and humanoid.Health > 0 and character.Parent then
+		return character, humanoid, root
+	end
+	return nil
+end
+
+local function distanceTo(player, spot)
+	local _, _, root = bodyOf(player)
+	if not root then
+		return math.huge
+	end
+	return ((root.Position - spot.home) * Vector3.new(1, 0, 1)).Magnitude
+end
+
+local function slotPosition(spot, slot, side)
+	return spot.home + Vector3.new(if slot == 1 then -4 else 4, 0, side * 9)
+end
+
+local function sendState(spot, extra)
+	-- While a round plays out, show only what has visibly happened so far.
+	local view = if spot.phase == "resolving" then spot.shownView else Rules.view(spot.fight)
+	for player in spot.players do
+		local id = idOf(player)
+		local state = { phase = spot.phase, view = view, you = id, center = spot.home, endsAt = spot.endsAt, hand = {} }
+		for _, fighter in spot.fight.players do
+			if fighter.id == id then
+				state.hand = fighter.hand
+				state.chosen = fighter.choice ~= nil
+			end
+		end
+		for key, value in extra or {} do
+			state[key] = value
+		end
+		remotes.FightState:FireClient(player, state)
+	end
+end
+
+local function showFighters(spot, view)
+	spot.shownView = view
+	for _, list in { view.players, view.enemies } do
+		for _, fighter in list do
+			local model = spot.models[fighter.id]
+			if model and fighter.out and string.sub(fighter.id, 1, 5) == "enemy" then
+				FighterView.clear(model)
+				model:Destroy()
+				spot.models[fighter.id] = nil
+			elseif model then
+				FighterView.update(model, fighter)
+			end
+		end
+	end
+end
+
+local function release(player, toStart)
+	local character = player.Character
+	FighterView.clear(character)
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if root then
+		if toStart then
+			character:PivotTo(TestArea.Start + Vector3.new(random:NextNumber(-4, 4), 0, 0))
+		end
+		root.Anchored = false
+	end
+end
+
+local function removeFromFight(player, message)
+	local spot = spotOf[player]
+	if not spot then
+		return
+	end
+	local id = idOf(player)
+	spotOf[player] = nil
+	spot.players[player] = nil
+	spot.models[id] = nil
+	Rules.removePlayer(spot.fight, id)
+	release(player, true)
+	if player.Parent then
+		remotes.FightState:FireClient(player, { phase = "free", message = message })
+	end
+	sendState(spot)
+end
+
+local function walkIntoPlace(spot, player, slot)
+	local character, humanoid, root = bodyOf(player)
+	if not character then
+		return
+	end
+	local ground = slotPosition(spot, slot, 1)
+	humanoid:MoveTo(ground)
+	local giveUp = os.clock() + 1.5
+	while os.clock() < giveUp and root.Parent and ((root.Position - ground) * Vector3.new(1, 0, 1)).Magnitude > 1.5 do
+		task.wait(0.1)
+	end
+	if spotOf[player] ~= spot or not bodyOf(player) then
+		return
+	end
+	humanoid:MoveTo(root.Position)
+	root.Anchored = true
+	character:PivotTo(CFrame.new(ground + Vector3.new(0, humanoid.HipHeight + root.Size.Y / 2, 0)))
+end
+
+local function addEnemy(spot)
+	spot.enemyCount += 1
+	local id = `enemy{spot.enemyCount}`
+	local slot = if spot.enemyCount % 2 == 1 then 1 else 2
+	local position = slotPosition(spot, slot, -1)
+	local model = spot.idleModel or TestArea.newEnemy(position)
+	spot.idleModel = nil
+	model:PivotTo(TestArea.enemyCFrame(position))
+	spot.models[id] = model
+	Rules.addEnemy(spot.fight, id)
+end
+
+local function admit(spot, player)
+	local slot = 1
+	for _, taken in spot.players do
+		if taken == 1 then
+			slot = 2
+		end
+	end
+	spotOf[player] = spot
+	queuedAt[player] = nil
+	spot.players[player] = slot
+	spot.models[idOf(player)] = player.Character
+	Rules.addPlayer(spot.fight, idOf(player), player.DisplayName, chosenSet[player])
+	local enemies = 0
+	for _, enemy in spot.fight.enemies do
+		enemies += if enemy.out then 0 else 1
+	end
+	if enemies < #spot.fight.players then
+		addEnemy(spot)
+	end
+	sendState(spot)
+	walkIntoPlace(spot, player, slot)
+	showFighters(spot, Rules.view(spot.fight))
+end
+
+local function admitQueued(spot)
+	for player, queuedSpot in table.clone(queuedAt) do
+		if queuedSpot == spot and #spot.fight.players < Data.MaxPlayers then
+			if player.Parent and distanceTo(player, spot) < FORGET_DISTANCE then
+				admit(spot, player)
+			else
+				queuedAt[player] = nil
+			end
+		end
+	end
+end
+
+local function playCastAnimation(model)
+	local humanoid = model and model:FindFirstChildOfClass("Humanoid")
+	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
+	if animator and humanoid.RigType == Enum.HumanoidRigType.R15 then
+		local animation = Instance.new("Animation")
+		animation.AnimationId = CAST_ANIMATION
+		local track = animator:LoadAnimation(animation)
+		track.Priority = Enum.AnimationPriority.Action
+		track.Looped = false
+		track:Play()
+		task.delay(1.4, function()
+			track:Stop()
+			track:Destroy()
+		end)
+	end
+end
+
+local function showEvent(spot, event)
+	local caster = spot.models[event.by]
+	local targets = {}
+	for _, hit in event.hits do
+		table.insert(targets, { model = spot.models[hit.id], damage = hit.damage, heal = hit.heal })
+	end
+	playCastAnimation(caster)
+	remotes.FightEffect:FireAllClients({ spell = event.spell, caster = caster, targets = targets })
+	local names = {}
+	for _, list in { event.view.players, event.view.enemies } do
+		for _, fighter in list do
+			names[fighter.id] = fighter.name
+		end
+	end
+	local spell = Data.Spells[event.spell]
+	local action = if spell then `casts {spell.name}` elseif event.spell == "BurnTick" then "is burning" elseif event.spell == "HeavyHit" then "lands a heavy hit" else "attacks"
+	local message = { message = `{names[event.by] or "Someone"} {action}` }
+	sendState(spot, message)
+	task.wait(IMPACT_SECONDS)
+	showFighters(spot, event.view)
+	sendState(spot, message)
+	task.wait(AFTER_IMPACT_SECONDS)
+end
+
+local function fight(spot, firstPlayer)
+	admit(spot, firstPlayer)
+	while true do
+		admitQueued(spot)
+		if #spot.fight.players == 0 then
+			return "left"
+		end
+		Rules.startRound(spot.fight)
+		spot.phase = "choosing"
+		spot.endsAt = workspace:GetServerTimeNow() + Data.ChooseSeconds
+		showFighters(spot, Rules.view(spot.fight))
+		sendState(spot)
+		while workspace:GetServerTimeNow() < spot.endsAt and not Rules.everyoneChose(spot.fight) do
+			task.wait(0.1)
+		end
+		spot.phase = "resolving"
+		if #spot.fight.players == 0 then
+			return "left"
+		end
+		for _, event in Rules.playRound(spot.fight) do
+			if next(spot.players) == nil then
+				return "left"
+			end
+			showEvent(spot, event)
+		end
+		if #spot.fight.players == 0 then
+			return "left"
+		end
+		local result = Rules.result(spot.fight)
+		if result then
+			return result
+		end
+	end
+end
+
+local function resetSpot(spot, wait)
+	for id, model in spot.models do
+		if string.sub(id, 1, 5) == "enemy" then
+			FighterView.clear(model)
+			model:Destroy()
+		end
+	end
+	if spot.idleModel then
+		spot.idleModel:Destroy()
+	end
+	spot.models, spot.players, spot.idleModel, spot.enemyCount = {}, {}, nil, 0
+	task.wait(wait)
+	spot.idleModel = TestArea.newEnemy(spot.home)
+	spot.busy = false
+end
+
+local function startFight(spot, player)
+	spot.busy = true
+	spot.phase = "moving"
+	spot.fight = Rules.new(function(n)
+		return random:NextInteger(1, n)
+	end)
+	local ok, result = xpcall(fight, debug.traceback, spot, player)
+	if not ok then
+		warn("Fight stopped by an error: " .. result)
+	end
+	spot.phase = "over"
+	if ok and result ~= "left" then
+		sendState(spot, { result = result })
+		task.wait(2.5)
+	end
+	for participant in table.clone(spot.players) do
+		spotOf[participant] = nil
+		if result == "won" then
+			waitUntilAway[participant] = spot
+		end
+		release(participant, result ~= "won")
+		remotes.FightState:FireClient(participant, { phase = "free" })
+	end
+	for queued, queuedSpot in table.clone(queuedAt) do
+		if queuedSpot == spot then
+			queuedAt[queued] = nil
+			remotes.FightState:FireClient(queued, { phase = "free" })
+		end
+	end
+	resetSpot(spot, if result == "won" then RESPAWN_SECONDS else 1)
+end
+
+local function lookForFights()
+	for _, player in Players:GetPlayers() do
+		if not chosenSet[player] or spotOf[player] or not bodyOf(player) then
+			continue
+		end
+		for _, spot in spots do
+			local distance = distanceTo(player, spot)
+			if waitUntilAway[player] == spot then
+				if distance > FORGET_DISTANCE then
+					waitUntilAway[player] = nil
+				end
+			elseif queuedAt[player] == spot then
+				if distance > FORGET_DISTANCE then
+					queuedAt[player] = nil
+					remotes.FightState:FireClient(player, { phase = "free" })
+				end
+			elseif not spot.busy and distance < START_DISTANCE then
+				task.spawn(startFight, spot, player)
+				break
+			elseif spot.busy and (spot.phase == "choosing" or spot.phase == "resolving") and distance < JOIN_DISTANCE and #spot.fight.players < Data.MaxPlayers then
+				queuedAt[player] = spot
+				remotes.FightState:FireClient(player, { phase = "free", message = "You will join at the start of the next round" })
+				break
+			end
+		end
+	end
+end
+
+local function onAction(player, action, cardId, targetId)
+	local spot = spotOf[player]
+	if action == "set" then
+		if not spot and not queuedAt[player] and type(cardId) == "string" and Data.Sets[cardId] then
+			chosenSet[player] = cardId
+			remotes.FightState:FireClient(player, { phase = "free", set = cardId })
+		end
+		return
+	end
+	if not spot or spot.phase ~= "choosing" then
+		return
+	end
+	local id = idOf(player)
+	if action == "cast" and type(cardId) == "number" and (targetId == nil or type(targetId) == "string") then
+		Rules.cast(spot.fight, id, cardId, targetId)
+	elseif action == "discard" and type(cardId) == "number" then
+		Rules.discard(spot.fight, id, cardId)
+	elseif action == "pass" then
+		Rules.pass(spot.fight, id)
+	elseif action == "leave" then
+		removeFromFight(player, "You left the fight")
+		return
+	else
+		return
+	end
+	sendState(spot)
+end
+
+function Runner.start(fightRemotes)
+	remotes = fightRemotes
+	TestArea.build()
+	for _, home in TestArea.EnemyHomes do
+		table.insert(spots, { home = home, models = {}, players = {}, enemyCount = 0, idleModel = TestArea.newEnemy(home) })
+	end
+
+	local function onPlayer(player)
+		local function onCharacter(character)
+			local humanoid = character:WaitForChild("Humanoid", 10)
+			if humanoid then
+				humanoid.Died:Once(function()
+					removeFromFight(player, "You left the fight")
+				end)
+			end
+		end
+		player.CharacterAdded:Connect(onCharacter)
+		if player.Character then
+			onCharacter(player.Character)
+		end
+	end
+	Players.PlayerAdded:Connect(onPlayer)
+	for _, player in Players:GetPlayers() do
+		task.spawn(onPlayer, player)
+	end
+	Players.PlayerRemoving:Connect(function(player)
+		removeFromFight(player)
+		chosenSet[player], queuedAt[player], waitUntilAway[player] = nil, nil, nil
+	end)
+	remotes.FightAction.OnServerEvent:Connect(onAction)
+
+	task.spawn(function()
+		while true do
+			lookForFights()
+			task.wait(0.2)
+		end
+	end)
+end
+
+return Runner

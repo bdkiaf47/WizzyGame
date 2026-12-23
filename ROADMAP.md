@@ -13,6 +13,13 @@ The general direction is approved in the design vault (`obsidian-vault/WizzyGame
 - [x] Agree on the general game direction and set up the design vault.
 - [ ] Agree on the first playable version (see the vault's Design agenda).
 
+## Milestone 1 — First playable version
+
+- [x] Test area, enemy, fight flow, cards, spells and effects.
+- [x] Automated tests of the rules and a simulated two-player test.
+- [ ] Both developers play it, alone and together.
+- [ ] Adjust the numbers and settle the open questions in the design note.
+
 ## Future work
 
 Add milestones only after requirements are agreed. Use GitHub issues to track owner, scope, dependencies, acceptance criteria, and testing.

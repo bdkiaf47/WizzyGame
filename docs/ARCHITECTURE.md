@@ -17,6 +17,15 @@ Files named Name.server.lua or .server.luau map to Script; Name.client.lua or .c
 
 Server owns authoritative player data, economy, transactions and validation. Client sends intent, not trusted rewards. Data migration, remote interfaces, and schema contracts must be documented once designed.
 
+## Fights
+
+- ReplicatedStorage/Shared/FightData: spells, spell sets, the enemy and all balance numbers.
+- ServerScriptService/Fights/FightRules: the rules only, with no world or timing. Tested by ServerStorage/UnitTest.
+- ServerScriptService/Fights/FightRunner: starting, joining, timing and cleanup. FighterView shows health and effects over heads. TestArea builds the placeholder scenery and enemies in code.
+- StarterPlayerScripts/Fight: the card screen, camera and spell effects. Clients only send requests through the FightAction remote; the server decides every result.
+
+Run the tests during Play, on the server: `require(game.ServerStorage.UnitTest.RunUnitTest)()`.
+
 ## Non-source assets
 
 Git tracks scripts and intentional technical manifests/docs. Studio MCP can create or inspect models, terrain, UI and properties; Git cannot reconstruct Studio-only edits by itself. For each material non-script edit, record its exact path, class, property/asset identifiers, creation/reproduction instructions, and who owns integration. Never assume all place content is versioned by this starter.
