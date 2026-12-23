@@ -1,0 +1,111 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+views:
+  - type: table
+    name: Spells
+    filters:
+      and:
+        - 'type == "spell"'
+    order:
+      - file.name
+      - status
+      - school
+      - role
+      - target
+      - cost
+      - effects
+      - acquired_from
+  - type: table
+    name: Schools
+    filters:
+      and:
+        - 'type == "school"'
+    order:
+      - file.name
+      - status
+      - role
+      - strong_against
+      - weak_against
+  - type: table
+    name: Status effects
+    filters:
+      and:
+        - 'type == "status effect"'
+    order:
+      - file.name
+      - status
+      - helps_or_harms
+      - duration
+      - stacking
+  - type: table
+    name: Enemies
+    filters:
+      and:
+        - 'type == "enemy"'
+    order:
+      - file.name
+      - status
+      - rank
+      - region
+      - school
+      - spells
+      - drops
+  - type: table
+    name: Items
+    filters:
+      and:
+        - 'type == "item"'
+    order:
+      - file.name
+      - status
+      - slot
+      - rarity
+      - school
+      - grants
+      - acquired_from
+  - type: table
+    name: Quests
+    filters:
+      and:
+        - 'type == "quest"'
+    order:
+      - file.name
+      - status
+      - quest_type
+      - region
+      - given_by
+      - rewards
+  - type: table
+    name: Regions
+    filters:
+      and:
+        - 'type == "region"'
+    order:
+      - file.name
+      - status
+      - world
+      - connects_to
+      - unlocked_by
+  - type: table
+    name: Dungeons
+    filters:
+      and:
+        - 'type == "dungeon"'
+    order:
+      - file.name
+      - status
+      - region
+      - group_size
+      - bosses
+      - rewards
+  - type: table
+    name: Characters
+    filters:
+      and:
+        - 'type == "character"'
+    order:
+      - file.name
+      - status
+      - region
+      - roles

@@ -1,0 +1,59 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - 'status != null'
+views:
+  - type: table
+    name: All notes
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - status
+      - approved_by
+  - type: table
+    name: Waiting for approval
+    filters:
+      and:
+        - 'approved_by.length == 1'
+        - 'status == "proposed" || status == "discussing"'
+    order:
+      - file.name
+      - type
+      - status
+      - approved_by
+  - type: table
+    name: Under discussion
+    filters:
+      and:
+        - 'status == "proposed" || status == "discussing"'
+    order:
+      - file.name
+      - type
+      - status
+      - file.mtime
+  - type: table
+    name: Authoritative
+    filters:
+      and:
+        - 'status == "approved" || status == "implemented"'
+        - 'type != "proposal"'
+        - 'type != "decision"'
+    order:
+      - file.name
+      - type
+      - status
+      - implemented_in
+  - type: table
+    name: Decisions
+    filters:
+      and:
+        - 'type == "decision"'
+    order:
+      - date
+      - file.name
+      - status
+      - affects
+      - replaces

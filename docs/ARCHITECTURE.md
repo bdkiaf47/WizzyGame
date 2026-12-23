@@ -1,0 +1,24 @@
+# Technical architecture (starter conventions)
+
+These are reversible development conventions, not approved gameplay design.
+
+## Repository structure
+
+- src/ReplicatedStorage: shared code and public configuration; no secrets or authoritative rewards.
+- src/ServerScriptService: server-authoritative services and scripts.
+- src/ServerStorage: server-only modules and scripts/assets intentionally managed here.
+- src/StarterPlayer/StarterPlayerScripts: per-player client controllers.
+- src/StarterPlayer/StarterCharacterScripts: per-character scripts.
+- src/StarterGui: UI-local scripts and modules; use Studio MCP to construct non-script UI instances.
+- src/Workspace: intentionally placed world scripts (not terrain or arbitrary models).
+- src/ReplicatedFirst: only explicitly needed loading scripts.
+
+Files named Name.server.lua or .server.luau map to Script; Name.client.lua or .client.luau maps to LocalScript; Name.lua or .luau maps to ModuleScript. Folder names are literal instance names. Script names strip the type suffix. No hidden file, unnamed source, dot-path name, or ambiguous duplicate may be deployed. For existing non-Folder containers such as ScreenGui/Model, inspect and reuse the exact existing instance; do not replace it with a Folder. If absent and a non-Folder is needed, create it using an explicitly documented instance specification first.
+
+Server owns authoritative player data, economy, transactions and validation. Client sends intent, not trusted rewards. Data migration, remote interfaces, and schema contracts must be documented once designed.
+
+## Non-source assets
+
+Git tracks scripts and intentional technical manifests/docs. Studio MCP can create or inspect models, terrain, UI and properties; Git cannot reconstruct Studio-only edits by itself. For each material non-script edit, record its exact path, class, property/asset identifiers, creation/reproduction instructions, and who owns integration. Never assume all place content is versioned by this starter.
+
+Use separate development places. Integration main is not production; publishing is a separate human-controlled action.
