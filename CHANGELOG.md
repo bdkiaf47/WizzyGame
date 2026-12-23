@@ -2,9 +2,10 @@
 
 ## Unreleased
 
+- Code now goes straight to main instead of through pull requests. Claude reviews and tests it, the developer tries it in Studio, and Claude pushes after a yes.
+- Shortened the README to setup and the daily routine.
 - Added the Obsidian design vault as the source of truth for game design, replacing the planned DESIGN.md. Updated the agent rules, status script, tests and docs to match.
-- Claude now owns PR creation and updates after each completed feature-branch push. Added GitHub CLI setup, PR workflow and a pull request template.
-
+- Added an optional pull request workflow, a pull request template and GitHub CLI setup.
 - Added the initial game-agnostic Git + Claude Code + Studio MCP collaboration workflow.
 - Added source-to-instance planning, fetch-before-prompt synchronization, and deployment safety guidance.
 - No gameplay code or approved game design included.

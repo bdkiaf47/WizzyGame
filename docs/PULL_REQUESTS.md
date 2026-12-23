@@ -1,12 +1,12 @@
-# Claude-owned pull request workflow
+# Optional pull request workflow
 
-Claude is responsible for opening or updating the PR automatically after each completed and successfully pushed development task. Do not wait for a developer to open a PR manually.
+Work normally goes straight to main, as described in AGENTS.md. Use this workflow only when a developer asks for a pull request, for example for a large or risky change. Claude then opens and updates it; the developer does not have to.
 
 ## One-time developer setup
 
 Install GitHub CLI: on Windows use `winget install --id GitHub.cli --exact` or https://cli.github.com/. Run `gh auth login`, then `gh auth status`. From the repository root, run `gh repo view` to verify access. Authenticate with the developer's own GitHub account, not shared tokens. See https://cli.github.com/manual/gh_auth_login.
 
-## After every completed task
+## Opening or updating a pull request
 
 1. Check `git status`, current branch, `git remote get-url origin` and latest approved main. Confirm that origin is the intended shared GitHub repo and that the branch is a feature branch, NOT main, and not a detached HEAD. Review commits and checks. Push normally (no force).
 2. Determine the verified OWNER/REPO from origin and the exact feature branch name. Search for an existing open PR for this head and base main:
@@ -30,7 +30,7 @@ Install GitHub CLI: on Windows use `winget install --id GitHub.cli --exact` or h
 
 ## Review and merge
 
-A PR is not a merge or a deployment. Opening or updating the PR is authorized as part of a completed implementation task. A separate reviewer or designated integration owner may ask Claude to review the diff, run relevant tests, and merge the exact approved PR once checks and required review conditions pass. Claude must not approve its own PR as a substitute for a required independent review, bypass branch protections, force-push, or merge/publish without authorization.
+A PR is not a merge or a deployment. A developer's request for a pull request authorizes opening and updating it. A separate reviewer or designated integration owner may ask Claude to review the diff, run relevant tests, and merge the exact approved PR once checks and required review conditions pass. Claude must not approve its own PR as a substitute for a required independent review, bypass branch protections, force-push, or merge/publish without authorization.
 
 If a PR has merge conflicts, report affected files, preserve work, and wait for clarification on ambiguous or conflicting decisions. On a subsequent fix, push to the existing feature branch and update its existing PR. Never create PRs for ordinary chat, read-only work, or incomplete work unless requested.
 
