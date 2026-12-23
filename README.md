@@ -24,9 +24,10 @@ If you both changed the same thing, Claude shows you both versions and asks whic
 ## First-time setup
 
 1. Install Git, [GitHub CLI](https://cli.github.com/), Python 3.10 or newer, Claude Code, Obsidian and Roblox Studio.
-2. Run `gh auth login` and sign in with your own GitHub account. You need to be a collaborator on this repository to push.
-3. Run `gh repo clone bdkiaf47/WizzyGame`.
-4. In Obsidian, choose **Open folder as vault** and select `obsidian-vault/WizzyGame`. Start at the Home note.
-5. To let Claude work in Roblox Studio, follow [Studio setup](docs/STUDIO_MCP.md).
+2. Run this command in a terminal to install github cli: winget install --id GitHub.cli
+3. Run `gh auth login` and sign in with your own GitHub account. You need to be a collaborator on this repository to push.
+4. Run `gh repo clone bdkiaf47/WizzyGame`.
+5. In Obsidian, choose **Open folder as vault** and select `obsidian-vault/WizzyGame`. Start at the Home note.
+6. To let Claude work in Roblox Studio, follow [Studio setup](docs/STUDIO_MCP.md).
 
 Claude's detailed rules are in [AGENTS.md](AGENTS.md).
