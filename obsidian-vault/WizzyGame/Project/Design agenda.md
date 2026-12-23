@@ -5,7 +5,7 @@ type: guide
 
 A suggested order for making decisions, based on what depends on what. Reorder it freely. The questions themselves are in the linked notes.
 
-1. **First playable version.** Agree on the smallest version worth playing, so we know what to design in detail first.
+1. **[[First playable version]].** Agree on the smallest version worth playing, so we know what to design in detail first.
 2. **[[Combat]].** Turn flow, team sizes and resources shape almost everything else.
 3. **[[Schools of magic]].** How many, what each is for, and how they relate.
 4. **[[Spells]] and [[Decks]].** What a card contains, and how decks and hands work.
