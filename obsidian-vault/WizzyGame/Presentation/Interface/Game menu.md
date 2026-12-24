@@ -1,0 +1,44 @@
+---
+type: design
+status: approved
+approved_by:
+  - both developers
+related:
+  - "[[Interface]]"
+  - "[[Starting creature and cards]]"
+implemented_in: []
+---
+# Game menu
+
+## Purpose
+
+One simple menu for looking at your character and your deck. This was recorded on MasonO47's word that both developers agree.
+
+## How it works
+
+- **Choosing a creature:** the first screen shows the three starting creatures with their moves. The player picks one. This replaces the choice between Attack and Support.
+- **Opening the menu:** a button on the left of the screen, or the M key. The same key or an X closes it.
+- **During a fight:** the menu closes and its button is hidden.
+- **Character tab:** the player's avatar, name, health and three creature slots. Slots without a creature are shown as empty.
+- **Deck tab:** one card for each move, with its energy cost, its effect and how many copies are in the deck, plus the deck's total. Players can look at the deck but not change it yet.
+
+```
++--------------------------------------+
+| [Character] [Deck]                 X |
+|  Pet A's cards             9 cards   |
+|  +---------+ +---------+ +---------+ |
+|  |Quick Hit| |Power Up | | Big Hit | |
+|  |1 energy | |1 energy | |3 energy | |
+|  |   x3    | |   x3    | |   x3    | |
+|  +---------+ +---------+ +---------+ |
++--------------------------------------+
+```
+
+## Approaches considered
+
+- **Extend the current screen code (chosen):** keeps the look and the small-screen scaling we already have.
+- **Build the menu by hand in Studio:** easier to restyle by eye, but Git would not track it.
+
+## Open questions
+
+- [ ] Which other tabs do we want later?

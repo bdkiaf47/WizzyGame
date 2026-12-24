@@ -26,7 +26,6 @@ Choosing a party is the main strategy between fights. Saving comes with it becau
 ## Decide first
 
 - How players get creatures. This shapes the whole game. See [[Creatures]].
-- The first creature, and whether players choose it. See [[Creatures]].
 - Whether players build decks by hand, with which limits, or creatures bring fixed cards. See [[Decks]].
 - Whether players can save more than one party. See [[Decks]].
 - What is saved for each player, and what happens if loading fails. See [[Technical design]].
@@ -37,10 +36,9 @@ Each step ends with something we can try.
 
 1. Write down exactly what is saved, before building any of it
 2. Build saving and loading, and test leaving, crashing and rejoining
-3. Choosing a first creature
-4. Gaining more creatures
-5. Build the collection and party screens, including on phones
-6. Check that a bad party cannot get a player stuck
+3. Gaining more creatures
+4. Build the collection and party screens, including on phones
+5. Check that a bad party cannot get a player stuck
 
 ## Not in this update
 

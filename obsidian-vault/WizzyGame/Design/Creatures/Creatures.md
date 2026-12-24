@@ -11,10 +11,10 @@ The creatures in a player's party, which decide the cards that player draws. The
 ## Open questions
 
 - [ ] How do players get creatures: catching, hatching, quests, buying or something else?
-- [ ] Which creature does a player start with, and do they choose it?
+- [x] Which creature does a player start with, and do they choose it? → [[Starting creature and cards]]
 - [ ] Can players own more than three and choose which to bring?
 - [ ] Can a party contain two of the same creature?
-- [x] How many attack cards does each creature provide? → [[Fight rules]]
+- [x] How many attack cards does each creature provide? → [[Starting creature and cards]]
 - [ ] Can players change which cards a creature provides?
 - [x] Can creatures evolve or change form? → No. See [[Creature levels]]
 - [x] Do creatures appear in a fight? → [[Fight rules]]

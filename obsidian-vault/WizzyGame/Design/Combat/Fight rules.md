@@ -6,6 +6,7 @@ approved_by:
 related:
   - "[[Creatures]]"
   - "[[Creature levels]]"
+  - "[[Starting creature and cards]]"
   - "[[Decks]]"
   - "[[Enemies and bosses]]"
 implemented_in: []
@@ -21,7 +22,7 @@ The basic shape of a fight, which everything else in [[Combat]] builds on.
 - **Players are the fighters.** Only players can be hurt on their side of a fight.
 - **Creatures decide the cards.** The creatures in a player's party determine which attack cards that player can draw. Creatures have no health and cannot be targeted or defeated.
 - **Creatures stand in front of their player** for the whole fight.
-- **Each creature provides one card for each move it knows.** That is three cards to begin with, and more as it levels up. See [[Creature levels]]. The cards from all of a player's creatures are shuffled into one deck, so a new party of three makes a 9-card deck.
+- **Each move a creature knows adds cards to the deck.** The number of copies is in [[Starting creature and cards]], and creatures learn more moves as they level up. See [[Creature levels]]. The cards from all of a player's creatures are shuffled into one deck.
 - **One card a round.** Each player plays one card a round, however many creatures they bring.
 - **A full fight is 3v4:** three players against four enemies.
 - **Enemies grow with the number of players:**

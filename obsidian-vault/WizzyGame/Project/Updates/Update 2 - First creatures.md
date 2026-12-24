@@ -17,7 +17,8 @@ Update 1 already has players with health, one card a round, and in-world fights,
 
 ## What players will notice
 
-- You pick up to three creatures instead of a spell set
+- You pick one starting creature instead of a spell set. See [[Starting creature and cards]]
+- A menu for looking at your character and deck. See [[Game menu]]
 - Your creatures stand in front of you during the fight, and each card shows which one it comes from
 - A few placeholder creatures with three moves each that lead to different playstyles
 - Fights with up to three players and four enemies
@@ -33,7 +34,7 @@ Each step ends with something we can try.
 
 1. Agree on the point above
 2. Turn the current spells into cards from a few placeholder creatures
-3. Choosing up to three creatures, and drawing cards from all of them
+3. Choosing a starting creature, and the menu with its Character and Deck tabs
 4. Showing creatures in front of their player, and having the right one act when its card is played
 5. Three players and up to four enemies, including joining and leaving
 6. Adjust the numbers for one, two and three players
