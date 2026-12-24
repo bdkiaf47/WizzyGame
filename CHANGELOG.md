@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a day and night cycle. Day and night last 15 minutes each, with a two-minute golden dusk and dawn between them. Day is bright and sunny, and night is the moody look, slightly darker, with the moon and stars. Street lamps turn on at dusk and off at dawn. Every player sees the same time of day. In Studio, press N to skip to the next part.
 - Pet B is now a low-poly shadow cat with a curled tail, a gold collar and floating crystals, instead of the purple placeholder. Its head and tail move like the other pets', and its knees bend further so its paws tuck up with each step.
 - Improved the lighting: a moody dusk with heavy clouds, cool shadows, haze, glowing street lamps and a green glow in the sewer. Added screen effects: glow, sun rays, muted colors with more contrast, and slightly blurry distant scenery.
 - The town now moves: waves and foam on the sea, falling water in the fountain, green water flowing out of the sewer, and a turning light in the lighthouse. Boats and buoys rock on the water.

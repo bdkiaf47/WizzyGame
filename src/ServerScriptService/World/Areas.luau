@@ -3,7 +3,7 @@
 local AssetService = game:GetService("AssetService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Layout = require(script.Parent.TownLayout)
-local Look = require(script.Parent.Look)
+local Lights = require(script.Parent.Lights)
 local Meshes = require(script.Parent.TownMeshes)
 
 local Areas = {}
@@ -97,7 +97,9 @@ local function place(parts, name, folder, at, yaw, scale)
 		part:AddTag("Moving")
 	end
 	if name == "Lamp" then
-		Look.addGlow(part, LAMP_GLASS)
+		Lights.addToLamp(part, LAMP_GLASS)
+	elseif name == "SewerEntrance" then
+		Lights.addToSewer(part)
 	end
 	part.Parent = folder
 	return part
@@ -157,7 +159,6 @@ end
 
 -- Waits until everything is in the world.
 function Areas.build()
-	Look.apply()
 	local parts, waiting = {}, 0
 	for name in Layout.Meshes do
 		waiting += 1
@@ -168,13 +169,6 @@ function Areas.build()
 	end
 	while waiting > 0 do
 		task.wait()
-	end
-	-- Every copy of a piece gets its light too.
-	if parts.Lamp then
-		Look.addLight(parts.Lamp, LAMP_GLASS, Color3.fromRGB(255, 176, 92), 2.4, 30)
-	end
-	if parts.SewerEntrance then
-		Look.addLight(parts.SewerEntrance, Vector3.new(0, 3, -3), Color3.fromRGB(150, 255, 90), 1.6, 24)
 	end
 	local copied = Instance.new("Folder")
 	copied.Name = "MovingPieces"
