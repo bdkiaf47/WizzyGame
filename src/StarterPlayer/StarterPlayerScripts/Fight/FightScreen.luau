@@ -1,44 +1,11 @@
 -- Builds the on-screen cards, buttons and messages. Calls send(action, cardId, targetId) for every choice.
-local Players = game:GetService("Players")
 local Data = require(game:GetService("ReplicatedStorage").Shared.FightData)
+local Ui = require(script.Parent.Parent.Interface.Ui)
 
 local FightScreen = {}
 
-local DARK, PANEL, WHITE = Color3.fromRGB(28, 28, 38), Color3.fromRGB(48, 46, 66), Color3.new(1, 1, 1)
-local ACCENT, MUTED = Color3.fromRGB(105, 90, 200), Color3.fromRGB(150, 150, 165)
-
-local function create(class, props, parent)
-	local instance = Instance.new(class)
-	for key, value in props do
-		instance[key] = value
-	end
-	instance.Parent = parent
-	return instance
-end
-
-local function text(parent, props)
-	local label = create("TextLabel", {
-		BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 16, TextColor3 = WHITE, TextWrapped = true,
-	}, nil)
-	for key, value in props do
-		label[key] = value
-	end
-	label.Parent = parent
-	return label
-end
-
-local function button(parent, props, onClick)
-	local b = create("TextButton", {
-		BackgroundColor3 = ACCENT, Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = WHITE, TextWrapped = true, AutoButtonColor = true,
-	}, nil)
-	for key, value in props do
-		b[key] = value
-	end
-	create("UICorner", { CornerRadius = UDim.new(0, 8) }, b)
-	b.Activated:Connect(onClick)
-	b.Parent = parent
-	return b
-end
+local DARK, PANEL, WHITE, MUTED = Ui.Dark, Ui.Panel, Ui.White, Ui.Muted
+local create, text, button, empty = Ui.create, Ui.text, Ui.button, Ui.empty
 
 local function row(parent, props)
 	local frame = create("Frame", { BackgroundTransparency = 1 }, nil)
@@ -53,50 +20,35 @@ local function row(parent, props)
 	return frame
 end
 
-local function empty(frame)
-	for _, child in frame:GetChildren() do
-		if child:IsA("GuiObject") then
-			child:Destroy()
-		end
-	end
-end
-
 function FightScreen.new(send)
-	local gui = create("ScreenGui", { Name = "FightScreen", ResetOnSpawn = false }, Players.LocalPlayer:WaitForChild("PlayerGui"))
-	local root = create("Frame", { Name = "Root", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5) }, gui)
-	local scale = create("UIScale", {}, root)
-	-- Shrink everything together on small screens so the cards never cover the fight.
-	local function resize()
-		local size = gui.AbsoluteSize
-		scale.Scale = math.clamp(math.min(size.X / 1000, size.Y / 680), 0.4, 1)
-		root.Size = UDim2.fromScale(1 / scale.Scale, 1 / scale.Scale)
-	end
-	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
-	resize()
-
+	local root = Ui.screen("FightScreen")
 	local heading = text(root, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 12), Size = UDim2.fromOffset(600, 34), TextSize = 26, Font = Enum.Font.GothamBold, TextStrokeTransparency = 0.5 })
 	local message = text(root, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 48), Size = UDim2.fromOffset(700, 26), TextSize = 18, TextStrokeTransparency = 0.5 })
 	local cards = row(root, { Name = "Cards", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -10), Size = UDim2.new(1, 0, 0, 186) })
 	local prompt = row(root, { Name = "Prompt", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -204), Size = UDim2.new(1, 0, 0, 40) })
-	local picker = create("Frame", { Name = "Picker", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45), Size = UDim2.fromOffset(620, 330), BackgroundColor3 = DARK, BackgroundTransparency = 0.08, Visible = false }, root)
+	local picker = create("Frame", { Name = "Picker", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45), Size = UDim2.fromOffset(720, 340), BackgroundColor3 = DARK, BackgroundTransparency = 0.08, Visible = false }, root)
 	create("UICorner", { CornerRadius = UDim.new(0, 14) }, picker)
-	text(picker, { Position = UDim2.fromOffset(0, 14), Size = UDim2.new(1, 0, 0, 34), Text = "Choose your spells", TextSize = 26, Font = Enum.Font.GothamBold })
+	text(picker, { Position = UDim2.fromOffset(0, 14), Size = UDim2.new(1, 0, 0, 34), Text = "Choose your first pet", TextSize = 26, Font = Enum.Font.GothamBold })
 
 	local screen = {}
 	local state = { phase = "free" }
-	local setName, targeting
+	local creatureId, targeting
 	local draw
 
-	for index, name in { "Attack", "Support" } do
+	for index, id in Data.Starters do
+		local creature = Data.Creatures[id]
 		local lines = {}
-		for _, spell in Data.Sets[name] do
-			table.insert(lines, `<b>{Data.Spells[spell].name}</b>: {Data.Spells[spell].text}`)
+		for _, move in creature.moves do
+			table.insert(lines, `<b>{Data.Spells[move].name}</b>: {Data.Spells[move].text}`)
 		end
-		local x = if index == 1 then 20 else 320
-		text(picker, { Position = UDim2.fromOffset(x, 62), Size = UDim2.fromOffset(280, 190), Text = table.concat(lines, "\n"), RichText = true, TextSize = 15, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top })
-		button(picker, { Name = name, Position = UDim2.fromOffset(x, 264), Size = UDim2.fromOffset(280, 48), Text = `Use {name}`, TextSize = 20 }, function()
+		local box = create("Frame", { Name = id, Position = UDim2.fromOffset(18 + (index - 1) * 232, 60), Size = UDim2.fromOffset(220, 262), BackgroundColor3 = PANEL }, picker)
+		create("UICorner", { CornerRadius = UDim.new(0, 10) }, box)
+		text(box, { Position = UDim2.fromOffset(10, 10), Size = UDim2.new(1, -20, 0, 26), Text = creature.name, TextSize = 22, Font = Enum.Font.GothamBold })
+		text(box, { Position = UDim2.fromOffset(10, 36), Size = UDim2.new(1, -20, 0, 22), Text = creature.style, TextColor3 = Ui.Gold })
+		text(box, { Position = UDim2.fromOffset(12, 66), Size = UDim2.new(1, -24, 0, 134), Text = table.concat(lines, "\n"), RichText = true, TextSize = 15, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top })
+		button(box, { Name = "Choose", Position = UDim2.fromOffset(12, 206), Size = UDim2.new(1, -24, 0, 44), Text = `Choose {creature.name}`, TextSize = 18 }, function()
 			picker.Visible = false
-			send("set", name)
+			send("choose", id)
 		end)
 	end
 
@@ -154,17 +106,10 @@ function FightScreen.new(send)
 		empty(prompt)
 		if state.phase == "free" then
 			heading.Text = ""
-			message.Text = state.message or (if setName then "Walk up to an enemy to start a fight" else "")
-			picker.Visible = setName == nil
-			if setName then
-				button(prompt, { Name = "ChangeSpells", Size = UDim2.fromOffset(260, 38), Text = `Spells: {setName} (change)`, BackgroundColor3 = PANEL }, function()
-					picker.Visible = not picker.Visible
-				end)
-			end
-			prompt.Position = UDim2.new(0.5, 0, 1, -14)
+			message.Text = state.message or (if creatureId then "Walk up to an enemy to start a fight" else "")
+			picker.Visible = creatureId == nil
 			return
 		end
-		prompt.Position = UDim2.new(0.5, 0, 1, -204)
 		picker.Visible = false
 
 		local me = find(state.view.players, state.you)
@@ -225,7 +170,7 @@ function FightScreen.new(send)
 			targeting = nil
 		end
 		state = newState
-		setName = newState.set or setName
+		creatureId = newState.creature or creatureId
 		draw()
 	end
 

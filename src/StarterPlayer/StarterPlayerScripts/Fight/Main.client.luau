@@ -1,9 +1,10 @@
--- Connects the server's fight updates to the screen, camera and spell effects.
+-- Connects the server's fight updates to the screen, menu, camera and spell effects.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local FightScreen = require(script.Parent.FightScreen)
 local SpellEffects = require(script.Parent.SpellEffects)
+local GameMenu = require(script.Parent.Parent.Interface.GameMenu)
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local action = remotes:WaitForChild("FightAction")
@@ -11,6 +12,7 @@ local screen = FightScreen.new(function(...)
 	action:FireServer(...)
 end)
 
+local menu = GameMenu.new()
 local inFight = false
 
 -- During a fight the camera shows both sides. Afterward it follows the player again.
@@ -29,6 +31,7 @@ end
 remotes:WaitForChild("FightState").OnClientEvent:Connect(function(state)
 	moveCamera(state.center)
 	screen.show(state)
+	menu.update(state)
 end)
 remotes:WaitForChild("FightEffect").OnClientEvent:Connect(SpellEffects.play)
 RunService.RenderStepped:Connect(screen.tick)

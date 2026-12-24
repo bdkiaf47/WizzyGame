@@ -1,5 +1,5 @@
--- Numbers and spells for the first playable version.
--- Design: obsidian-vault/WizzyGame/Project/First playable version.md
+-- Numbers, moves and creatures. All of them are placeholders.
+-- Design: "First playable version" and "Starting creature and cards" in the design vault.
 local FightData = {}
 
 FightData.MaxPlayers = 2
@@ -8,6 +8,7 @@ FightData.HandSize = 5
 FightData.CopiesPerSpell = 3
 FightData.MaxEnergy = 6
 FightData.PlayerHealth = 100
+FightData.MaxCreatures = 3
 
 FightData.Enemy = {
 	name = "Test Enemy",
@@ -29,9 +30,12 @@ FightData.Spells = {
 	GroupHeal = { name = "Group Heal", cost = 3, target = "allAllies", heal = 25, text = "Restores 25 health to every player" },
 }
 
-FightData.Sets = {
-	Attack = { "QuickHit", "PowerUp", "AreaHit", "Burn", "BigHit" },
-	Support = { "QuickHit", "Shield", "Trap", "Heal", "GroupHeal" },
+-- The creatures a player can start with. Every one needs a move that does damage, so it can win alone.
+FightData.Creatures = {
+	PetA = { name = "Pet A", style = "Attacker", moves = { "QuickHit", "PowerUp", "BigHit" } },
+	PetB = { name = "Pet B", style = "Trickster", moves = { "Burn", "Trap", "AreaHit" } },
+	PetC = { name = "Pet C", style = "Protector", moves = { "QuickHit", "Shield", "Heal" } },
 }
+FightData.Starters = { "PetA", "PetB", "PetC" }
 
 return FightData

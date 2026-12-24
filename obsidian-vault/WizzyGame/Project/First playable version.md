@@ -21,7 +21,7 @@ implemented_in:
 Also called "Update 1" on the [[Update roadmap]]. Built and playable.
 
 > [!note] Built before we changed direction
-> This version has the player casting spells as a wizard. We have since [[Change from wizards to creatures|changed to creatures]]. This note still describes what is in the game today, and [[Update 2 - First creatures]] replaces the spell sets.
+> This version has the player casting spells as a wizard. We have since [[Change from wizards to creatures|changed to creatures]]. The two spell sets below have been replaced by [[Starting creature and cards]]. The rest of this note still describes what is in the game today.
 
 ## Purpose
 

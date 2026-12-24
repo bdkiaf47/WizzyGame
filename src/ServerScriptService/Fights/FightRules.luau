@@ -40,14 +40,14 @@ local function shuffle(fight, list)
 	end
 end
 
-function Rules.addPlayer(fight, id, name, setName)
-	local spells = assert(Data.Sets[setName], "Unknown spell set")
+function Rules.addPlayer(fight, id, name, creatureId)
+	local creature = assert(Data.Creatures[creatureId], "Unknown creature")
 	assert(not find(fight.players, id), "Player is already in this fight")
 	local player = {
 		id = id, name = name, health = Data.PlayerHealth, maxHealth = Data.PlayerHealth,
 		energy = 0, deck = {}, hand = {}, used = {}, effects = {}, out = false,
 	}
-	for _, spell in spells do
+	for _, spell in creature.moves do
 		for _ = 1, Data.CopiesPerSpell do
 			fight.nextCard += 1
 			table.insert(player.deck, { id = fight.nextCard, spell = spell })

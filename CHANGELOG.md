@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Replaced the two test spell sets with three placeholder pets. Players choose one when they join, and it gives them a 9-card deck: 3 copies of each of its 3 moves. Added a menu (button or M key) with a Character tab and a Deck tab.
 - Named our gear Curios and proposed creature levels in the design vault: creatures start with 3 moves and learn more by leveling up. There is no evolution.
 - Proposed the basic fight rules (only players can be hurt, one card a round, up to 3v4) and the hub-and-street world layout in the design vault.
 - Changed the design direction from wizards to creatures: each player has a party of up to three, and those creatures decide which attack cards the player draws. Updated the vault and roadmap to match. The game itself still uses the wizard version.

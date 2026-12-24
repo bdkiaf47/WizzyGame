@@ -1,6 +1,6 @@
 ---
 type: design
-status: approved
+status: implemented
 approved_by:
   - both developers
 related:
@@ -9,7 +9,11 @@ related:
   - "[[Fight rules]]"
   - "[[Creature levels]]"
   - "[[Game menu]]"
-implemented_in: []
+implemented_in:
+  - src/ReplicatedStorage/Shared/FightData.luau
+  - src/ServerScriptService/Fights/FightRules.luau
+  - src/ServerScriptService/Fights/FightRunner.luau
+  - src/StarterPlayer/StarterPlayerScripts/Fight/FightScreen.luau
 ---
 # Starting creature and cards
 

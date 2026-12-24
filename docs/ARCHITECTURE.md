@@ -19,10 +19,11 @@ Server owns authoritative player data, economy, transactions and validation. Cli
 
 ## Fights
 
-- ReplicatedStorage/Shared/FightData: spells, spell sets, the enemy and all balance numbers.
+- ReplicatedStorage/Shared/FightData: spells, creatures and their moves, the enemy and all balance numbers.
 - ServerScriptService/Fights/FightRules: the rules only, with no world or timing. Tested by ServerStorage/UnitTest.
 - ServerScriptService/Fights/FightRunner: starting, joining, timing and cleanup. FighterView shows health and effects over heads. TestArea builds the placeholder scenery and enemies in code.
-- StarterPlayerScripts/Fight: the card screen, camera and spell effects. Clients only send requests through the FightAction remote; the server decides every result.
+- StarterPlayerScripts/Interface: Ui has the shared building blocks for screens. GameMenu is the menu with the Character and Deck tabs; it only displays information.
+- StarterPlayerScripts/Fight: the starting pet choice, card screen, camera and spell effects. Clients only send requests through the FightAction remote; the server decides every result.
 
 Run the tests during Play, on the server: `require(game.ServerStorage.UnitTest.RunUnitTest)()`.
 

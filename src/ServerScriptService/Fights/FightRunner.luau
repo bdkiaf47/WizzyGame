@@ -18,7 +18,7 @@ local CAST_ANIMATION = "rbxassetid://507770453" -- Roblox's built-in point emote
 local Runner = {}
 local random = Random.new()
 local spots = {}
-local chosenSet = {} -- player -> spell set name
+local chosenCreature = {} -- player -> creature id, kept until they leave the game
 local spotOf = {} -- player -> the spot where they are fighting
 local queuedAt = {} -- player -> the spot they are about to join
 local waitUntilAway = {} -- player -> the spot they must leave before fighting there again
@@ -156,7 +156,7 @@ local function admit(spot, player)
 	queuedAt[player] = nil
 	spot.players[player] = slot
 	spot.models[idOf(player)] = player.Character
-	Rules.addPlayer(spot.fight, idOf(player), player.DisplayName, chosenSet[player])
+	Rules.addPlayer(spot.fight, idOf(player), player.DisplayName, chosenCreature[player])
 	local enemies = 0
 	for _, enemy in spot.fight.enemies do
 		enemies += if enemy.out then 0 else 1
@@ -307,7 +307,7 @@ end
 
 local function lookForFights()
 	for _, player in Players:GetPlayers() do
-		if not chosenSet[player] or spotOf[player] or not bodyOf(player) then
+		if not chosenCreature[player] or spotOf[player] or not bodyOf(player) then
 			continue
 		end
 		for _, spot in spots do
@@ -335,10 +335,11 @@ end
 
 local function onAction(player, action, cardId, targetId)
 	local spot = spotOf[player]
-	if action == "set" then
-		if not spot and not queuedAt[player] and type(cardId) == "string" and Data.Sets[cardId] then
-			chosenSet[player] = cardId
-			remotes.FightState:FireClient(player, { phase = "free", set = cardId })
+	if action == "choose" then
+		-- For this action the second value is a creature id. The first choice is final.
+		if not chosenCreature[player] and type(cardId) == "string" and table.find(Data.Starters, cardId) then
+			chosenCreature[player] = cardId
+			remotes.FightState:FireClient(player, { phase = "free", creature = cardId })
 		end
 		return
 	end
@@ -388,7 +389,7 @@ function Runner.start(fightRemotes)
 	end
 	Players.PlayerRemoving:Connect(function(player)
 		removeFromFight(player)
-		chosenSet[player], queuedAt[player], waitUntilAway[player] = nil, nil, nil
+		chosenCreature[player], queuedAt[player], waitUntilAway[player] = nil, nil, nil
 	end)
 	remotes.FightAction.OnServerEvent:Connect(onAction)
 

@@ -1,12 +1,14 @@
 ---
 type: design
-status: approved
+status: implemented
 approved_by:
   - both developers
 related:
   - "[[Interface]]"
   - "[[Starting creature and cards]]"
-implemented_in: []
+implemented_in:
+  - src/StarterPlayer/StarterPlayerScripts/Interface
+  - src/StarterPlayer/StarterPlayerScripts/Fight/FightScreen.luau
 ---
 # Game menu
 

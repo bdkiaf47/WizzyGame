@@ -1,12 +1,12 @@
--- Tests the fight rules against the first playable version's design note.
+-- Tests the fight rules against the design notes "First playable version" and "Starting creature and cards".
 return function(t)
 	local Rules = require(game.ServerScriptService.Fights.FightRules)
 	local expect = t.expect
 
 	-- A fight where random choices always pick the last option, which leaves decks unshuffled.
-	local function start(setName, second)
+	local function start(creatureId, second)
 		local fight = Rules.new(function(n) return n end)
-		Rules.addPlayer(fight, "p1", "One", setName)
+		Rules.addPlayer(fight, "p1", "One", creatureId)
 		Rules.addEnemy(fight, "e1")
 		if second then
 			Rules.addPlayer(fight, "p2", "Two", second)
@@ -28,36 +28,56 @@ return function(t)
 		return Rules.playRound(fight)
 	end
 
-	-- First round: 1 energy, 5 cards from a 15 card deck.
+	-- First round: 1 energy, 5 cards from a 9 card deck.
 	t.test("first round gives 1 energy and 5 cards", function()
-		local p = start("Attack").players[1]
+		local p = start("PetA").players[1]
 		expect.equal(p.energy, 1)
 		expect.equal(#p.hand, 5)
-		expect.equal(#p.deck, 10)
+		expect.equal(#p.deck, 4)
+	end)
+
+	-- Every starting creature has 3 moves, 3 copies of each card, and a way to do damage.
+	t.test("each starter makes a 9 card deck that can win", function()
+		local Data = require(game.ReplicatedStorage.Shared.FightData)
+		expect.equal(#Data.Starters, 3)
+		for _, id in Data.Starters do
+			local p = Rules.addPlayer(Rules.new(function(n) return n end), "p1", "One", id)
+			local copies, canDamage = {}, false
+			for _, card in p.deck do
+				copies[card.spell] = (copies[card.spell] or 0) + 1
+				local spell = Data.Spells[card.spell]
+				canDamage = canDamage or spell.damage ~= nil or spell.burnDamage ~= nil
+			end
+			local expected = {}
+			for _, move in Data.Creatures[id].moves do expected[move] = 3 end
+			expect.equal(#Data.Creatures[id].moves, 3)
+			expect.deepEqual(copies, expected)
+			expect.truthy(canDamage)
+		end
 	end)
 
 	-- Energy stops at 6.
 	t.test("energy is capped at 6", function()
-		local f = start("Attack")
+		local f = start("PetA")
 		for _ = 1, 10 do Rules.startRound(f) end
 		expect.equal(f.players[1].energy, 6)
 	end)
 
 	-- Used cards are reshuffled when the deck is empty.
 	t.test("hand refills from used cards when the deck runs out", function()
-		local f = start("Attack")
+		local f = start("PetA")
 		local p = f.players[1]
 		for _ = 1, 6 do
 			while #p.hand > 0 do Rules.discard(f, "p1", p.hand[1].id) end
 			Rules.startRound(f)
 			expect.equal(#p.hand, 5)
-			expect.equal(#p.hand + #p.deck + #p.used, 15)
+			expect.equal(#p.hand + #p.deck + #p.used, 9)
 		end
 	end)
 
 	-- Refused choices: too expensive, not owned, bad target, choosing twice.
 	t.test("refuses choices that are not allowed", function()
-		local f = start("Attack")
+		local f = start("PetA")
 		local p = f.players[1]
 		expect.falsy(Rules.cast(f, "p1", give(p, "BigHit", 2), "e1"))
 		expect.falsy(Rules.cast(f, "p1", 9999, "e1"))
@@ -71,7 +91,7 @@ return function(t)
 
 	-- Casting costs energy and does the listed damage.
 	t.test("quick hit does 15 and costs 1", function()
-		local f = start("Attack")
+		local f = start("PetA")
 		castNow(f, "QuickHit", "e1")
 		expect.equal(f.enemies[1].health, 55)
 		expect.equal(f.players[1].energy, 5)
@@ -79,7 +99,7 @@ return function(t)
 
 	-- Power Up and Trap both add 50% to one hit, then are used up.
 	t.test("power up and trap combine once", function()
-		local f = start("Attack")
+		local f = start("PetA")
 		f.enemies[1].health = 1000
 		f.players[1].effects.powerUp = true
 		f.enemies[1].effects.trap = true
@@ -92,7 +112,7 @@ return function(t)
 
 	-- Burn ticks for 4 rounds starting now, and ignores and keeps Trap.
 	t.test("burn does 10 for 4 rounds and leaves trap alone", function()
-		local f = start("Attack")
+		local f = start("PetA")
 		f.enemies[1].health = 1000
 		f.enemies[1].effects.trap = true
 		castNow(f, "Burn", "e1")
@@ -103,7 +123,7 @@ return function(t)
 
 	-- Shield halves one hit only.
 	t.test("shield halves the next hit", function()
-		local f = start("Support")
+		local f = start("PetC")
 		castNow(f, "Shield", "p1")
 		expect.equal(f.players[1].health, 96)
 		Rules.startRound(f)
@@ -113,7 +133,7 @@ return function(t)
 
 	-- Healing cannot go above full health.
 	t.test("healing stops at full health", function()
-		local f = start("Support")
+		local f = start("PetC")
 		f.players[1].health = 90
 		local events = castNow(f, "Heal", "p1")
 		expect.equal(events[1].hits[1].heal, 10)
@@ -121,7 +141,7 @@ return function(t)
 
 	-- Pattern: 8, 8, 20, with a warning before the heavy hit.
 	t.test("enemy repeats 8, 8, 20 and charges before the heavy hit", function()
-		local f = start("Attack")
+		local f = start("PetA")
 		local health, charging = {}, {}
 		for _ = 1, 4 do
 			Rules.playRound(f)
@@ -135,7 +155,7 @@ return function(t)
 
 	-- Defeating the last enemy ends the round before it can act.
 	t.test("winning stops the enemy from acting", function()
-		local f = start("Attack")
+		local f = start("PetA")
 		f.enemies[1].health = 10
 		castNow(f, "QuickHit", "e1")
 		expect.equal(Rules.result(f), "won")
@@ -144,7 +164,7 @@ return function(t)
 
 	-- If the first player defeats the target, the second player's spell hits the other enemy.
 	t.test("spells move to another enemy if the target is gone", function()
-		local f = start("Attack", "Support")
+		local f = start("PetA", "PetC")
 		f.enemies[1].health = 5
 		local a, b = give(f.players[1], "QuickHit"), give(f.players[2], "QuickHit")
 		Rules.cast(f, "p1", a, "e1")
@@ -156,7 +176,7 @@ return function(t)
 
 	-- The fight goes on while one player remains, and is lost when none do.
 	t.test("lost only when every player is out", function()
-		local f = start("Attack", "Support")
+		local f = start("PetA", "PetC")
 		f.players[2].health = 1
 		Rules.playRound(f)
 		expect.truthy(f.players[2].out)
