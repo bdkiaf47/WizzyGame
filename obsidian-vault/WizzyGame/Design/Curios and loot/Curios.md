@@ -16,6 +16,8 @@ Curios are our gear.
 
 ## How it works
 
+Players wear Curios. Creatures do not.
+
 There are four kinds of Curio:
 
 - Amulets
@@ -25,6 +27,5 @@ There are four kinds of Curio:
 
 ## Open questions
 
-- [ ] Who wears Curios: the player, their creatures or both?
-- [ ] Can someone wear one of each kind at once, and more than one of any kind?
+- [ ] Can a player wear one of each kind at once, and more than one of any kind?
 - [ ] What can Curios change: statistics, attacks, deck size or something else?

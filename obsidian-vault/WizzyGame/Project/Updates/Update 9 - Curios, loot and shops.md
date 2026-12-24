@@ -24,7 +24,6 @@ With fights, levels and quests in place, rewards now have somewhere to come from
 
 ## Decide first
 
-- Whether the player, their creatures or both wear Curios. See [[Curios]].
 - How many can be worn at once, and what they can change. See [[Curios]].
 - How rare rewards work without feeling unfair. See [[Curios and loot]].
 - What the first currency is for, and what players spend it on. See [[Economy]].

@@ -118,7 +118,7 @@ This replaces the schools of magic from our earlier direction. Whether creatures
 
 ## Curios and loot
 
-- Collectible gear called [[Curios]]. Whether the player, their creatures or both wear them is open.
+- Collectible gear called [[Curios]], worn by players.
 - Curios contribute to statistics, specialization and builds, and may grant attacks or unique benefits.
 - Rewards come from combat, quests, exploration, crafting, merchants and other activities.
 - Hard encounters offer rare and desirable Curios.
