@@ -1,6 +1,8 @@
 -- Simple 3D effects for each spell. These are only visual; the server has already decided the result.
 local Debris = game:GetService("Debris")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local Data = require(ReplicatedStorage.Shared.FightData)
 
 local IMPACT_SECONDS = 0.7 -- matches FightRunner
 local SpellEffects = {}
@@ -153,14 +155,37 @@ local PLAY = {
 	end,
 }
 
+-- The pet runs to the middle, lunges if it is attacking, then runs back to its spot.
+local function sendPet(pet, middle, attacks)
+	local root = pet.PrimaryPart
+	local home = root.CFrame
+	local there = home.Rotation + Vector3.new(middle.X, home.Y, middle.Z)
+	tween(root, Data.PetStepSeconds, { CFrame = there })
+	if attacks then
+		task.delay(Data.PetStepSeconds, function()
+			TweenService:Create(root, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, true), { CFrame = there * CFrame.new(0, 0, -3) }):Play()
+		end)
+	end
+	task.delay(Data.PetStepSeconds + IMPACT_SECONDS + 0.3, tween, root, Data.PetStepSeconds, { CFrame = home })
+end
+
 function SpellEffects.play(event)
 	local play = PLAY[event.spell]
+	local source = event.caster
+	if event.petGoesTo then
+		if event.pet and event.pet.PrimaryPart then
+			source = event.pet
+			local target = Data.Spells[event.spell].target
+			sendPet(event.pet, event.petGoesTo, target == "enemy" or target == "allEnemies")
+		end
+		task.wait(Data.PetStepSeconds)
+	end
 	-- Anything too far away to be loaded arrives as nil and is skipped.
 	for _, target in event.targets do
 		local model = target.model
 		if play and model and model.Parent then
 			local to = model:GetPivot().Position
-			play(if event.caster then event.caster:GetPivot().Position else to, to)
+			play(if source then source:GetPivot().Position else to, to)
 			task.delay(IMPACT_SECONDS, function()
 				if target.damage then
 					number(model, `-{target.damage}`, Color3.fromRGB(255, 90, 80))

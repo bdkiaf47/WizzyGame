@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Pets now appear in fights as placeholder models. When you play a card, your pet runs to the middle, attacks and runs back. Proposed where the second and third pets will stand.
 - Agreed on the basic fight rules: only players can be hurt, one card a round, and up to three players against four enemies. Most of this is not in the game yet.
 - Proposed that players with no cards left cannot attack, that thrown-away cards stay gone for the fight, that players start with Pet A or Pet B and receive Pet C later, and that enemies stay when a player leaves. The game has not changed yet.
 - Agreed to replace pet leveling with World Level and Character Level, and to let decks be as small as 1 card and run out during a fight. The game has not changed yet.

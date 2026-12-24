@@ -6,6 +6,7 @@ local Data = require(ReplicatedStorage.Shared.FightData)
 local Rules = require(script.Parent.FightRules)
 local TestArea = require(script.Parent.TestArea)
 local FighterView = require(script.Parent.FighterView)
+local Pets = require(script.Parent.Pets)
 
 local START_DISTANCE = 16 -- stepping onto the stone circle starts a fight
 local JOIN_DISTANCE = 19 -- walk this close to join one
@@ -13,6 +14,7 @@ local FORGET_DISTANCE = 23 -- walk this far to cancel joining, or to fight again
 local RESPAWN_SECONDS = 8
 local IMPACT_SECONDS = 0.7 -- SpellEffects uses the same moment for impacts
 local AFTER_IMPACT_SECONDS = 0.9
+local PET_OFFSET = Vector3.new(-3.6, 0, -1) -- the first pet stands on its player's left, a little ahead, where the camera can see it
 local CAST_ANIMATION = "rbxassetid://507770453" -- Roblox's built-in point emote
 
 local Runner = {}
@@ -97,6 +99,13 @@ local function release(player, toStart)
 	end
 end
 
+local function removePet(spot, id)
+	if spot.pets[id] then
+		spot.pets[id]:Destroy()
+		spot.pets[id] = nil
+	end
+end
+
 local function removeFromFight(player, message)
 	local spot = spotOf[player]
 	if not spot then
@@ -106,6 +115,7 @@ local function removeFromFight(player, message)
 	spotOf[player] = nil
 	spot.players[player] = nil
 	spot.models[id] = nil
+	removePet(spot, id)
 	Rules.removePlayer(spot.fight, id)
 	release(player, true)
 	if player.Parent then
@@ -166,6 +176,9 @@ local function admit(spot, player)
 	end
 	sendState(spot)
 	walkIntoPlace(spot, player, slot)
+	if spotOf[player] == spot then
+		spot.pets[idOf(player)] = Pets.new(chosenCreature[player], slotPosition(spot, slot, 1) + PET_OFFSET)
+	end
 	showFighters(spot, Rules.view(spot.fight))
 end
 
@@ -200,12 +213,14 @@ end
 
 local function showEvent(spot, event)
 	local caster = spot.models[event.by]
+	local pet = spot.pets[event.by]
 	local targets = {}
 	for _, hit in event.hits do
 		table.insert(targets, { model = spot.models[hit.id], damage = hit.damage, heal = hit.heal })
 	end
 	playCastAnimation(caster)
-	remotes.FightEffect:FireAllClients({ spell = event.spell, caster = caster, targets = targets })
+	-- With a pet, the effect starts once it has run to the middle of the circle.
+	remotes.FightEffect:FireAllClients({ spell = event.spell, caster = caster, targets = targets, pet = pet, petGoesTo = if pet then spot.home else nil })
 	local names = {}
 	for _, list in { event.view.players, event.view.enemies } do
 		for _, fighter in list do
@@ -214,9 +229,10 @@ local function showEvent(spot, event)
 	end
 	local spell = Data.Spells[event.spell]
 	local action = if spell then `casts {spell.name}` elseif event.spell == "BurnTick" then "is burning" elseif event.spell == "HeavyHit" then "lands a heavy hit" else "attacks"
-	local message = { message = `{names[event.by] or "Someone"} {action}` }
+	local name = names[event.by] or "Someone"
+	local message = { message = if pet and spell then `{name}'s {pet.Name} uses {spell.name}` else `{name} {action}` }
 	sendState(spot, message)
-	task.wait(IMPACT_SECONDS)
+	task.wait(IMPACT_SECONDS + if pet then Data.PetStepSeconds else 0)
 	showFighters(spot, event.view)
 	sendState(spot, message)
 	task.wait(AFTER_IMPACT_SECONDS)
@@ -266,6 +282,9 @@ local function resetSpot(spot, wait)
 	end
 	if spot.idleModel then
 		spot.idleModel:Destroy()
+	end
+	for id in spot.pets do
+		removePet(spot, id)
 	end
 	spot.models, spot.players, spot.idleModel, spot.enemyCount = {}, {}, nil, 0
 	task.wait(wait)
@@ -366,7 +385,7 @@ function Runner.start(fightRemotes)
 	remotes = fightRemotes
 	TestArea.build()
 	for _, home in TestArea.EnemyHomes do
-		table.insert(spots, { home = home, models = {}, players = {}, enemyCount = 0, idleModel = TestArea.newEnemy(home) })
+		table.insert(spots, { home = home, models = {}, pets = {}, players = {}, enemyCount = 0, idleModel = TestArea.newEnemy(home) })
 	end
 
 	local function onPlayer(player)

@@ -9,6 +9,7 @@ FightData.CopiesPerSpell = 3
 FightData.MaxEnergy = 6
 FightData.PlayerHealth = 100
 FightData.MaxCreatures = 3
+FightData.PetStepSeconds = 0.4 -- how long a pet takes to run to the middle, and to run back
 
 FightData.Enemy = {
 	name = "Test Enemy",
