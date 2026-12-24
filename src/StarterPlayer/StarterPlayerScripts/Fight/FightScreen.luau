@@ -123,9 +123,11 @@ function FightScreen.new(send)
 		end
 		message.Text = state.message or ""
 		if state.phase == "choosing" and me and me.out then
-			message.Text = "You are out. Your friend is still fighting."
+			message.Text = "You are out, but the fight goes on."
 		elseif state.phase == "choosing" and state.chosen then
-			message.Text = "Waiting for the other player"
+			message.Text = "Waiting for the other players"
+		elseif canChoose and #state.hand == 0 then
+			message.Text = "You have no cards left, so you cannot attack"
 		end
 		if not me or state.result then
 			return
@@ -138,7 +140,7 @@ function FightScreen.new(send)
 		end
 		if canChoose and targeting then
 			for index, fighter in targeting.options do
-				button(prompt, { Name = "Target" .. index, Size = UDim2.fromOffset(190, 38), LayoutOrder = index, Text = if fighter.id == state.you then "Yourself" else fighter.name }, function()
+				button(prompt, { Name = "Target" .. index, Size = UDim2.fromOffset(150, 38), LayoutOrder = index, Text = if fighter.id == state.you then "Yourself" else fighter.name }, function()
 					send("cast", targeting.card.id, fighter.id)
 				end)
 			end
@@ -148,7 +150,7 @@ function FightScreen.new(send)
 			end)
 			return
 		end
-		text(prompt, { Size = UDim2.fromOffset(330, 38), LayoutOrder = 0, TextSize = 20, Font = Enum.Font.GothamBold, TextStrokeTransparency = 0.5, Text = `Health {me.health}/{me.maxHealth}    Energy {me.energy}/{Data.MaxEnergy}` })
+		text(prompt, { Size = UDim2.fromOffset(420, 38), LayoutOrder = 0, TextSize = 20, Font = Enum.Font.GothamBold, TextStrokeTransparency = 0.5, Text = `Health {me.health}/{me.maxHealth}    Energy {me.energy}/{Data.MaxEnergy}    Deck {state.deckLeft or 0}` })
 		if canChoose then
 			button(prompt, { Name = "Pass", Size = UDim2.fromOffset(190, 38), LayoutOrder = 1, Text = "Pass and save energy" }, function()
 				send("pass")

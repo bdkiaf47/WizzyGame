@@ -36,10 +36,10 @@ Each step ends with something we can try.
 1. Agree on the point above
 2. Turn the current spells into cards from a few placeholder creatures
 3. Choosing a starting creature, and the menu with its Character and Deck tabs
-4. Played and discarded cards staying gone for the rest of the fight
+4. Played and discarded cards staying gone for the rest of the fight. **Built**
 5. Starting with Pet A or Pet B, receiving Pet C later, and bringing more than one pet
 6. Showing creatures around their player, and having the right one act when its card is played. The first creature's spot is built
-7. Three players and up to four enemies, including joining and leaving
+7. Three players and up to four enemies, including joining and leaving. **Built**
 8. Adjust the numbers for one, two and three players
 
 ## Not in this update

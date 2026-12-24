@@ -8,12 +8,15 @@ local TestArea = require(script.Parent.TestArea)
 local FighterView = require(script.Parent.FighterView)
 local Pets = require(script.Parent.Pets)
 
-local START_DISTANCE = 16 -- stepping onto the stone circle starts a fight
-local JOIN_DISTANCE = 19 -- walk this close to join one
-local FORGET_DISTANCE = 23 -- walk this far to cancel joining, or to fight again after winning
+local START_DISTANCE = 18 -- stepping onto the stone circle starts a fight
+local JOIN_DISTANCE = 21 -- walk this close to join one
+local FORGET_DISTANCE = 25 -- walk this far to cancel joining, or to fight again after winning
 local RESPAWN_SECONDS = 8
 local IMPACT_SECONDS = 0.7 -- SpellEffects uses the same moment for impacts
 local AFTER_IMPACT_SECONDS = 0.9
+local PLAYER_X = { 0, -10, 10 } -- where each player stands in their row, in the order they join
+local ENEMY_X = { -5, 5, -15, 15 }
+local ROW_DISTANCE = 9 -- from the middle of the circle to each row
 local PET_OFFSET = Vector3.new(-3.6, 0, -1) -- the first pet stands on its player's left, a little ahead, where the camera can see it
 local CAST_ANIMATION = "rbxassetid://507770453" -- Roblox's built-in point emote
 
@@ -49,7 +52,7 @@ local function distanceTo(player, spot)
 end
 
 local function slotPosition(spot, slot, side)
-	return spot.home + Vector3.new(if slot == 1 then -4 else 4, 0, side * 9)
+	return spot.home + Vector3.new((if side == 1 then PLAYER_X else ENEMY_X)[slot], 0, side * ROW_DISTANCE)
 end
 
 local function sendState(spot, extra)
@@ -61,6 +64,7 @@ local function sendState(spot, extra)
 		for _, fighter in spot.fight.players do
 			if fighter.id == id then
 				state.hand = fighter.hand
+				state.deckLeft = #fighter.deck
 				state.chosen = fighter.choice ~= nil
 			end
 		end
@@ -144,9 +148,8 @@ local function walkIntoPlace(spot, player, slot)
 end
 
 local function addEnemy(spot)
-	spot.enemyCount += 1
-	local id = `enemy{spot.enemyCount}`
-	local slot = if spot.enemyCount % 2 == 1 then 1 else 2
+	local slot = #spot.fight.enemies + 1
+	local id = `enemy{slot}`
 	local position = slotPosition(spot, slot, -1)
 	local model = spot.idleModel or TestArea.newEnemy(position)
 	spot.idleModel = nil
@@ -156,22 +159,20 @@ local function addEnemy(spot)
 end
 
 local function admit(spot, player)
+	local taken = {}
+	for _, usedSlot in spot.players do
+		taken[usedSlot] = true
+	end
 	local slot = 1
-	for _, taken in spot.players do
-		if taken == 1 then
-			slot = 2
-		end
+	while taken[slot] do
+		slot += 1
 	end
 	spotOf[player] = spot
 	queuedAt[player] = nil
 	spot.players[player] = slot
 	spot.models[idOf(player)] = player.Character
 	Rules.addPlayer(spot.fight, idOf(player), player.DisplayName, chosenCreature[player])
-	local enemies = 0
-	for _, enemy in spot.fight.enemies do
-		enemies += if enemy.out then 0 else 1
-	end
-	if enemies < #spot.fight.players then
+	for _ = 1, Rules.enemiesNeeded(spot.fight) do
 		addEnemy(spot)
 	end
 	sendState(spot)
@@ -286,7 +287,7 @@ local function resetSpot(spot, wait)
 	for id in spot.pets do
 		removePet(spot, id)
 	end
-	spot.models, spot.players, spot.idleModel, spot.enemyCount = {}, {}, nil, 0
+	spot.models, spot.players, spot.idleModel = {}, {}, nil
 	task.wait(wait)
 	spot.idleModel = TestArea.newEnemy(spot.home)
 	spot.busy = false
@@ -385,7 +386,7 @@ function Runner.start(fightRemotes)
 	remotes = fightRemotes
 	TestArea.build()
 	for _, home in TestArea.EnemyHomes do
-		table.insert(spots, { home = home, models = {}, pets = {}, players = {}, enemyCount = 0, idleModel = TestArea.newEnemy(home) })
+		table.insert(spots, { home = home, models = {}, pets = {}, players = {}, idleModel = TestArea.newEnemy(home) })
 	end
 
 	local function onPlayer(player)

@@ -2,7 +2,8 @@
 -- Design: "First playable version" and "Starting creature and cards" in the design vault.
 local FightData = {}
 
-FightData.MaxPlayers = 2
+FightData.MaxPlayers = 3
+FightData.EnemiesForPlayers = { 1, 2, 4 } -- how many enemies one, two and three players face
 FightData.ChooseSeconds = 30
 FightData.HandSize = 5
 FightData.CopiesPerSpell = 3

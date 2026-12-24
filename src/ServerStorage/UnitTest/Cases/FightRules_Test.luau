@@ -63,16 +63,68 @@ return function(t)
 		expect.equal(f.players[1].energy, 6)
 	end)
 
-	-- Used cards are reshuffled when the deck is empty.
-	t.test("hand refills from used cards when the deck runs out", function()
+	-- Discarded cards never come back: a 9 card deck gives 5, then 4, then nothing.
+	t.test("discarded cards stay gone", function()
 		local f = start("PetA")
 		local p = f.players[1]
-		for _ = 1, 6 do
+		local sizes = {}
+		for _ = 1, 3 do
+			table.insert(sizes, #p.hand)
 			while #p.hand > 0 do Rules.discard(f, "p1", p.hand[1].id) end
 			Rules.startRound(f)
-			expect.equal(#p.hand, 5)
-			expect.equal(#p.hand + #p.deck + #p.used, 9)
 		end
+		expect.deepEqual(sizes, { 5, 4, 0 })
+	end)
+
+	-- Played cards never come back either. The deck starts with 3 Big Hits on top of 3 Power Ups.
+	t.test("played cards stay gone", function()
+		local f = start("PetA")
+		f.enemies[1].health = 1000
+		local p = f.players[1]
+		p.maxHealth, p.health = 1000, 1000
+		for _ = 1, 9 do
+			p.energy = 6
+			expect.truthy(Rules.cast(f, "p1", p.hand[1].id, "e1"))
+			Rules.playRound(f)
+			Rules.startRound(f)
+		end
+		expect.equal(#p.hand, 0)
+	end)
+
+	-- With no cards left a player stays in the fight, can only pass, and can still be hit.
+	t.test("a player with no cards can still pass", function()
+		local f = start("PetA")
+		local p = f.players[1]
+		p.deck, p.hand = {}, {}
+		expect.truthy(Rules.pass(f, "p1"))
+		Rules.playRound(f)
+		expect.equal(p.health, 92)
+		expect.equal(Rules.result(f), nil)
+	end)
+
+	-- One player faces 1 enemy, two face 2 and three face 4.
+	t.test("enemies grow with the number of players", function()
+		local f = Rules.new(function(n) return n end)
+		local totals = {}
+		for i = 1, 3 do
+			Rules.addPlayer(f, "p" .. i, "Player", "PetA")
+			for _ = 1, Rules.enemiesNeeded(f) do Rules.addEnemy(f, "e" .. #f.enemies + 1) end
+			table.insert(totals, #f.enemies)
+		end
+		expect.deepEqual(totals, { 1, 2, 4 })
+	end)
+
+	-- Enemies stay when a player leaves, and coming back does not bring more, even if some were defeated.
+	t.test("leaving and rejoining does not change the enemies", function()
+		local f = Rules.new(function(n) return n end)
+		for i = 1, 3 do Rules.addPlayer(f, "p" .. i, "Player", "PetA") end
+		for i = 1, 4 do Rules.addEnemy(f, "e" .. i) end
+		f.enemies[1].out = true
+		Rules.removePlayer(f, "p3")
+		expect.equal(#f.enemies, 4)
+		expect.equal(Rules.enemiesNeeded(f), 0)
+		Rules.addPlayer(f, "p3", "Player", "PetA")
+		expect.equal(Rules.enemiesNeeded(f), 0)
 	end)
 
 	-- Refused choices: too expensive, not owned, bad target, choosing twice.

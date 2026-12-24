@@ -45,7 +45,7 @@ function Rules.addPlayer(fight, id, name, creatureId)
 	assert(not find(fight.players, id), "Player is already in this fight")
 	local player = {
 		id = id, name = name, health = Data.PlayerHealth, maxHealth = Data.PlayerHealth,
-		energy = 0, deck = {}, hand = {}, used = {}, effects = {}, out = false,
+		energy = 0, deck = {}, hand = {}, effects = {}, out = false,
 	}
 	for _, spell in creature.moves do
 		for _ = 1, Data.CopiesPerSpell do
@@ -68,7 +68,13 @@ function Rules.addEnemy(fight, id)
 	return enemy
 end
 
--- A player who leaves is removed completely.
+-- How many enemies must be added for the current number of players. Defeated enemies count, so
+-- leaving and coming back never brings more.
+function Rules.enemiesNeeded(fight)
+	return math.max(0, (Data.EnemiesForPlayers[#fight.players] or 0) - #fight.enemies)
+end
+
+-- A player who leaves is removed completely. The enemies stay.
 function Rules.removePlayer(fight, id)
 	local player = find(fight.players, id)
 	if player then
@@ -83,14 +89,8 @@ function Rules.startRound(fight)
 		player.choice = nil
 		if not player.out then
 			player.energy = math.min(Data.MaxEnergy, player.energy + 1)
-			while #player.hand < Data.HandSize do
-				if #player.deck == 0 then
-					player.deck, player.used = player.used, {}
-					shuffle(fight, player.deck)
-				end
-				if #player.deck == 0 then
-					break
-				end
+			-- Played and discarded cards are gone, so the deck and hand can run out.
+			while #player.hand < Data.HandSize and #player.deck > 0 do
 				table.insert(player.hand, table.remove(player.deck))
 			end
 		end
@@ -128,7 +128,7 @@ function Rules.discard(fight, id, cardId)
 	if not index then
 		return false
 	end
-	table.insert(player.used, table.remove(player.hand, index))
+	table.remove(player.hand, index)
 	return true
 end
 
@@ -259,7 +259,6 @@ function Rules.playRound(fight)
 		local choice = player.choice
 		if choice and choice.cardId and not player.out and not Rules.result(fight) then
 			local card = table.remove(player.hand, cardIndex(player, choice.cardId))
-			table.insert(player.used, card)
 			record(card.spell, player.id, castSpell(fight, player, card, choice.targetId))
 		end
 	end

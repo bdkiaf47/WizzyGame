@@ -49,23 +49,27 @@ local BUILD = {
 	end,
 }
 
-local shown = {} -- model -> { gui, bar, title, status, signs }
+local shown = {} -- model -> { gui, bar, title, health, status, signs }
 
 local function build(model)
 	local gui = create("BillboardGui", {
-		Name = TAG, Size = UDim2.fromOffset(170, 58), StudsOffsetWorldSpace = Vector3.new(0, 5, 0),
+		Name = TAG, Size = UDim2.fromOffset(96, 58), ClipsDescendants = false, StudsOffsetWorldSpace = Vector3.new(0, 5, 0),
 		MaxDistance = 130, Adornee = model.PrimaryPart,
 	}, model)
 	local function label(y, height)
 		return create("TextLabel", {
 			BackgroundTransparency = 1, Position = UDim2.fromOffset(0, y), Size = UDim2.new(1, 0, 0, height),
-			Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = Color3.new(1, 1, 1), TextStrokeTransparency = 0.4,
+			Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = Color3.new(1, 1, 1), TextStrokeTransparency = 0.4, TextTruncate = Enum.TextTruncate.AtEnd,
 		}, gui)
 	end
 	local title = label(0, 18)
-	local back = create("Frame", { Position = UDim2.fromOffset(10, 20), Size = UDim2.new(1, -20, 0, 14), BackgroundColor3 = Color3.fromRGB(35, 35, 40), BorderSizePixel = 0 }, gui)
+	local back = create("Frame", { Position = UDim2.fromOffset(6, 20), Size = UDim2.new(1, -12, 0, 14), BackgroundColor3 = Color3.fromRGB(35, 35, 40), BorderSizePixel = 0 }, gui)
 	local bar = create("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(80, 200, 100), BorderSizePixel = 0 }, back)
-	local view = { gui = gui, bar = bar, title = title, status = label(36, 18), signs = {} }
+	local health = label(20, 14)
+	health.TextSize, health.ZIndex = 12, 2
+	local status = label(36, 18)
+	status.TextTruncate = Enum.TextTruncate.None -- may run wider than the bar, so warnings are never cut off
+	local view = { gui = gui, bar = bar, title = title, health = health, status = status, signs = {} }
 	shown[model] = view
 	return view
 end
@@ -92,7 +96,8 @@ function FighterView.update(model, fighter)
 		return
 	end
 	local view = shown[model] or build(model)
-	view.title.Text = `{fighter.name}  {fighter.health}/{fighter.maxHealth}`
+	view.title.Text = fighter.name
+	view.health.Text = `{fighter.health}/{fighter.maxHealth}`
 	view.bar.Size = UDim2.fromScale(fighter.health / fighter.maxHealth, 1)
 	view.status.Text = describe(fighter)
 	for name, make in BUILD do
