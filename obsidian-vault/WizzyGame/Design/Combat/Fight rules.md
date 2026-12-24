@@ -25,6 +25,7 @@ The basic shape of a fight, which everything else in [[Combat]] builds on.
 - **Creatures stand in front of their player** for the whole fight.
 - **Each move a creature knows adds cards to the deck.** Players choose how many copies of each, up to a limit. See [[Deck building]]. Players can teach creatures more moves. See [[World Level and Character Level]]. The cards from all of a player's creatures are shuffled into one deck.
 - **One card a round.** Each player plays one card a round, however many creatures they bring.
+- **Enemies stay when a player leaves** mid-fight, even if the remaining players are outnumbered.
 - **A full fight is 3v4:** three players against four enemies.
 - **Enemies grow with the number of players:**
 
@@ -36,5 +37,4 @@ The basic shape of a fight, which everything else in [[Combat]] builds on.
 
 ## Open questions
 
-- [ ] When a player leaves mid-fight, do the enemies that came with them leave too? MasonO47 proposes no: the enemies stay, even if the remaining players are outnumbered.
 - [ ] Can boss fights use different numbers?

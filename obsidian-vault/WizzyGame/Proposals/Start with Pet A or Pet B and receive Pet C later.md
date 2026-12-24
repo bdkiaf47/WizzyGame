@@ -1,7 +1,8 @@
 ---
 type: proposal
-status: proposed
+status: approved
 approved_by:
+  - bdkiaf47
   - MasonO47
 changes:
   - "[[Starting creature and cards]]"
@@ -39,3 +40,5 @@ Still to decide:
 - [ ] When does a player receive Pet C, and what gives it to them?
 
 ## Outcome
+
+Approved by both developers. See [[Pet C is not a starting pet]].

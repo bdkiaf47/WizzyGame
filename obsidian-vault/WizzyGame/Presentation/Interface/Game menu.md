@@ -1,6 +1,6 @@
 ---
 type: design
-status: implemented
+status: approved
 approved_by:
   - both developers
 related:
@@ -18,7 +18,7 @@ One simple menu for looking at your character and your deck. This was recorded o
 
 ## How it works
 
-- **Choosing a creature:** the first screen shows the three starting creatures with their moves. The player picks one. This replaces the choice between Attack and Support.
+- **Choosing a creature:** the first screen shows the two starting creatures with their moves. The game still shows three. The player picks one. This replaces the choice between Attack and Support.
 - **Opening the menu:** a button on the left of the screen, or the M key. The same key or an X closes it.
 - **During a fight:** the menu closes and its button is hidden.
 - **Character tab:** the player's avatar, name, health and three creature slots. Slots without a creature are shown as empty.

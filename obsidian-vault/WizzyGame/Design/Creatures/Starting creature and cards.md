@@ -1,6 +1,6 @@
 ---
 type: design
-status: implemented
+status: approved
 approved_by:
   - both developers
 related:
@@ -23,7 +23,7 @@ Replace the two test spell sets with creatures, starting with one. This was reco
 
 ## How it works
 
-- A player chooses one of three placeholder creatures when they join. More can be earned later.
+- A player chooses Pet A or Pet B when they join. Everyone receives Pet C later, as their second pet. More can be earned after that.
 - Each creature starts with 3 moves.
 - The starting deck has 3 copies of the card for each move, which is the most allowed. See [[Deck building]]. One creature with 3 moves makes a 9-card deck.
 - Every starting creature has at least one move that does damage, so it can win a fight alone.
@@ -46,9 +46,10 @@ Group Heal is not used by any creature for now.
 - Earning more creatures, or bringing more than one
 - Saving
 - Changing how many copies of a card are in the deck
-- Showing creatures in a fight
+- Offering only Pet A and Pet B at the start. The game still offers all three.
 
 ## Open questions
 
-- [ ] How should Pet C win alone once played cards stop coming back? Its 3 Quick Hits do 45 damage, and the test enemy has 70 health. Being decided in [[Start with Pet A or Pet B and receive Pet C later]]
+- [ ] When does a player receive Pet C, and what gives it to them?
+- [x] How should Pet C win alone once played cards stop coming back? → It does not need to. See [[Pet C is not a starting pet]]
 - [x] Do two creatures that share a move each add 3 copies of it? → No, 3 is the most for any one card. See [[Deck building]]

@@ -22,7 +22,8 @@ Let players favor the cards they find most useful.
 - A deck can hold at most 3 copies of the same card.
 - The smallest deck is 1 card, so a player can leave moves out.
 - A played card is discarded and does not come back during that fight. Other copies of it stay in the deck.
-- A player can run out of cards during a fight.
+- A discarded card is gone for the rest of the fight too, the same as a played one.
+- A player can run out of cards during a fight. With none left they cannot attack. They can rely on allies or on damage over time already applied, flee, or stay until they are defeated.
 - The cards to choose from are the moves known by the creatures in the player's party.
 
 ## Example
@@ -31,7 +32,6 @@ A player with Pet A could keep 3 Big Hit and 3 Power Up, but only 1 Quick Hit. T
 
 ## Open questions
 
-- [ ] What can a player do once they have no cards left? Being decided in [[Decide what happens with no cards left]]
-- [ ] Does a card thrown away with the Discard button also stay gone for the fight? Being decided in [[Decide what happens with no cards left]]
+- [ ] Does the game pass automatically for a player with no cards?
 - [ ] What is the largest deck allowed? Three creatures could fill 27 cards with their starting moves, and 45 with every move unlocked.
 - [ ] Must every deck include a card that does damage, so nobody gets stuck?

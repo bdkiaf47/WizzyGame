@@ -26,21 +26,21 @@ Update 1 already has players with health, one card a round, and in-world fights,
 ## Decide first
 
 - The main rules are settled in [[Fight rules]].
-- What a player can do with no cards left, and whether discarded cards come back. Being decided in [[Decide what happens with no cards left]].
-- Whether Pet C is a starting pet. Being decided in [[Start with Pet A or Pet B and receive Pet C later]].
-- What happens to the enemies that came with a player who then leaves. In Update 1 the remaining player has to fight them all. See the open question in [[Fight rules]].
+- What happens with no cards left is settled in [[Deck building]].
+- When a player receives Pet C, and what gives it to them. See [[Starting creature and cards]].
 
 ## Build steps
 
 Each step ends with something we can try.
 
-1. Agree on the points above
+1. Agree on the point above
 2. Turn the current spells into cards from a few placeholder creatures
 3. Choosing a starting creature, and the menu with its Character and Deck tabs
-4. Played cards staying gone for the rest of the fight
-5. Showing creatures in front of their player, and having the right one act when its card is played
-6. Three players and up to four enemies, including joining and leaving
-7. Adjust the numbers for one, two and three players
+4. Played and discarded cards staying gone for the rest of the fight
+5. Starting with Pet A or Pet B, receiving Pet C later, and bringing more than one pet
+6. Showing creatures in front of their player, and having the right one act when its card is played
+7. Three players and up to four enemies, including joining and leaving
+8. Adjust the numbers for one, two and three players
 
 ## Not in this update
 
