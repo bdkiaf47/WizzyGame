@@ -4,7 +4,7 @@ status: idea
 approved_by: []
 slot: ""
 rarity: ""
-school: ""
+used_by: ""
 grants: []
 acquired_from: []
 implemented_in: []

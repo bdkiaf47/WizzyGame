@@ -1,19 +1,19 @@
 ---
 type: update
-update: 10
+update: 11
 status: idea
 approved_by: []
 goal: "Create our first real challenge for a prepared group"
 size: Large
 builds_on:
-  - "[[Update 9 - Parties and bigger fights]]"
+  - "[[Update 10 - Groups and bigger fights]]"
 implemented_in: []
 ---
-# Update 10 - First dungeon and boss
+# Update 11 - First dungeon and boss
 
 **Goal:** Create our first real challenge for a prepared group.
 
-It brings together everything so far: decks, schools, levels, equipment and teamwork.
+It brings together everything so far: creatures, decks, levels, equipment and teamwork.
 
 ## What players will notice
 
@@ -33,7 +33,7 @@ It brings together everything so far: decks, schools, levels, equipment and team
 Each step ends with something we can try.
 
 1. Design the boss on paper around one clear idea
-2. Build the boss alone and test it with real decks
+2. Build the boss alone and test it with real parties
 3. Add the special rules the boss needs
 4. Build the dungeon and its smaller fights
 5. Private copies, leaving and rejoining
@@ -47,6 +47,6 @@ Each step ends with something we can try.
 
 ## Done when
 
-- Groups fail, change their decks, and come back
+- Groups fail, change their parties, and come back
 - Players win because they understood the boss, not only because of their level
 - A lost connection does not ruin the run for everyone

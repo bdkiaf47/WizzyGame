@@ -3,7 +3,7 @@ type: area
 ---
 # Characters
 
-The people and creatures that players meet.
+The people and story figures that players meet. Creatures that fight for players are in [[Creatures]].
 
 - **Agreed direction:** [[Vision#Quests and narrative]]
 - **Related areas:** [[Story and lore]], [[Quests]], [[Worlds and regions]]
@@ -11,7 +11,7 @@ The people and creatures that players meet.
 ## Open questions
 
 - [ ] Who introduces players to the world?
-- [ ] Who teaches each kind of magic?
+- [ ] Who teaches players about creatures?
 - [ ] Who or what opposes the players?
 
 ## Notes in this area

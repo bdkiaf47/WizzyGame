@@ -4,8 +4,8 @@ status: idea
 approved_by: []
 rank: ""
 region: ""
-school: ""
-spells: []
+creature_type: ""
+attacks: []
 drops: []
 implemented_in: []
 ---

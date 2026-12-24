@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed the design direction from wizards to creatures: each player has a party of up to three, and cards are their creatures' attacks. Updated the vault and roadmap to match. The game itself still uses the wizard version.
 - Added a detailed update roadmap to the design vault, with a note for each planned update. ROADMAP.md now covers only team setup.
 - Built the first playable version: a test area, one enemy type, two test spell sets, and turn-based fights for one or two players. Added tests for the fight rules.
 - Code now goes straight to main instead of through pull requests. Claude reviews and tests it, the developer tries it in Studio, and Claude pushes after a yes.

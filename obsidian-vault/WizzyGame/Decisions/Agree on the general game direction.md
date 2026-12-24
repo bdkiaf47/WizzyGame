@@ -22,4 +22,6 @@ This was recorded when the vault was set up, on one developer's word that both a
 
 ## What this does not decide
 
+> The wizard theme agreed here was later replaced. See [[Change from wizards to creatures]].
+
 Lore, names, characters, quests, equipment, schools, spells, formulas, balance and world structure. The [[Supplementary systems]] also remain ideas.

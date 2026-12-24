@@ -1,8 +1,9 @@
 ---
-type: spell
+type: attack
 status: idea
 approved_by: []
-school: ""
+creatures: []
+creature_type: ""
 role: ""
 target: ""
 cost:

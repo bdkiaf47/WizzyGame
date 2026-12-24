@@ -7,19 +7,20 @@ approved_by: []
 
 Possible systems from our original brief. None is confirmed. When we want to explore one seriously, give it its own note from the Design note template and link it here.
 
-- Magical familiars and collectible pets, with training and progression
 - Mounts and alternative transportation
 - Player housing and decoration
 - Crafting and resource gathering
-- Gardening and magical professions
-- Potions and consumable magical items
+- Gardening and other professions
+- Potions and consumable items
 - Collectible achievements and titles
-- Spell mastery and additional spell variants
+- Attack mastery and additional attack variants
 - Collection logs and bestiaries
 - Optional challenge encounters
 - Seasonal activities and world events
 - Cosmetic customization
-- Other professions and activities outside combat
+- Other activities outside combat
+
+Collectible pets used to be on this list. Creatures are now the core of the game. See [[Creatures]].
 
 ## Open questions
 

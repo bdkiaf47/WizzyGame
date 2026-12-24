@@ -3,16 +3,18 @@ type: area
 ---
 # Progression
 
-How characters grow and specialize.
+How players and their creatures grow.
 
-- **Agreed direction:** [[Vision#Character progression]]
-- **Related areas:** [[Schools of magic]], [[Spells]], [[Equipment and loot]], [[Quests]]
+- **Agreed direction:** [[Vision#Progression]]
+- **Related areas:** [[Creatures]], [[Creature types]], [[Attacks]], [[Equipment and loot]], [[Quests]]
 
 ## Open questions
 
-- [ ] Are there levels, and is there a cap?
-- [ ] Which attributes do characters have, and what do they affect?
-- [ ] How do players specialize beyond their school?
+- [ ] Who levels up: the player, each creature or both?
+- [ ] Is there a level cap?
+- [ ] Which attributes exist, and what do they affect?
+- [ ] How do players specialize beyond choosing creatures?
+- [ ] How does a newly gained creature catch up with the rest of the party?
 - [ ] Can players undo build choices?
 - [ ] How do friends at different levels play together?
 

@@ -1,15 +1,15 @@
 ---
 type: update
-update: 7
+update: 8
 status: idea
 approved_by: []
 goal: "Give players a reason to go places, and start our story"
 size: Large
 builds_on:
-  - "[[Update 6 - First hub and region]]"
+  - "[[Update 7 - First hub and region]]"
 implemented_in: []
 ---
-# Update 7 - Quests and story
+# Update 8 - Quests and story
 
 **Goal:** Give players a reason to go places, and start our story.
 
@@ -20,7 +20,7 @@ Quests connect fights, exploration and characters into one adventure.
 - Characters to talk to
 - A quest list and clear directions
 - The first chapter of the main story, plus a few side quests
-- Rewards that feed into leveling and spells
+- Rewards that feed into leveling and creatures
 
 ## Decide first
 

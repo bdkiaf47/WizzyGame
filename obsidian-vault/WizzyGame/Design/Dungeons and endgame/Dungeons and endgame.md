@@ -12,7 +12,8 @@ Multi-fight areas and long-term challenges.
 
 - [ ] Does each group get its own private copy of a dungeon?
 - [ ] What happens if someone leaves or disconnects partway through?
-- [ ] Can dungeons be completed solo?
+- [ ] Can dungeons be completed solo with a party of three creatures?
+- [ ] Do creatures recover between fights in a dungeon?
 - [ ] What keeps players coming back after the main story?
 
 ## Notes in this area

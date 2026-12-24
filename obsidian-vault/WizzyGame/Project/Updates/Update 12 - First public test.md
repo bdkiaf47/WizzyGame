@@ -1,15 +1,15 @@
 ---
 type: update
-update: 11
+update: 12
 status: idea
 approved_by: []
 goal: "Let people we do not know play it, and learn from them"
 size: Medium
 builds_on:
-  - "[[Update 10 - First dungeon and boss]]"
+  - "[[Update 11 - First dungeon and boss]]"
 implemented_in: []
 ---
-# Update 11 - First public test
+# Update 12 - First public test
 
 **Goal:** Let people we do not know play it, and learn from them.
 

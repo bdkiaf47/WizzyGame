@@ -6,7 +6,7 @@ type: area
 The places in the game and how they connect.
 
 - **Agreed direction:** [[Vision#World and exploration]]
-- **Related areas:** [[Exploration]], [[Story and lore]], [[Characters]], [[Enemies and bosses]]
+- **Related areas:** [[Exploration]], [[Story and lore]], [[Characters]], [[Creatures]], [[Enemies and bosses]]
 
 ## Open questions
 

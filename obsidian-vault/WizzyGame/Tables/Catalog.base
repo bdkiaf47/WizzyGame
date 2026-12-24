@@ -3,24 +3,38 @@ filters:
     - '!file.inFolder("Templates")'
 views:
   - type: table
-    name: Spells
+    name: Creatures
     filters:
       and:
-        - 'type == "spell"'
+        - 'type == "creature"'
     order:
       - file.name
       - status
-      - school
+      - creature_type
+      - role
+      - region
+      - attacks
+      - acquired_from
+  - type: table
+    name: Attacks
+    filters:
+      and:
+        - 'type == "attack"'
+    order:
+      - file.name
+      - status
+      - creatures
+      - creature_type
       - role
       - target
       - cost
       - effects
       - acquired_from
   - type: table
-    name: Schools
+    name: Creature types
     filters:
       and:
-        - 'type == "school"'
+        - 'type == "creature type"'
     order:
       - file.name
       - status
@@ -48,8 +62,8 @@ views:
       - status
       - rank
       - region
-      - school
-      - spells
+      - creature_type
+      - attacks
       - drops
   - type: table
     name: Items
@@ -61,7 +75,7 @@ views:
       - status
       - slot
       - rarity
-      - school
+      - used_by
       - grants
       - acquired_from
   - type: table

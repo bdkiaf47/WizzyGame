@@ -3,16 +3,17 @@ type: area
 ---
 # Story and lore
 
-The overarching story, history and rules of magic.
+The overarching story, history and rules of the world.
 
 - **Agreed direction:** [[Vision#Quests and narrative]]
-- **Related areas:** [[Worlds and regions]], [[Characters]], [[Quests]], [[Schools of magic]]
+- **Related areas:** [[Worlds and regions]], [[Characters]], [[Quests]], [[Creatures]]
 
 ## Open questions
 
 - [ ] What is the central conflict?
 - [ ] Who is the player in this world?
-- [ ] Where does magic come from, and why do schools exist?
+- [ ] Where do creatures come from, and why do they fight alongside people?
+- [ ] Is there still magic in this world, and what is it?
 - [ ] What tone do we want: whimsical, serious or a mix?
 
 ## Notes in this area

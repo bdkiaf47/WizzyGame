@@ -10,16 +10,17 @@ This vault is the shared source of truth for our game's design. New here, or an 
 - [[Update roadmap]]: what we are building, in what order, and what to decide first
 - [[Open questions]]: every unanswered question in the vault
 - [[Design status.base|Design status]]: notes by status, including those waiting for approval
-- [[Catalog.base|Catalog]]: tables of spells, schools, enemies, items and quests
+- [[Catalog.base|Catalog]]: tables of creatures, attacks, enemies, items and quests
 - [[Glossary]]: the terms we use
 
 ## Game design
 
 - [[Exploration]]
 - [[Combat]]
-- [[Spells]]
+- [[Creatures]]
+- [[Attacks]]
 - [[Decks]]
-- [[Schools of magic]]
+- [[Creature types]]
 - [[Progression]]
 - [[Enemies and bosses]]
 - [[Dungeons and endgame]]
@@ -37,7 +38,7 @@ This vault is the shared source of truth for our game's design. New here, or an 
 ## Look, sound and feel
 
 - [[Art direction]]
-- [[Spell effects and animation]]
+- [[Attack effects and animation]]
 - [[Audio direction]]
 - [[Interface]]
 
@@ -49,4 +50,4 @@ Team setup tasks, such as connecting tools, are in `ROADMAP.md` at the root of t
 
 ## Ideas
 
-- [[Supplementary systems]]: pets, housing, crafting and other possibilities we have not committed to
+- [[Supplementary systems]]: mounts, housing, crafting and other possibilities we have not committed to

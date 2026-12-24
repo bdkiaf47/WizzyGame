@@ -50,9 +50,9 @@ Each area has its own folder and an area page of the same name, such as [[Combat
 2. Create the note in the right folder and run **Templates: Insert template** from the command palette.
 3. Give it a unique, plain name, such as `Shield` rather than `Status effect 3`.
 4. Fill in what you know and leave the rest blank. Do not guess values to complete a template.
-5. Link to related notes with `[[Note name]]`, including inside properties: `school: "[[Name of school]]"`.
+5. Link to related notes with `[[Note name]]`, including inside properties: `creature_type: "[[Name of type]]"`.
 
-Write each fact in one place and link to it from everywhere else. If a spell applies a status effect, the spell links to the effect and does not explain it again.
+Write each fact in one place and link to it from everywhere else. If an attack applies a status effect, the attack links to the effect and does not explain it again.
 
 ## How something becomes approved
 

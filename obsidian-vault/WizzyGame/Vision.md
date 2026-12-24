@@ -7,111 +7,123 @@ implemented_in: []
 ---
 # Vision
 
-A fully 3D fantasy MMORPG on Roblox about wizardry: magical adventure, spell collecting, strategic card-based combat against computer-controlled enemies, and playing together.
+A fully 3D fantasy MMORPG on Roblox about adventuring with creatures: exploring, building a party of up to three creatures, strategic card-based combat against computer-controlled enemies, and playing solo or together.
 
-Wizard101 is the main gameplay inspiration. Our worlds, characters, creatures, schools, spells, story, art direction and progression must be our own.
+Players are not wizards. Their creatures do the fighting, and the cards players draw are their creatures' attacks. See [[Change from wizards to creatures]].
 
-This page is the agreed general direction. It does not settle specifics: names, numbers, formulas, schools, lore, quests, equipment and world structure are all still open. Where a line says "may" or "potential", even the feature itself is undecided. See [[Agree on the general game direction]].
+Wizard101 is still the main inspiration for how fights work. Our worlds, characters, creatures, attacks, story, art direction and progression must be our own.
+
+This page is the agreed general direction. It does not settle specifics: names, numbers, formulas, creatures, attacks, lore, quests, equipment and world structure are all still open. Where a line says "may" or "potential", even the feature itself is undecided. See [[Agree on the general game direction]].
 
 ## World and exploration
 
 - A shared multiplayer world that players explore freely in third person.
-- Several connected magical worlds and regions, each with its own environments, cultures, enemies, settlements and stories.
-- Central social hubs for meeting players, taking quests, buying equipment, learning magic and preparing for adventures.
+- Several connected fantasy worlds and regions, each with its own environments, cultures, enemies, settlements and stories.
+- Central social hubs for meeting players, taking quests, buying equipment and preparing creatures for adventures.
 - New regions open gradually through character progression and quests.
 - Roaming enemies, hidden areas, optional encounters, secret locations and discoverable rewards.
 - Spaces that fit exploration, socializing and several fights at once.
-- Vendors, magic instructors, quest givers and other characters throughout the world.
+- Vendors, instructors, quest givers and other characters throughout the world.
+
+## Creatures and parties
+
+- Each player has a party of at most three creatures.
+- Creatures fight on the player's behalf.
+- Players can play solo with their own party, or team up with other players who bring theirs.
+- Creatures differ in their attacks, strengths, weaknesses and roles, so which creatures a player brings matters.
+- Each creature has its own look and sounds.
+
+How players get creatures, and whether all three fight at once, are still open. See [[Creatures]].
 
 ## In-world turn-based combat
 
 - Strategic, card-based, turn-based fights against computer-controlled enemies that physically take place in the 3D world.
 - Fights start by approaching enemies, entering hostile areas or interacting with set encounters.
-- Players move from free movement into combat positions without leaving the environment.
-- Nearby players can see the whole fight: wizards, enemies, summoned creatures, effects and casting animations.
+- Players and their creatures move from free movement into combat positions without leaving the environment.
+- Nearby players can see the whole fight: players, their creatures, enemies, effects and attack animations.
 - Nearby players can join eligible fights in progress.
-- Rounds involve choosing a spell, choosing a target, committing, and resolving actions in sequence.
+- Rounds involve choosing an attack card, choosing a target, committing, and resolving actions in sequence.
 - Fights work both solo and cooperatively.
-- Players manage resources, weighing immediate action against preparing stronger spells.
+- Players manage resources, weighing immediate action against preparing stronger attacks.
 - Targeting, resistances, weaknesses and status effects matter tactically.
 - Clear victory and defeat conditions, rewards, and a seamless return to exploration.
 
-This should not feel like a traditional 2D card game. Cards are how players choose spells; the casting and fighting happen in the 3D world.
+This should not feel like a traditional 2D card game. Cards are how players tell their creatures what to do; the fighting happens in the 3D world.
 
-## Spell cards and decks
+## Attack cards and decks
 
-- Spell cards that players collect and learn.
-- Customizable decks prepared outside combat, with a hand drawn from the deck during a fight.
+- Cards that represent the attacks of the creatures in the player's party.
+- A hand of cards drawn during a fight.
+- Choices made outside combat, such as which creatures to bring, that shape which cards can be drawn.
 - Deck building shaped by compatibility, costs, availability and tactical roles.
-- Deck capacity and per-card limits that make players choose deliberately.
-- Different decks for ordinary enemies, hard bosses, solo play and group play.
-- Offensive, defensive, healing, supportive and utility spells.
+- Limits that make players choose deliberately.
+- Different parties and decks for ordinary enemies, hard bosses, solo play and group play.
+- Offensive, defensive, healing, supportive and utility cards.
 - Single-target and area attacks, and damage and healing over time.
-- Shields, traps, buffs, debuffs, resistance manipulation, summons and other interactions.
-- More spells to discover, unlock or learn through progression and various activities.
-- Potential spell enhancements, variants and equipment-granted spells.
+- Shields, traps, buffs, debuffs, resistance manipulation and other interactions.
+- More attacks to discover, unlock or learn through progression and various activities.
+- Potential attack enhancements, variants and equipment-granted attacks.
 
-Variety and strategic usefulness matter. Progression should not be only a chase for spells with bigger damage numbers.
+Variety and strategic usefulness matter. Progression should not be only a chase for attacks with bigger damage numbers.
 
-## Spellcasting and visual presentation
+## Attacks and visual presentation
 
-- Distinct casting animations.
-- Spells appear as 3D creatures, objects, projectiles, constructs, environmental phenomena and effects.
-- Summoned entities visibly interact with their targets.
-- Each magical ability has its own visual and audio identity.
+- Creatures visibly perform their attacks, with distinct animations.
+- Attacks can include 3D objects, projectiles, constructs, environmental phenomena and effects.
+- Creatures visibly interact with their targets.
+- Each attack has its own visual and audio identity.
 - Active status effects, protections, buffs and debuffs are visible.
-- Powerful spells feel cinematic, while multiplayer fights keep a reasonable pace.
+- Powerful attacks feel cinematic, while multiplayer fights keep a reasonable pace.
 - Effects are visible to participants and nearby spectators.
 
-Spellcasting should be one of the game's most recognizable and visually impressive features.
+Creatures and their attacks should be one of the game's most recognizable and visually impressive features.
 
-## Schools of magic
+## Creature types
 
-- Several distinct schools, each with its own combat identity and playstyle.
-- Players can specialize in the type of magic they prefer.
-- Schools differ in strengths, weaknesses, resistances and strategic roles.
-- Each school has its own spell progression, with ways to pick up complementary spells from others.
-- Different specializations work together in groups.
-- Each school has its own visual theme, spell effects, equipment and identity.
-- Offensive, defensive, supportive, healing and other builds are possible.
+This replaces the schools of magic from our earlier direction. Whether creatures are grouped into types at all is open. See [[Creature types]]. Either way, we want:
 
-## Character progression
+- Creatures with distinct combat identities and playstyles.
+- Strengths, weaknesses, resistances and strategic roles that differ between creatures.
+- Creatures that work well together, within one party and across a group of players.
+- Offensive, defensive, supportive, healing and other party builds.
+
+## Progression
 
 - Persistent progression through experience, quests, combat and exploration.
-- Growing access to spells, equipment, regions and harder encounters.
-- Character attributes that affect combat and magical ability.
+- Growing access to creatures, attacks, equipment, regions and harder encounters.
+- Attributes that affect combat.
 - Meaningful specialization and varied builds.
-- New abilities gained through magical instruction.
-- Long-term goals through spell collections, equipment, achievements and difficult content.
-- Both character investment and knowledge of the combat system are rewarded.
+- New attacks for creatures as they progress.
+- Long-term goals through creature collections, equipment, achievements and difficult content.
+- Both investment in creatures and knowledge of the combat system are rewarded.
 
 ## Enemies and bosses
 
-- Diverse creatures and magical adversaries native to different regions.
+- Diverse creatures and other adversaries native to different regions.
 - Ordinary enemies, elites, quest bosses and dungeon bosses. World bosses are a potential addition.
-- Enemies have their own abilities, behavior, strengths, weaknesses and resistances, using their own spell decks or ability pools.
+- Enemies have their own abilities, behavior, strengths, weaknesses and resistances, using their own decks or ability pools.
 - Advanced fights use unique mechanics, phases, summons, conditional abilities and reactions to players.
-- Bosses reward understanding, deck preparation and cooperation, not just character statistics.
+- Bosses reward understanding, party and deck preparation, and cooperation, not just statistics.
 - Repeatable encounters offer desirable rewards.
 
 ## Dungeons and endgame
 
 - Dedicated dungeon areas with multiple fights.
-- Cooperative adventures that may need coordinated teams and specialized decks.
+- Cooperative adventures that may need coordinated groups and specialized parties.
 - Optional bosses and challenges outside the main story.
 - Rare rewards tied to specific bosses and dungeons.
-- Repeatable content that encourages better equipment, spells and strategies.
+- Repeatable content that encourages better creatures, equipment and strategies.
 - Long-term challenges that stay relevant after ordinary questing.
 
 ## Equipment and loot
 
-- Collectible wizard equipment: robes, headwear, footwear, wands, accessories and more.
-- Equipment contributes to statistics, specialization and builds, and may grant spells or unique benefits.
+- Collectible equipment. Whether the player, their creatures or both use it is open.
+- Equipment contributes to statistics, specialization and builds, and may grant attacks or unique benefits.
 - Rewards come from combat, quests, exploration, crafting, merchants and other activities.
 - Hard encounters offer rare and desirable equipment.
 - Different equipment combinations suit different playstyles.
 - Players can customize their appearance and show off accomplishments.
-- Inventory and storage hold equipment, magical items, crafting materials and other collectibles.
+- Inventory and storage hold equipment, items, crafting materials and other collectibles.
 
 ## Quests and narrative
 
@@ -120,12 +132,12 @@ Spellcasting should be one of the game's most recognizable and visually impressi
 - Main quests, side quests and optional challenges. Repeatable activities are a potential addition.
 - Characters who act as instructors, merchants, quest givers, adversaries and story figures.
 - Objectives involving combat, exploration, discovery, interaction, item collection and dungeons.
-- Quest rewards that advance characters, spells, equipment and access to content.
+- Quest rewards that advance players, creatures, equipment and access to content.
 - Reasons to travel that go beyond defeating stronger enemies.
 
 ## Economy
 
-- Earnable in-game currencies for equipment, consumables, magical items and other goods.
+- Earnable in-game currencies for equipment, consumables and other goods.
 - Merchants and vendors throughout the world.
 - Loot and materials from combat, quests, exploration and supplementary activities.
 - Meaningful rewards and spending throughout progression.
@@ -135,13 +147,13 @@ Spellcasting should be one of the game's most recognizable and visually impressi
 
 - Shared environments populated by other players.
 - Cooperative questing and combat.
-- Party formation, and help finding others for hard encounters.
+- Forming groups with other players, and help finding others for hard encounters.
 - Ways to help players met naturally in the world.
-- Publicly visible spellcasting.
+- Fights and creatures that everyone nearby can see.
 - Social hubs and gathering places.
-- Ways to display rare equipment, cosmetics, achievements and titles.
+- Ways to display rare creatures, equipment, cosmetics, achievements and titles.
 - Features that encourage friendships and regular cooperative play.
 
 ## Supplementary gameplay
 
-Pets, mounts, housing, crafting and similar systems are possibilities only. They are listed in [[Supplementary systems]].
+Mounts, housing, crafting and similar systems are possibilities only. They are listed in [[Supplementary systems]].

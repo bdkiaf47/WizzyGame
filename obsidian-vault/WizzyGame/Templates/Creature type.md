@@ -1,5 +1,5 @@
 ---
-type: school
+type: creature type
 status: idea
 approved_by: []
 role: ""
@@ -15,7 +15,7 @@ implemented_in: []
 ## How it plays
 
 
-## Working with other schools
+## Working with other types
 
 
 ## Look and sound
