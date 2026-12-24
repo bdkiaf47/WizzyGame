@@ -2,6 +2,8 @@
 
 local FighterView = {}
 local TAG = "FightView"
+local WIDTH, LINE = 10.5, 1.8 -- studs. Fighters stand at least 10.8 studs apart, so their labels never overlap.
+local GAP = 3.4 -- studs from the middle of the fighter up to the label
 
 local function create(class, props, parent)
 	local instance = Instance.new(class)
@@ -51,25 +53,26 @@ local BUILD = {
 
 local shown = {} -- model -> { gui, bar, title, health, status, signs }
 
-local function build(model)
+local function build(model, isPlayer)
+	local scale = if isPlayer then 0.6 else 1 -- players stand closer to the camera
 	local gui = create("BillboardGui", {
-		Name = TAG, Size = UDim2.fromOffset(96, 58), ClipsDescendants = false, StudsOffsetWorldSpace = Vector3.new(0, 5, 0),
+		Name = TAG, Size = UDim2.fromScale(WIDTH * scale, LINE * 3 * scale), ClipsDescendants = false, StudsOffsetWorldSpace = Vector3.new(0, GAP + LINE * 1.5 * scale, 0),
 		MaxDistance = 130, Adornee = model.PrimaryPart,
 	}, model)
-	local function label(y, height)
+	local function label(line)
 		return create("TextLabel", {
-			BackgroundTransparency = 1, Position = UDim2.fromOffset(0, y), Size = UDim2.new(1, 0, 0, height),
-			Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = Color3.new(1, 1, 1), TextStrokeTransparency = 0.4, TextTruncate = Enum.TextTruncate.AtEnd,
+			BackgroundTransparency = 1, Position = UDim2.fromScale(0, line / 3), Size = UDim2.fromScale(1, 1 / 3),
+			Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = Color3.new(1, 1, 1), TextStrokeTransparency = 0.4,
 		}, gui)
 	end
-	local title = label(0, 18)
-	local back = create("Frame", { Position = UDim2.fromOffset(6, 20), Size = UDim2.new(1, -12, 0, 14), BackgroundColor3 = Color3.fromRGB(35, 35, 40), BorderSizePixel = 0 }, gui)
+	local title = label(0)
+	local back = create("Frame", { Position = UDim2.fromScale(0.04, 1 / 3), Size = UDim2.fromScale(0.92, 0.3), BackgroundColor3 = Color3.fromRGB(35, 35, 40), BorderSizePixel = 0 }, gui)
 	local bar = create("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(80, 200, 100), BorderSizePixel = 0 }, back)
-	local health = label(20, 14)
-	health.TextSize, health.ZIndex = 12, 2
-	local status = label(36, 18)
-	status.TextTruncate = Enum.TextTruncate.None -- may run wider than the bar, so warnings are never cut off
-	local view = { gui = gui, bar = bar, title = title, health = health, status = status, signs = {} }
+	local health = label(1)
+	health.Size, health.ZIndex = back.Size, 2
+	health.Position = back.Position
+	local status = label(2)
+	local view = { gui = gui, bar = bar, title = title, health = health, status = status, scale = scale, signs = {} }
 	shown[model] = view
 	return view
 end
@@ -88,18 +91,27 @@ local function describe(fighter)
 	if e.trap then table.insert(words, "Trap") end
 	if e.burn then table.insert(words, `Burn {e.burn}`) end
 	if e.charging then table.insert(words, "CHARGING!") end
-	return table.concat(words, "  ")
+	-- Two on each line, so long lists stay readable.
+	local lines = {}
+	for i = 1, #words, 2 do
+		table.insert(lines, table.concat(words, "  ", i, math.min(i + 1, #words)))
+	end
+	return table.concat(lines, "\n"), #lines
 end
 
 function FighterView.update(model, fighter)
 	if not model or not model.Parent or not model.PrimaryPart then
 		return
 	end
-	local view = shown[model] or build(model)
+	local view = shown[model] or build(model, fighter.energy ~= nil)
 	view.title.Text = fighter.name
 	view.health.Text = `{fighter.health}/{fighter.maxHealth}`
 	view.bar.Size = UDim2.fromScale(fighter.health / fighter.maxHealth, 1)
-	view.status.Text = describe(fighter)
+	local text, lines = describe(fighter)
+	view.status.Text = text
+	lines = math.max(lines or 1, 1)
+	view.status.Size = UDim2.fromScale(1, lines / 3)
+	view.gui.StudsOffsetWorldSpace = Vector3.new(0, GAP + (lines + 0.5) * LINE * view.scale, 0) -- extra lines push the label up, not over the fighter
 	for name, make in BUILD do
 		local wanted = if name == "out" then fighter.out else fighter.effects[name]
 		if wanted and not view.signs[name] then

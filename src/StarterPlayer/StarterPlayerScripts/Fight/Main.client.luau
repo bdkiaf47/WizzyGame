@@ -20,7 +20,7 @@ local function moveCamera(center)
 	local camera = workspace.CurrentCamera
 	if center and not inFight then
 		camera.CameraType = Enum.CameraType.Scriptable
-		local view = CFrame.lookAt(center + Vector3.new(7, 16, 23), center + Vector3.new(0, 0, 2))
+		local view = CFrame.lookAt(center + Vector3.new(0, 22, 42), center + Vector3.new(0, 0, 9))
 		TweenService:Create(camera, TweenInfo.new(0.8), { CFrame = view }):Play()
 	elseif not center and inFight then
 		camera.CameraType = Enum.CameraType.Custom

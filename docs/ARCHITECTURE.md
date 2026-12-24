@@ -21,7 +21,7 @@ Server owns authoritative player data, economy, transactions and validation. Cli
 
 - ReplicatedStorage/Shared/FightData: spells, creatures and their moves, the enemy and all balance numbers.
 - ServerScriptService/Fights/FightRules: the rules only, with no world or timing. Tested by ServerStorage/UnitTest.
-- ServerScriptService/Fights/FightRunner: starting, joining, timing and cleanup. FighterView shows health and effects over heads. TestArea builds the placeholder scenery and enemies in code, and Pets builds the placeholder pets. The server decides where a pet stands; SpellEffects moves it on each player's screen.
+- ServerScriptService/Fights/FightRunner: starting, joining, timing, cleanup and where everyone stands (PlayerPlaces and EnemyPlaces). FighterView shows health and effects over heads. TestArea builds the placeholder scenery and enemies in code, and Pets builds the placeholder pets. The server decides where a pet stands; SpellEffects moves it on each player's screen.
 - StarterPlayerScripts/Interface: Ui has the shared building blocks for screens. GameMenu is the menu with the Character and Deck tabs; it only displays information.
 - StarterPlayerScripts/Fight: the starting pet choice, card screen, camera and spell effects. Clients only send requests through the FightAction remote; the server decides every result.
 

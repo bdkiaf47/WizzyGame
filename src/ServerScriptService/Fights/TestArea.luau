@@ -3,6 +3,7 @@
 local TestArea = {}
 
 TestArea.Ground = 0.1
+TestArea.Radius = 28.5 -- of each fight circle
 TestArea.Start = CFrame.new(0, 5, 8)
 TestArea.EnemyHomes = { Vector3.new(0, 0.1, -60), Vector3.new(-65, 0.1, -25), Vector3.new(65, 0.1, -25) }
 
@@ -27,7 +28,7 @@ function TestArea.build()
 	})
 	for _, home in TestArea.EnemyHomes do
 		part(folder, {
-			Name = "FightCircle", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.2, 38, 38),
+			Name = "FightCircle", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.2, TestArea.Radius * 2, TestArea.Radius * 2),
 			CFrame = CFrame.new(home) * CFrame.Angles(0, 0, math.rad(90)),
 			Color = Color3.fromRGB(150, 140, 120), Material = Enum.Material.Cobblestone, CanCollide = false,
 		})

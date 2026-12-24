@@ -8,19 +8,22 @@ local TestArea = require(script.Parent.TestArea)
 local FighterView = require(script.Parent.FighterView)
 local Pets = require(script.Parent.Pets)
 
-local START_DISTANCE = 18 -- stepping onto the stone circle starts a fight
-local JOIN_DISTANCE = 21 -- walk this close to join one
-local FORGET_DISTANCE = 25 -- walk this far to cancel joining, or to fight again after winning
+local START_DISTANCE = TestArea.Radius - 1 -- stepping onto the stone circle starts a fight
+local JOIN_DISTANCE = TestArea.Radius + 2 -- walk this close to join one
+local FORGET_DISTANCE = TestArea.Radius + 6 -- walk this far to cancel joining, or to fight again after winning
 local RESPAWN_SECONDS = 8
 local IMPACT_SECONDS = 0.7 -- SpellEffects uses the same moment for impacts
 local AFTER_IMPACT_SECONDS = 0.9
-local PLAYER_X = { 0, -10, 10 } -- where each player stands in their row, in the order they join
-local ENEMY_X = { -5, 5, -15, 15 }
-local ROW_DISTANCE = 9 -- from the middle of the circle to each row
 local PET_OFFSET = Vector3.new(-3.8, 0, 0) -- the first pet stands on its player's left, level with them so the player does not hide it
 local CAST_ANIMATION = "rbxassetid://507770453" -- Roblox's built-in point emote
 
 local Runner = {}
+
+-- Where everyone stands, from the middle of the circle: two arcs facing each other, from the players' left to right.
+-- The first to join takes the first place. Anyone joining later takes the first empty one.
+Runner.PlayerPlaces = { Vector3.new(-11.6, 0, 19.4), Vector3.new(0, 0, 22.5), Vector3.new(11.6, 0, 19.4) }
+Runner.EnemyPlaces = { Vector3.new(-16.5, 0, -15.5), Vector3.new(-5.7, 0, -21.9), Vector3.new(5.7, 0, -21.9), Vector3.new(16.5, 0, -15.5) }
+
 local random = Random.new()
 local spots = {}
 local chosenCreature = {} -- player -> creature id, kept until they leave the game
@@ -49,10 +52,6 @@ local function distanceTo(player, spot)
 		return math.huge
 	end
 	return ((root.Position - spot.home) * Vector3.new(1, 0, 1)).Magnitude
-end
-
-local function slotPosition(spot, slot, side)
-	return spot.home + Vector3.new((if side == 1 then PLAYER_X else ENEMY_X)[slot], 0, side * ROW_DISTANCE)
 end
 
 local function sendState(spot, extra)
@@ -133,7 +132,7 @@ local function walkIntoPlace(spot, player, slot)
 	if not character then
 		return
 	end
-	local ground = slotPosition(spot, slot, 1)
+	local ground = spot.home + Runner.PlayerPlaces[slot]
 	humanoid:MoveTo(ground)
 	local giveUp = os.clock() + 1.5
 	while os.clock() < giveUp and root.Parent and ((root.Position - ground) * Vector3.new(1, 0, 1)).Magnitude > 1.5 do
@@ -150,7 +149,7 @@ end
 local function addEnemy(spot)
 	local slot = #spot.fight.enemies + 1
 	local id = `enemy{slot}`
-	local position = slotPosition(spot, slot, -1)
+	local position = spot.home + Runner.EnemyPlaces[slot]
 	local model = spot.idleModel or TestArea.newEnemy(position)
 	spot.idleModel = nil
 	model:PivotTo(TestArea.enemyCFrame(position))
@@ -178,7 +177,7 @@ local function admit(spot, player)
 	sendState(spot)
 	walkIntoPlace(spot, player, slot)
 	if spotOf[player] == spot then
-		spot.pets[idOf(player)] = Pets.new(chosenCreature[player], slotPosition(spot, slot, 1) + PET_OFFSET)
+		spot.pets[idOf(player)] = Pets.new(chosenCreature[player], spot.home + Runner.PlayerPlaces[slot] + PET_OFFSET)
 	end
 	showFighters(spot, Rules.view(spot.fight))
 end
