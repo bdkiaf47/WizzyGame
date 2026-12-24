@@ -20,3 +20,7 @@ Thumbs.db
 # Personal Obsidian window layout and trash; other vault settings are shared
 obsidian-vault/**/.obsidian/workspace*.json
 obsidian-vault/**/.trash/
+
+# Blender saves personal folder paths inside its files. build.py in each asset folder recreates them.
+*.blend
+*.blend1

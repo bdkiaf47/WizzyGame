@@ -31,4 +31,6 @@ Run the tests during Play, on the server: `require(game.ServerStorage.UnitTest.R
 
 Git tracks scripts and intentional technical manifests/docs. Studio MCP can create or inspect models, terrain, UI and properties; Git cannot reconstruct Studio-only edits by itself. For each material non-script edit, record its exact path, class, property/asset identifiers, creation/reproduction instructions, and who owns integration. Never assume all place content is versioned by this starter.
 
+assets/pets/PetC holds the Pet C fish: `PetC.glb` (the file that was uploaded), an FBX copy, its texture, and `build.py`, which rebuilds all of them and the Blender file. Blender files stay out of Git because Blender saves personal folder paths in them. It is 826 triangles in six parts (body, back fin, tail, two side fins, brows), so the fins can move separately. It is uploaded to Roblox as model 91873765694180, owned by bdkiaf47's Roblox account. Nothing is stored in the place: ServerScriptService/Fights/Pets loads the six meshes by their IDs when the server starts, and uses the simple placeholder shapes if they do not load. After changing the model, upload it again and put the new mesh and texture IDs in Pets.
+
 Use separate development places. Integration main is not production; publishing is a separate human-controlled action.

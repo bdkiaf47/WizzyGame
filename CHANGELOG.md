@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Pet C is now a low-poly fish in fights instead of a green placeholder. Your first pet still stands on your left, but level with you, so you no longer hide it.
 - Played and discarded cards now stay gone for the whole fight, and the screen shows how many are left in your deck. Fights now take up to three players against four enemies, on bigger circles with a higher camera.
 - Pets now appear in fights as placeholder models. When you play a card, your pet runs to the middle, attacks and runs back. Agreed that the second pet will stand on the player's right and the third behind.
 - Agreed on the basic fight rules: only players can be hurt, one card a round, and up to three players against four enemies. Most of this is not in the game yet.

@@ -17,7 +17,7 @@ local AFTER_IMPACT_SECONDS = 0.9
 local PLAYER_X = { 0, -10, 10 } -- where each player stands in their row, in the order they join
 local ENEMY_X = { -5, 5, -15, 15 }
 local ROW_DISTANCE = 9 -- from the middle of the circle to each row
-local PET_OFFSET = Vector3.new(-3.6, 0, -1) -- the first pet stands on its player's left, a little ahead, where the camera can see it
+local PET_OFFSET = Vector3.new(-3.8, 0, 0) -- the first pet stands on its player's left, level with them so the player does not hide it
 local CAST_ANIMATION = "rbxassetid://507770453" -- Roblox's built-in point emote
 
 local Runner = {}
