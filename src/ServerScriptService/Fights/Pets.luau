@@ -29,10 +29,24 @@ local LOOKS = {
 	} },
 }
 
--- Real models, made in Blender (assets/pets) and uploaded to Roblox. Each piece: its mesh, and its place from the middle of the body.
+-- Real models, made in Blender (assets/pets) and uploaded to Roblox. Each piece: its mesh, and its place in the model.
+-- A piece that can bend also has the place it bends at, and the piece it hangs from. PetMotion moves those on each player's screen.
 local MODELS = {
+	PetA = { scale = 1.3, lift = -1.3, texture = "rbxassetid://114008509428303", pieces = {
+		Body = { "rbxassetid://109919306708867", Vector3.new(0, 1.4984, -0.1793), Vector3.new(0, 1.05, 0), "Root" },
+		Head = { "rbxassetid://105332390837612", Vector3.new(0, 1.89, -0.9275), Vector3.new(0, 1.5, -0.66), "Body" },
+		Tail = { "rbxassetid://80110456901879", Vector3.new(0, 1.4459, 1.2891), Vector3.new(0, 1.07, 0.62), "Body" },
+		UpperFrontL = { "rbxassetid://137970421491756", Vector3.new(-0.3178, 0.9526, -0.5358), Vector3.new(-0.325, 1.02, -0.55), "Body" },
+		UpperFrontR = { "rbxassetid://95929162247119", Vector3.new(0.3178, 0.9526, -0.5358), Vector3.new(0.325, 1.02, -0.55), "Body" },
+		UpperHindL = { "rbxassetid://107975607948872", Vector3.new(-0.3104, 0.8837, 0.4621), Vector3.new(-0.325, 1.06, 0.42), "Body" },
+		UpperHindR = { "rbxassetid://82112668329370", Vector3.new(0.3104, 0.8837, 0.4621), Vector3.new(0.325, 1.06, 0.42), "Body" },
+		LowerFrontL = { "rbxassetid://129171104231833", Vector3.new(-0.3449, 0.3925, -0.6193), Vector3.new(-0.325, 0.7, -0.52), "UpperFrontL" },
+		LowerFrontR = { "rbxassetid://129054896187445", Vector3.new(0.3449, 0.3925, -0.6193), Vector3.new(0.325, 0.7, -0.52), "UpperFrontR" },
+		LowerHindL = { "rbxassetid://136718082842068", Vector3.new(-0.3449, 0.3817, 0.6889), Vector3.new(-0.325, 0.62, 0.6), "UpperHindL" },
+		LowerHindR = { "rbxassetid://129080221455615", Vector3.new(0.3449, 0.3817, 0.6889), Vector3.new(0.325, 0.62, 0.6), "UpperHindR" },
+	} },
 	-- The earth dragon
-	PetC = { scale = 0.7, lift = 0.133, texture = "rbxassetid://133999192004276", pieces = {
+	PetC = { turn = true, scale = 0.7, lift = 0.133, texture = "rbxassetid://133999192004276", pieces = {
 		Body = { "rbxassetid://132162346977298", Vector3.zero },
 		Head = { "rbxassetid://85503091422270", Vector3.new(0.005, 0.72, 1.963) },
 		Tail = { "rbxassetid://127830549715496", Vector3.new(0.004, -0.562, -2.507) },
@@ -42,7 +56,7 @@ local MODELS = {
 		BackRightLeg = { "rbxassetid://81031743181210", Vector3.new(-1.039, -1.131, -0.546) },
 	} },
 }
-local TURN = CFrame.Angles(0, math.pi, 0) -- the uploaded models face +Z
+local TURN = CFrame.Angles(0, math.pi, 0) -- for uploaded models that face +Z
 local loaded = {} -- creature id -> finished pieces to copy. Until these arrive, the simple shapes are used.
 
 for id, look in MODELS do
@@ -55,7 +69,7 @@ for id, look in MODELS do
 				p.TextureID = look.texture
 				p.Material = Enum.Material.SmoothPlastic
 				p.Size *= look.scale
-				p.CFrame = CFrame.new(0, look.lift, 0) * TURN * CFrame.new(piece[2] * look.scale)
+				p.CFrame = CFrame.new(0, look.lift, 0) * (if look.turn then TURN else CFrame.identity) * CFrame.new(piece[2] * look.scale)
 				table.insert(pieces, p)
 			end
 			loaded[id] = pieces
@@ -103,8 +117,31 @@ function Pets.new(creatureId, position)
 		attach(p, CFrame.new(offset))
 	end
 	if loaded[creatureId] then
+		local real = MODELS[creatureId]
 		for _, piece in loaded[creatureId] do
-			attach(piece:Clone(), piece.CFrame)
+			local p = piece:Clone()
+			if real.pieces[p.Name][3] then
+				p.CanCollide = false
+				p.Massless = true
+				p.CFrame = at * piece.CFrame
+				p.Parent = model
+			else
+				attach(p, piece.CFrame)
+			end
+		end
+		for name, piece in real.pieces do
+			if piece[3] then
+				local p, hangsFrom = model[name], model[piece[4]]
+				local bend = at * CFrame.new(piece[3] * real.scale + Vector3.new(0, real.lift, 0))
+				local joint = Instance.new("Motor6D")
+				joint.Name = "Joint"
+				joint.C0 = hangsFrom.CFrame:ToObjectSpace(bend)
+				joint.C1 = p.CFrame:ToObjectSpace(bend)
+				joint.Part0 = hangsFrom
+				joint.Part1 = p
+				joint.Parent = p
+				model:AddTag("MovingPet")
+			end
 		end
 	else
 		for _, shape in look.shapes do

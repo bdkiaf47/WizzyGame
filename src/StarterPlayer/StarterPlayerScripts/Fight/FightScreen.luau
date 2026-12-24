@@ -32,7 +32,7 @@ function FightScreen.new(send)
 
 	local screen = {}
 	local state = { phase = "free" }
-	local creatureId, targeting
+	local hasPet, targeting = false, nil
 	local draw
 
 	for index, id in Data.Starters do
@@ -93,7 +93,8 @@ function FightScreen.new(send)
 		create("UIStroke", { ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Thickness = 2, Color = if affordable then Color3.fromRGB(255, 205, 90) else Color3.fromRGB(75, 75, 90) }, face)
 		text(face, { Position = UDim2.fromOffset(8, 8), Size = UDim2.fromOffset(134, 24), Text = spell.name, Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = color })
 		text(face, { Position = UDim2.fromOffset(8, 34), Size = UDim2.fromOffset(134, 20), Text = `{spell.cost} energy`, TextColor3 = if affordable then Color3.fromRGB(255, 205, 90) else MUTED })
-		text(face, { Position = UDim2.fromOffset(8, 58), Size = UDim2.fromOffset(134, 86), Text = spell.text, TextSize = 15, TextColor3 = color })
+		text(face, { Position = UDim2.fromOffset(8, 56), Size = UDim2.fromOffset(134, 66), Text = spell.text, TextSize = 15, TextColor3 = color })
+		text(face, { Name = "Pet", Position = UDim2.fromOffset(8, 124), Size = UDim2.fromOffset(134, 18), Text = Data.Creatures[card.pet].name, TextSize = 14, TextColor3 = MUTED })
 		if canChoose then
 			button(holder, { Name = "Discard", Position = UDim2.fromOffset(25, 156), Size = UDim2.fromOffset(100, 28), Text = "Discard", TextSize = 14, BackgroundColor3 = DARK }, function()
 				send("discard", card.id)
@@ -106,8 +107,8 @@ function FightScreen.new(send)
 		empty(prompt)
 		if state.phase == "free" then
 			heading.Text = ""
-			message.Text = state.message or (if creatureId then "Walk up to an enemy to start a fight" else "")
-			picker.Visible = creatureId == nil
+			message.Text = state.message or (if hasPet then "Walk up to an enemy to start a fight" else "")
+			picker.Visible = not hasPet
 			return
 		end
 		picker.Visible = false
@@ -172,7 +173,7 @@ function FightScreen.new(send)
 			targeting = nil
 		end
 		state = newState
-		creatureId = newState.creature or creatureId
+		hasPet = hasPet or newState.party ~= nil
 		draw()
 	end
 

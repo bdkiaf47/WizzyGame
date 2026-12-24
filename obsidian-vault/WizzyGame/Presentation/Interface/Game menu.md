@@ -9,6 +9,7 @@ related:
 implemented_in:
   - src/StarterPlayer/StarterPlayerScripts/Interface
   - src/StarterPlayer/StarterPlayerScripts/Fight/FightScreen.luau
+  - src/ServerScriptService/Fights/Party.luau
 ---
 # Game menu
 
@@ -22,12 +23,13 @@ One simple menu for looking at your character and your deck. This was recorded o
 - **Opening the menu:** a button on the left of the screen, or the M key. The same key or an X closes it.
 - **During a fight:** the menu closes and its button is hidden.
 - **Character tab:** the player's avatar, name, health and three creature slots. Slots without a creature are shown as empty.
-- **Deck tab:** one card for each move, with its energy cost, its effect and how many copies are in the deck, plus the deck's total. Players can look at the deck but not change it yet. Changing it is described in [[Deck building]].
+- **Pets tab:** three slots and the pets the player owns. The player picks a slot, then a pet to put in it. A pet that is already in another slot swaps places. The last pet cannot be removed. Pets cannot be changed during a fight. See [[Players equip up to three pets]].
+- **Deck tab:** one card for each move, with its energy cost, its effect, the pet it comes from and how many copies are in the deck, plus the deck's total. Players can look at the deck but not change it yet. Changing it is described in [[Deck building]].
 
 ```
 +--------------------------------------+
-| [Character] [Deck]                 X |
-|  Pet A's cards             9 cards   |
+| [Character] [Pets] [Deck]          X |
+|  Your pets' cards          9 cards   |
 |  +---------+ +---------+ +---------+ |
 |  |Quick Hit| |Power Up | | Big Hit | |
 |  |1 energy | |1 energy | |3 energy | |

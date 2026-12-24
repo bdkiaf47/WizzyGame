@@ -1,4 +1,4 @@
--- The menu with a Character tab and a Deck tab. It only shows information; nothing here changes the game.
+-- The menu with a Character tab, a Pets tab and a Deck tab. Only the Pets tab changes something: it asks the server to equip a pet.
 -- Design: obsidian-vault/WizzyGame/Presentation/Interface/Game menu.md
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -7,9 +7,19 @@ local Data = require(ReplicatedStorage.Shared.FightData)
 local Ui = require(script.Parent.Ui)
 
 local GameMenu = {}
-local TABS = { "Character", "Deck" }
+local TABS = { "Character", "Pets", "Deck" }
 
-local function drawCharacter(content, creature)
+local function equipped(party)
+	local list = {}
+	for _, id in party.slots do
+		if id then
+			table.insert(list, id)
+		end
+	end
+	return list
+end
+
+local function drawCharacter(content, party)
 	local player = Players.LocalPlayer
 	local picture = Ui.create("ImageLabel", {
 		Name = "Avatar", Size = UDim2.fromOffset(200, 200), BackgroundColor3 = Ui.Panel, ScaleType = Enum.ScaleType.Fit,
@@ -22,8 +32,7 @@ local function drawCharacter(content, creature)
 
 	Ui.text(content, { Position = UDim2.fromOffset(230, 0), Size = UDim2.fromOffset(410, 28), Text = "Your pets", Font = Enum.Font.GothamBold, TextSize = 20, TextXAlignment = Enum.TextXAlignment.Left })
 	for slot = 1, Data.MaxCreatures do
-		-- Players have one creature for now, so the other slots are empty.
-		local inSlot = if slot == 1 then creature else nil
+		local inSlot = Data.Creatures[party.slots[slot]]
 		local box = Ui.create("Frame", { Name = "Slot" .. slot, Position = UDim2.fromOffset(230, 36 + (slot - 1) * 78), Size = UDim2.fromOffset(410, 68), BackgroundColor3 = Ui.Panel, BackgroundTransparency = if inSlot then 0 else 0.6 }, content)
 		Ui.create("UICorner", { CornerRadius = UDim.new(0, 10) }, box)
 		if inSlot then
@@ -35,36 +44,81 @@ local function drawCharacter(content, creature)
 	end
 end
 
-local function drawDeck(content, creature)
-	Ui.text(content, { Position = UDim2.fromOffset(0, 0), Size = UDim2.fromOffset(400, 28), Text = `{creature.name}'s cards`, Font = Enum.Font.GothamBold, TextSize = 20, TextXAlignment = Enum.TextXAlignment.Left })
-	Ui.text(content, { Name = "Total", Position = UDim2.fromOffset(440, 0), Size = UDim2.fromOffset(200, 28), Text = `{#creature.moves * Data.CopiesPerSpell} cards`, TextColor3 = Ui.Muted, TextXAlignment = Enum.TextXAlignment.Right })
+-- Pick a slot, then a pet to put in it.
+local function drawPets(content, party, selected, select, equip)
+	local WIDTH, STEP = 204, 218
+	local count = #equipped(party)
+	for slot = 1, Data.MaxCreatures do
+		local inSlot = Data.Creatures[party.slots[slot]]
+		local box = Ui.button(content, { Name = "Slot" .. slot, Position = UDim2.fromOffset((slot - 1) * STEP, 0), Size = UDim2.fromOffset(WIDTH, 112), Text = "", BackgroundColor3 = Ui.Panel }, function()
+			select(slot)
+		end)
+		if slot == selected then
+			Ui.create("UIStroke", { ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Thickness = 2, Color = Ui.Gold }, box)
+		end
+		Ui.text(box, { Position = UDim2.fromOffset(8, 8), Size = UDim2.new(1, -16, 0, 20), Text = `Slot {slot}`, TextSize = 14, TextColor3 = Ui.Muted })
+		Ui.text(box, { Name = "Pet", Position = UDim2.fromOffset(8, 28), Size = UDim2.new(1, -16, 0, 28), Text = if inSlot then inSlot.name else "Empty", Font = Enum.Font.GothamBold, TextSize = 20, TextColor3 = if inSlot then Ui.White else Ui.Muted })
+		if inSlot and count > 1 then
+			Ui.button(box, { Name = "Remove", Position = UDim2.fromOffset(42, 66), Size = UDim2.fromOffset(120, 36), Text = "Remove", BackgroundColor3 = Ui.Dark }, function()
+				equip(slot, nil)
+			end)
+		elseif inSlot then
+			Ui.text(box, { Position = UDim2.fromOffset(8, 62), Size = UDim2.new(1, -16, 0, 24), Text = inSlot.style, TextColor3 = Ui.Gold })
+		end
+	end
+
+	Ui.text(content, { Position = UDim2.fromOffset(0, 126), Size = UDim2.fromOffset(640, 26), Text = `Put a pet in slot {selected}`, Font = Enum.Font.GothamBold, TextSize = 18, TextXAlignment = Enum.TextXAlignment.Left })
+	for index, id in party.owned do
+		local creature = Data.Creatures[id]
+		local here = party.slots[selected] == id
+		Ui.button(content, { Name = id, Position = UDim2.fromOffset((index - 1) * STEP, 160), Size = UDim2.fromOffset(WIDTH, 54), Text = if here then `{creature.name} (here now)` else creature.name, TextSize = 18, BackgroundColor3 = if here then Ui.Panel else Ui.Accent }, function()
+			if not here then
+				equip(selected, id)
+			end
+		end)
+	end
+	Ui.text(content, { Position = UDim2.fromOffset(0, 226), Size = UDim2.fromOffset(640, 44), Text = "The pet in your first filled slot walks beside you. All equipped pets fight and add their cards to your deck.", TextColor3 = Ui.Muted, TextSize = 15, TextXAlignment = Enum.TextXAlignment.Left })
+end
+
+local function drawDeck(content, party)
+	local moves = Data.movesOf(equipped(party))
+	Ui.text(content, { Position = UDim2.fromOffset(0, 0), Size = UDim2.fromOffset(400, 28), Text = "Your pets' cards", Font = Enum.Font.GothamBold, TextSize = 20, TextXAlignment = Enum.TextXAlignment.Left })
+	Ui.text(content, { Name = "Total", Position = UDim2.fromOffset(440, 0), Size = UDim2.fromOffset(200, 28), Text = `{#moves * Data.CopiesPerSpell} cards`, TextColor3 = Ui.Muted, TextXAlignment = Enum.TextXAlignment.Right })
 	local list = Ui.create("ScrollingFrame", {
 		Name = "Cards", Position = UDim2.fromOffset(0, 40), Size = UDim2.fromOffset(640, 230), BackgroundTransparency = 1, BorderSizePixel = 0,
 		ScrollBarThickness = 6, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y,
 	}, content)
 	Ui.create("UIGridLayout", { CellSize = UDim2.fromOffset(198, 200), CellPadding = UDim2.fromOffset(12, 12), SortOrder = Enum.SortOrder.LayoutOrder }, list)
-	for index, move in creature.moves do
-		local spell = Data.Spells[move]
-		local card = Ui.create("Frame", { Name = move, BackgroundColor3 = Ui.Panel, LayoutOrder = index }, list)
+	for index, move in moves do
+		local spell = Data.Spells[move.spell]
+		local card = Ui.create("Frame", { Name = move.spell, BackgroundColor3 = Ui.Panel, LayoutOrder = index }, list)
 		Ui.create("UICorner", { CornerRadius = UDim.new(0, 10) }, card)
 		Ui.text(card, { Position = UDim2.fromOffset(10, 12), Size = UDim2.new(1, -20, 0, 26), Text = spell.name, Font = Enum.Font.GothamBold, TextSize = 20 })
 		Ui.text(card, { Position = UDim2.fromOffset(10, 40), Size = UDim2.new(1, -20, 0, 22), Text = `{spell.cost} energy`, TextColor3 = Ui.Gold })
-		Ui.text(card, { Position = UDim2.fromOffset(10, 68), Size = UDim2.new(1, -20, 0, 84), Text = spell.text })
+		Ui.text(card, { Position = UDim2.fromOffset(10, 68), Size = UDim2.new(1, -20, 0, 62), Text = spell.text })
+		Ui.text(card, { Name = "Pet", Position = UDim2.fromOffset(10, 132), Size = UDim2.new(1, -20, 0, 22), Text = Data.Creatures[move.pet].name, TextSize = 14, TextColor3 = Ui.Muted })
 		Ui.text(card, { Name = "Copies", Position = UDim2.fromOffset(10, 158), Size = UDim2.new(1, -20, 0, 30), Text = `x{Data.CopiesPerSpell}`, Font = Enum.Font.GothamBold, TextSize = 22 })
 	end
 end
 
-local DRAW = { Character = drawCharacter, Deck = drawDeck }
+local DRAW = { Character = drawCharacter, Pets = drawPets, Deck = drawDeck }
 
-function GameMenu.new()
+-- equip(slot, creatureId) asks the server for a change. No creature empties the slot.
+function GameMenu.new(equip)
 	local root = Ui.screen("GameMenu")
 	local menu = {}
-	local creatureId, fighting = nil, false
+	local party, fighting = nil, false
+	local selected = 1
 	local open, tab = false, "Character"
 	local draw
 
 	local function toggle()
 		open = not open
+		draw()
+	end
+
+	local function select(slot)
+		selected = slot
 		draw()
 	end
 
@@ -99,7 +153,7 @@ function GameMenu.new()
 	nameOpener()
 
 	function draw()
-		local available = creatureId ~= nil and not fighting
+		local available = party ~= nil and not fighting
 		open = open and available
 		context.Enabled = available
 		opener.Visible = available and not open
@@ -109,16 +163,21 @@ function GameMenu.new()
 			for name, tabButton in tabButtons do
 				tabButton.BackgroundColor3 = if name == tab then Ui.Accent else Ui.Panel
 			end
-			DRAW[tab](content, Data.Creatures[creatureId])
+			DRAW[tab](content, party, selected, select, equip)
 		end
 	end
 
-	-- Called with every fight update, so the menu knows the player's creature and when to hide.
+	function menu.setParty(newParty)
+		party = newParty
+		draw()
+	end
+
+	-- Called with every fight update, so the menu knows the player's pets and when to hide.
 	function menu.update(state)
-		local wasFighting, hadCreature = fighting, creatureId
+		local wasFighting = fighting
 		fighting = state.phase ~= "free"
-		creatureId = state.creature or creatureId
-		if fighting ~= wasFighting or creatureId ~= hadCreature then
+		party = state.party or party
+		if fighting ~= wasFighting or state.party then
 			draw()
 		end
 	end

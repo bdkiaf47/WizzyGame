@@ -18,7 +18,7 @@ The creatures in a player's party, which decide the cards that player draws. The
 - [ ] Can players change which cards a creature provides?
 - [x] Can creatures evolve or change form? → No. See [[World Level and Character Level]]
 - [x] Do creatures appear in a fight? → [[Fight rules]]
-- [ ] Do creatures follow the player around the world?
+- [x] Do creatures follow the player around the world? → The first one does. See [[Players equip up to three pets]]
 - [ ] How many creatures do we need for the first public test?
 
 ## Notes in this area

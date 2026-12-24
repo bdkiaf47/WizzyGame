@@ -40,17 +40,17 @@ local function shuffle(fight, list)
 	end
 end
 
-function Rules.addPlayer(fight, id, name, creatureId)
-	local creature = assert(Data.Creatures[creatureId], "Unknown creature")
+-- creatureIds: the pets the player brings, first pet first.
+function Rules.addPlayer(fight, id, name, creatureIds)
 	assert(not find(fight.players, id), "Player is already in this fight")
 	local player = {
 		id = id, name = name, health = Data.PlayerHealth, maxHealth = Data.PlayerHealth,
 		energy = 0, deck = {}, hand = {}, effects = {}, out = false,
 	}
-	for _, spell in creature.moves do
+	for _, move in Data.movesOf(creatureIds) do
 		for _ = 1, Data.CopiesPerSpell do
 			fight.nextCard += 1
-			table.insert(player.deck, { id = fight.nextCard, spell = spell })
+			table.insert(player.deck, { id = fight.nextCard, spell = move.spell, pet = move.pet })
 		end
 	end
 	shuffle(fight, player.deck)
@@ -251,15 +251,15 @@ end
 -- Plays the whole round and returns what happened, in order, for the runner to show.
 function Rules.playRound(fight)
 	local events = {}
-	local function record(spell, by, hits)
-		table.insert(events, { spell = spell, by = by, hits = hits, view = Rules.view(fight) })
+	local function record(spell, by, hits, pet)
+		table.insert(events, { spell = spell, by = by, hits = hits, pet = pet, view = Rules.view(fight) })
 	end
 
 	for _, player in fight.players do
 		local choice = player.choice
 		if choice and choice.cardId and not player.out and not Rules.result(fight) then
 			local card = table.remove(player.hand, cardIndex(player, choice.cardId))
-			record(card.spell, player.id, castSpell(fight, player, card, choice.targetId))
+			record(card.spell, player.id, castSpell(fight, player, card, choice.targetId), card.pet)
 		end
 	end
 

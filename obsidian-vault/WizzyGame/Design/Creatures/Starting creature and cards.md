@@ -13,6 +13,7 @@ implemented_in:
   - src/ReplicatedStorage/Shared/FightData.luau
   - src/ServerScriptService/Fights/FightRules.luau
   - src/ServerScriptService/Fights/FightRunner.luau
+  - src/ServerScriptService/Fights/Party.luau
   - src/StarterPlayer/StarterPlayerScripts/Fight/FightScreen.luau
 ---
 # Starting creature and cards
@@ -43,7 +44,7 @@ Group Heal is not used by any creature for now.
 
 ## Not included yet
 
-- Earning more creatures, or bringing more than one
+- Earning more creatures. Bringing up to three works, but players own only their starting pet. See [[Players equip up to three pets]]
 - Saving
 - Changing how many copies of a card are in the deck
 - Offering only Pet A and Pet B at the start. The game still offers all three.

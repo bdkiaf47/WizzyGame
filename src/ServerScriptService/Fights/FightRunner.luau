@@ -7,6 +7,8 @@ local Rules = require(script.Parent.FightRules)
 local TestArea = require(script.Parent.TestArea)
 local FighterView = require(script.Parent.FighterView)
 local Pets = require(script.Parent.Pets)
+local Party = require(script.Parent.Party)
+local Followers = require(script.Parent.Followers)
 
 local START_DISTANCE = TestArea.Radius - 1 -- stepping onto the stone circle starts a fight
 local JOIN_DISTANCE = TestArea.Radius + 2 -- walk this close to join one
@@ -14,7 +16,6 @@ local FORGET_DISTANCE = TestArea.Radius + 6 -- walk this far to cancel joining, 
 local RESPAWN_SECONDS = 8
 local IMPACT_SECONDS = 0.7 -- SpellEffects uses the same moment for impacts
 local AFTER_IMPACT_SECONDS = 0.9
-local PET_OFFSET = Vector3.new(-3.8, 0, 0) -- the first pet stands on its player's left, level with them so the player does not hide it
 local CAST_ANIMATION = "rbxassetid://507770453" -- Roblox's built-in point emote
 
 local Runner = {}
@@ -23,10 +24,12 @@ local Runner = {}
 -- The first to join takes the first place. Anyone joining later takes the first empty one.
 Runner.PlayerPlaces = { Vector3.new(-11.6, 0, 19.4), Vector3.new(0, 0, 22.5), Vector3.new(11.6, 0, 19.4) }
 Runner.EnemyPlaces = { Vector3.new(-16.5, 0, -15.5), Vector3.new(-5.7, 0, -21.9), Vector3.new(5.7, 0, -21.9), Vector3.new(16.5, 0, -15.5) }
+-- Where pets stand around their player: the first on the left, the second on the right and the third behind.
+Runner.PetPlaces = { Vector3.new(-3.8, 0, 0), Vector3.new(3.8, 0, 0), Vector3.new(0, 0, 4) }
 
 local random = Random.new()
 local spots = {}
-local chosenCreature = {} -- player -> creature id, kept until they leave the game
+local parties = {} -- player -> their pets, kept until they leave the game
 local spotOf = {} -- player -> the spot where they are fighting
 local queuedAt = {} -- player -> the spot they are about to join
 local waitUntilAway = {} -- player -> the spot they must leave before fighting there again
@@ -102,11 +105,11 @@ local function release(player, toStart)
 	end
 end
 
-local function removePet(spot, id)
-	if spot.pets[id] then
-		spot.pets[id]:Destroy()
-		spot.pets[id] = nil
+local function removePets(spot, id)
+	for _, pet in spot.pets[id] or {} do
+		pet:Destroy()
 	end
+	spot.pets[id] = nil
 end
 
 local function removeFromFight(player, message)
@@ -118,7 +121,7 @@ local function removeFromFight(player, message)
 	spotOf[player] = nil
 	spot.players[player] = nil
 	spot.models[id] = nil
-	removePet(spot, id)
+	removePets(spot, id)
 	Rules.removePlayer(spot.fight, id)
 	release(player, true)
 	if player.Parent then
@@ -170,14 +173,19 @@ local function admit(spot, player)
 	queuedAt[player] = nil
 	spot.players[player] = slot
 	spot.models[idOf(player)] = player.Character
-	Rules.addPlayer(spot.fight, idOf(player), player.DisplayName, chosenCreature[player])
+	Rules.addPlayer(spot.fight, idOf(player), player.DisplayName, Party.equipped(parties[player]))
 	for _ = 1, Rules.enemiesNeeded(spot.fight) do
 		addEnemy(spot)
 	end
 	sendState(spot)
 	walkIntoPlace(spot, player, slot)
 	if spotOf[player] == spot then
-		spot.pets[idOf(player)] = Pets.new(chosenCreature[player], spot.home + Runner.PlayerPlaces[slot] + PET_OFFSET)
+		Followers.clear(player)
+		local pets = {}
+		for index, creatureId in Party.equipped(parties[player]) do
+			pets[creatureId] = Pets.new(creatureId, spot.home + Runner.PlayerPlaces[slot] + Runner.PetPlaces[index])
+		end
+		spot.pets[idOf(player)] = pets
 	end
 	showFighters(spot, Rules.view(spot.fight))
 end
@@ -213,7 +221,7 @@ end
 
 local function showEvent(spot, event)
 	local caster = spot.models[event.by]
-	local pet = spot.pets[event.by]
+	local pet = event.pet and spot.pets[event.by] and spot.pets[event.by][event.pet]
 	local targets = {}
 	for _, hit in event.hits do
 		table.insert(targets, { model = spot.models[hit.id], damage = hit.damage, heal = hit.heal })
@@ -235,7 +243,8 @@ local function showEvent(spot, event)
 	task.wait(IMPACT_SECONDS + if pet then Data.PetStepSeconds else 0)
 	showFighters(spot, event.view)
 	sendState(spot, message)
-	task.wait(AFTER_IMPACT_SECONDS)
+	-- A pet starts back 0.3 seconds after the impact. Wait until it is home before the next turn.
+	task.wait(if pet then math.max(AFTER_IMPACT_SECONDS, 0.5 + Data.PetStepSeconds) else AFTER_IMPACT_SECONDS)
 end
 
 local function fight(spot, firstPlayer)
@@ -284,7 +293,7 @@ local function resetSpot(spot, wait)
 		spot.idleModel:Destroy()
 	end
 	for id in spot.pets do
-		removePet(spot, id)
+		removePets(spot, id)
 	end
 	spot.models, spot.players, spot.idleModel = {}, {}, nil
 	task.wait(wait)
@@ -324,9 +333,19 @@ local function startFight(spot, player)
 	resetSpot(spot, if result == "won" then RESPAWN_SECONDS else 1)
 end
 
+-- Outside fights, the first equipped pet stays beside its player.
+local function updateFollowers()
+	for player, party in parties do
+		local _, _, root = bodyOf(player)
+		if root and not spotOf[player] then
+			Followers.follow(player, Party.equipped(party)[1], root)
+		end
+	end
+end
+
 local function lookForFights()
 	for _, player in Players:GetPlayers() do
-		if not chosenCreature[player] or spotOf[player] or not bodyOf(player) then
+		if not parties[player] or spotOf[player] or not bodyOf(player) then
 			continue
 		end
 		for _, spot in spots do
@@ -356,9 +375,15 @@ local function onAction(player, action, cardId, targetId)
 	local spot = spotOf[player]
 	if action == "choose" then
 		-- For this action the second value is a creature id. The first choice is final.
-		if not chosenCreature[player] and type(cardId) == "string" and table.find(Data.Starters, cardId) then
-			chosenCreature[player] = cardId
-			remotes.FightState:FireClient(player, { phase = "free", creature = cardId })
+		if not parties[player] and type(cardId) == "string" and table.find(Data.Starters, cardId) then
+			parties[player] = Party.new(cardId)
+			remotes.FightState:FireClient(player, { phase = "free", party = parties[player] })
+		end
+		return
+	elseif action == "equip" then
+		-- Here the values are a slot number and a creature id, or no creature to empty the slot. Pets cannot change during a fight.
+		if parties[player] and not spot and Party.equip(parties[player], cardId, targetId) then
+			remotes.FightParty:FireClient(player, parties[player])
 		end
 		return
 	end
@@ -408,13 +433,15 @@ function Runner.start(fightRemotes)
 	end
 	Players.PlayerRemoving:Connect(function(player)
 		removeFromFight(player)
-		chosenCreature[player], queuedAt[player], waitUntilAway[player] = nil, nil, nil
+		Followers.clear(player)
+		parties[player], queuedAt[player], waitUntilAway[player] = nil, nil, nil
 	end)
 	remotes.FightAction.OnServerEvent:Connect(onAction)
 
 	task.spawn(function()
 		while true do
 			lookForFights()
+			updateFollowers()
 			task.wait(0.2)
 		end
 	end)

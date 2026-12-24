@@ -6,10 +6,10 @@ return function(t)
 	-- A fight where random choices always pick the last option, which leaves decks unshuffled.
 	local function start(creatureId, second)
 		local fight = Rules.new(function(n) return n end)
-		Rules.addPlayer(fight, "p1", "One", creatureId)
+		Rules.addPlayer(fight, "p1", "One", { creatureId })
 		Rules.addEnemy(fight, "e1")
 		if second then
-			Rules.addPlayer(fight, "p2", "Two", second)
+			Rules.addPlayer(fight, "p2", "Two", { second })
 			Rules.addEnemy(fight, "e2")
 		end
 		Rules.startRound(fight)
@@ -41,7 +41,7 @@ return function(t)
 		local Data = require(game.ReplicatedStorage.Shared.FightData)
 		expect.equal(#Data.Starters, 3)
 		for _, id in Data.Starters do
-			local p = Rules.addPlayer(Rules.new(function(n) return n end), "p1", "One", id)
+			local p = Rules.addPlayer(Rules.new(function(n) return n end), "p1", "One", { id })
 			local copies, canDamage = {}, false
 			for _, card in p.deck do
 				copies[card.spell] = (copies[card.spell] or 0) + 1
@@ -54,6 +54,34 @@ return function(t)
 			expect.deepEqual(copies, expected)
 			expect.truthy(canDamage)
 		end
+	end)
+
+	-- Pets A and C both know Quick Hit, so three pets make 8 different cards, never more than 3 of each.
+	t.test("three pets share one deck, and the earlier pet uses a shared move", function()
+		local p = Rules.addPlayer(Rules.new(function(n) return n end), "p1", "One", { "PetC", "PetB", "PetA" })
+		local quickHits = 0
+		for _, card in p.deck do
+			if card.spell == "QuickHit" then
+				quickHits += 1
+				expect.equal(card.pet, "PetC")
+			end
+		end
+		expect.equal(#p.deck, 24)
+		expect.equal(quickHits, 3)
+	end)
+
+	t.test("the pet whose card is played acts", function()
+		local fight = Rules.new(function(n) return n end)
+		local p = Rules.addPlayer(fight, "p1", "One", { "PetA", "PetB" })
+		Rules.addEnemy(fight, "e1")
+		Rules.startRound(fight)
+		p.energy = 6
+		local card = p.hand[1]
+		assert(Rules.cast(fight, "p1", card.id, "e1"), "cast refused")
+		local events = Rules.playRound(fight)
+		expect.equal(events[1].pet, card.pet)
+		expect.equal(events[1].pet, "PetB")
+		expect.equal(events[2].pet, nil)
 	end)
 
 	-- Energy stops at 6.
@@ -107,7 +135,7 @@ return function(t)
 		local f = Rules.new(function(n) return n end)
 		local totals = {}
 		for i = 1, 3 do
-			Rules.addPlayer(f, "p" .. i, "Player", "PetA")
+			Rules.addPlayer(f, "p" .. i, "Player", { "PetA" })
 			for _ = 1, Rules.enemiesNeeded(f) do Rules.addEnemy(f, "e" .. #f.enemies + 1) end
 			table.insert(totals, #f.enemies)
 		end
@@ -117,13 +145,13 @@ return function(t)
 	-- Enemies stay when a player leaves, and coming back does not bring more, even if some were defeated.
 	t.test("leaving and rejoining does not change the enemies", function()
 		local f = Rules.new(function(n) return n end)
-		for i = 1, 3 do Rules.addPlayer(f, "p" .. i, "Player", "PetA") end
+		for i = 1, 3 do Rules.addPlayer(f, "p" .. i, "Player", { "PetA" }) end
 		for i = 1, 4 do Rules.addEnemy(f, "e" .. i) end
 		f.enemies[1].out = true
 		Rules.removePlayer(f, "p3")
 		expect.equal(#f.enemies, 4)
 		expect.equal(Rules.enemiesNeeded(f), 0)
-		Rules.addPlayer(f, "p3", "Player", "PetA")
+		Rules.addPlayer(f, "p3", "Player", { "PetA" })
 		expect.equal(Rules.enemiesNeeded(f), 0)
 	end)
 

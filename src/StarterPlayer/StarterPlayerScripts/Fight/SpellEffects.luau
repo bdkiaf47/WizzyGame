@@ -160,13 +160,13 @@ local function sendPet(pet, middle, attacks)
 	local root = pet.PrimaryPart
 	local home = root.CFrame
 	local there = home.Rotation + Vector3.new(middle.X, home.Y, middle.Z)
-	tween(root, Data.PetStepSeconds, { CFrame = there })
+	tween(root, Data.PetStepSeconds, { CFrame = there }, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
 	if attacks then
 		task.delay(Data.PetStepSeconds, function()
 			TweenService:Create(root, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, true), { CFrame = there * CFrame.new(0, 0, -3) }):Play()
 		end)
 	end
-	task.delay(Data.PetStepSeconds + IMPACT_SECONDS + 0.3, tween, root, Data.PetStepSeconds, { CFrame = home })
+	task.delay(Data.PetStepSeconds + IMPACT_SECONDS + 0.3, tween, root, Data.PetStepSeconds, { CFrame = home }, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
 end
 
 function SpellEffects.play(event)

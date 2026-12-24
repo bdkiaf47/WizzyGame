@@ -10,7 +10,7 @@ FightData.CopiesPerSpell = 3
 FightData.MaxEnergy = 6
 FightData.PlayerHealth = 100
 FightData.MaxCreatures = 3
-FightData.PetStepSeconds = 0.4 -- how long a pet takes to run to the middle, and to run back
+FightData.PetStepSeconds = 1 -- how long a pet takes to run to the middle, and to run back
 
 FightData.Enemy = {
 	name = "Test Enemy",
@@ -39,5 +39,19 @@ FightData.Creatures = {
 	PetC = { name = "Pet C", style = "Protector", moves = { "QuickHit", "Shield", "Heal" } },
 }
 FightData.Starters = { "PetA", "PetB", "PetC" }
+
+-- Every move these pets bring, and the pet that uses it. If two pets share a move, it belongs to the earlier one.
+function FightData.movesOf(creatureIds)
+	local moves, seen = {}, {}
+	for _, id in creatureIds do
+		for _, spell in FightData.Creatures[id].moves do
+			if not seen[spell] then
+				seen[spell] = true
+				table.insert(moves, { spell = spell, pet = id })
+			end
+		end
+	end
+	return moves
+end
 
 return FightData
