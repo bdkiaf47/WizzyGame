@@ -354,10 +354,10 @@ def buildings():
     for i in range(12):
         a, b = 2 * math.pi * (i + .5) / 12, 2 * math.pi * (i + 1.5) / 12; p, q = V((math.cos(a) * 9.6, math.sin(a) * 9.6, 0)), V((math.cos(b) * 9.6, math.sin(b) * 9.6, 0))
         box(P, p + Z * 66, (.6, .6, 3.4), "iron"); beam(P, p + Z * 67.6, q + Z * 67.6, .5, .5, "iron")
-    tube(P, [(64.3, 5), (66, 4.6)], 10, "white"); cluster(P, (0, 0, 65.5), (0, 0, 1), 11.5, 5, .35)
+    tube(P, [(64.3, 5), (66, 4.6)], 10, "white"); lamp = Part("Lighthouse_Lamp"); cluster(lamp, (0, 0, 65.5), (0, 0, 1), 11.5, 5, .35)  # it turns, so it is its own piece
     for i in range(6): a = math.pi * i / 3; box(P, (math.cos(a) * 6, math.sin(a) * 6, 70.5), (.8, .8, 12.4), "iron", yaw=math.degrees(a))
     cone(P, (0, 0, 76.5), 8.6, 9, "roofred", 12); tube(P, [(85, .5), (86, 1), (87, .2)], 6, "glow")
-    out.append(P)
+    out += [P, lamp]
     return out
 
 # ---------------------------------------------------------------- walls, gates, stairs, pier and the sewer
@@ -453,7 +453,7 @@ def structures():
     for s in (-1, 1):  # walkways beside the channel
         for i in range(8): tone = max(.05, .7 - i * .09); box(P, (s * 5.2, -3 + i * 5.6, B + .2), (5.4, 5.62, 1.3), "stone", .15, lo=tone - .1, hi=tone, vary=.04)
     box(P, (0, 17, B - .45), (5.2, 46, 1), "slime", 0, lo=.45, hi=.6)
-    for i in range(7): box(P, (rnd.uniform(-1.4, 1.4), -4 + i * 6, B + .1), (rnd.uniform(1, 2.4), rnd.uniform(1.6, 3), .12), "slime", 0, hi=.95)
+    for i in range(7 * 9): rnd.random()  # something was removed here. This keeps every later piece the same.
     for s in (-1, 1):  # iron gates, standing open
         h0 = V((s * (W - .3), .5, B + 1)); o = V((s * .28, -1, 0)).normalized()
         for k in range(5): a = h0 + o * (.4 + k * 1.6); beam(P, a, a + Z * (H + 3.4 - abs(k - 0) * .55), .4, .4, "iron", up=o)
@@ -536,7 +536,7 @@ def props():
         a = 2 * math.pi * (i + .5) / n; o = V((math.cos(a), math.sin(a), 0)); t = V((-o.y, o.x, 0)); obox(P, o * 13 + Z * 1.4, t * 3.45, o * 1.1, Z * 1.7, "stone", .3, .2, .65, .08); obox(P, o * 13 + Z * 3.2, t * 3.6, o * 1.6, Z * .4, "sandstone", .2)
     tube(P, [(.2, 12.2), (2.2, 12.2)], 12, "sea", .4, .75, .08); tube(P, [(1.5, 4), (3.5, 3), (7, 2.2), (7.6, 5.8), (8.6, 6.4)], 10, "stone", .2, .8); tube(P, [(8.2, 5.6), (8.7, 5.6)], 10, "sea", .5, .85); cluster(P, (0, 0, 8.4), (0, 0, 1), 9.5, 6, .5)
     for i in range(6):
-        a = math.pi * i / 3 + .3; o = V((math.cos(a), math.sin(a), 0)); shard(P, o * 6.1 + Z * 8.6, o * .5 - Z, o, 6.6, 1.6, .3, "foam", .25); blob(P, o * 8.8 + Z * 2.2, (1.5, 1.5, .4), "foam", 9)
+        a = math.pi * i / 3 + .3; o = V((math.cos(a), math.sin(a), 0)); shard(P, o * 6.1 + Z * 8.6, o * .5 - Z, o, 6.6, 1.6, .3, "sea", .25); blob(P, o * 8.8 + Z * 2.2, (1.5, 1.5, .4), "foam", 9)
     P = new("Rowboat"); boat(P, 7, 2.6, 2.6, "roofteal")
     for s in (-1, 1): beam(P, (s * 1, -3.4, 2.2), (s * 1.8, 4, 2.7), .25, .25, "plank"); box(P, (s * 1.85, 4.6, 2.75), (.9, 1.8, .16), "plank")
     P = new("Sailboat"); boat(P, 13, 4.6, 4.6, "coral"); tube(P, [((0, 1.5, 1), .5), ((0, 1.5, 27), .3)], 6, "wood"); beam(P, (0, 1.5, 7.5), (0, -10.5, 8), .5, .5, "wood")
@@ -604,4 +604,19 @@ def props():
     P = new("CrystalRock"); blob(P, (0, 0, .6), (2.8, 2.4, 1.6), "stone", 20, .15, flat=-.4); cluster(P, (0, 0, 1.4), (.1, -.1, 1), 5.6, 5, .6); cluster(P, (2, -1, .5), (.8, -.4, 1), 2.6, 3); shard(P, (-1.8, -1.4, 1), (-.6, -.6, -.4), (0, 0, 1), 1.6, 1, .15)
     return out
 
-def make_all(): return [*buildings(), *structures(), *props()]
+# ---------------------------------------------------------------- small pieces that move in the game
+def moving():
+    """The game copies and moves these: see StarterPlayerScripts/World/Motion."""
+    before = rnd.getstate(); rnd.seed(11); out = []; new = lambda n: out.append(Part(n)) or out[-1]
+    P = new("Fountain_Pool"); bm = bmesh.new(); mid = bm.verts.new((0, 0, .1)); rings = []  # 24 wide. Two of these turn against each other.
+    for k, r in enumerate((4, 8, 12)): rings.append([bm.verts.new((math.cos(a) * r, math.sin(a) * r, rnd.uniform(-.17, .17))) for a in (2 * math.pi * (i + k * .5) / 12 for i in range(12))])
+    for i in range(12): bm.faces.new((mid, rings[0][i], rings[0][(i + 1) % 12]))
+    for a, b in zip(rings, rings[1:]):
+        for i in range(12): j = (i + 1) % 12; bm.faces.new((a[i], b[i], a[j])); bm.faces.new((a[j], b[i], b[j]))
+    bm.normal_update(); P.add(bm, "sea", lambda p: .72 + p.z, .12)
+    P = new("Water_Drop"); P.add(hull([(0, 0, .75), (0, 0, -.55), *ring((0, 0, -.15), .3, 5)], 1), "foam", grade(-.6, .7, .3, .95))
+    P = new("Slime_Chip"); P.add(hull([*ring((0, 0, 0), 1, 7, .06, .7, 0, .18), *ring((0, 0, 0), 1.15, 7, -.1, .8, 0, .18)], 1), "slime", lambda p: .93, .05)
+    P = new("Slime_Bubble"); blob(P, (0, 0, 0), .5, "slime", 14, .05, .55, .98)
+    rnd.setstate(before); return out
+
+def make_all(): return [*buildings(), *structures(), *props(), *moving()]

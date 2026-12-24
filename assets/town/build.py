@@ -94,9 +94,23 @@ def row(area, start, end, names, yaw, line, z=.6, fill=("Bush", "Barrel", "Crate
         area.put(n, *c, z, yaw); at += way * (WIDTH[n] + gap) / 2
         if gap > 2 and n != use[-1]: q = V(((at, line) if yaw in (0, 180) else (line, at)) + (0,)) + back * 4; area.put(rnd.choice(fill), q.x, q.y, 0, rnd.uniform(0, 360), min(1.3, gap / 4 + .5))
 
+REPEAT = 240  # the sea repeats every this many studs along x, so it can drift forever in the game. The Motion script uses it too.
 def sea(area, bounds):
-    x0, x1, y0, y1 = bounds
-    sheet(area, area.name.replace(' ', '') + "_Sea", cuts(x0, x1, 24), cuts(y0, y1, 24), lambda x, y: SEA + .35 * noise(x, y, 4), "sea", lambda p: .55 + .5 * (p.z - SEA) + max(-.35, min(.2, (p.y + 170) / 600)), wobble=5, vary=.05)
+    """A sheet of water. The game shows two of them drifting past each other, so the higher one makes the waves."""
+    x0, x1, y0, y1 = bounds; n, m = round((x1 - x0) / 24), round((y1 - y0) / 24)
+    for _ in range(2 * (n - 1) * (m - 1)): rnd.random()  # the sea used to take these. This keeps everything after it in place.
+    for _ in range(2 * n * m): kit.rnd.random()
+    own = random.Random(5); cols = REPEAT // 24; start = math.floor((x0 - REPEAT / 2) / 24); end = math.ceil((x1 + REPEAT / 2) / 24); ys = cuts(y0, y1, 24)
+    bend = [[(own.uniform(-6, 6), own.uniform(-6, 6), own.uniform(-.75, .75)) for _ in ys] for _ in range(cols)]; tones = [[own.uniform(-.07, .07) for _ in range(2 * len(ys))] for _ in range(cols)]
+    P = Part(area.name.replace(" ", "") + "_Sea"); grid = {}
+    for i in range(start, end + 1):
+        for j, y in enumerate(ys): dx, dy, z = bend[i % cols][j]; grid[i, j] = len(P.v); P.v.append(V((i * 24 + dx, y + dy, SEA + z)))
+    for i in range(start, end):
+        for j in range(len(ys) - 1):
+            q = [grid[i, j], grid[i + 1, j], grid[i + 1, j + 1], grid[i, j + 1]]
+            for k, t in enumerate(([q[0], q[1], q[2]], [q[0], q[2], q[3]]) if (i + j) % 2 else ([q[0], q[1], q[3]], [q[1], q[2], q[3]])):
+                P.f.append(t); P.uv.append([(kit.COLUMN["sea"], min(.98, max(.02, .55 + .28 * (P.v[v].z - SEA) + max(-.35, min(.2, (P.v[v].y + 170) / 600)) + tones[i % cols][2 * j + k]))) for v in t])
+    area.ground.append(P)
 
 # ================================================================ the town
 town = Area("Town"); PLAZA = (-95, 95, -70, 80); BOUNDS = (-225, 225, -70, 235)
@@ -137,7 +151,7 @@ def beach(x, y):
     t = max(0, min(1, (-92 - y) / 100)); return BEACH - 9 * t * t * (3 - 2 * t) - max(0, -192 - y) * .06 + (.5 * noise(x, y, 2.2) * min(1, max(0, -80 - y) / 25))
 sheet(town, "Town_Beach", cuts(-225, 225, 12), cuts(-300, -70, 11), beach, lambda c, n: "wetsand" if c.z < -16.6 else "sand", lambda p: .55 + .05 * noise(p.x, p.y, 3), wobble=2.2, vary=.07)
 sea(town, (-520, 520, -640, -118))
-P = Part("Town_Shoreline")  # foam where the water meets the sand
+FOAM = [Part("Town_Foam1"), Part("Town_Foam2")]  # two lines of foam that roll in where the water meets the sand
 def shore(x):
     lo, hi = -230, -90
     for _ in range(30): m = (lo + hi) / 2; lo, hi = (m, hi) if beach(x, m) < SEA + .1 else (lo, m)
@@ -147,17 +161,19 @@ for i, (a, b) in enumerate(zip(xs, xs[1:])):
     for k, w in ((0, 3.4), (9, 1.6)):
         if k and i % 3 == 0: continue
         ya, yb = shore(a) - k, shore(b) - k; wa, wb = [w * (1 + .5 * math.sin(t * .8)) for t in (i, i + 1)]; z = SEA + .5
-        P.add(hull([(a, ya + wa / 2, z), (b, yb + wb / 2, z), (a, ya - wa / 2, z - .1), (b, yb - wb / 2, z - .1), (a, ya, z + .2), (b, yb, z + .2)], .5), "foam", lambda p: .7, .1)
+        FOAM[1 if k else 0].add(hull([(a, ya + wa / 2, z), (b, yb + wb / 2, z), (a, ya - wa / 2, z - .1), (b, yb - wb / 2, z - .1), (a, ya, z + .2), (b, yb, z + .2)], .5), "foam", lambda p: .7, .1)
 # green water running from the sewer to the sea
+P = Part("Town_Slime"); town.flow = [(SEWER, -34, BEACH + .05), (SEWER, -72, BEACH + .05)]  # the way it runs, for the Motion script
 y = -74
 while y > shore(SEWER) - 6:
     x = SEWER + 5 * math.sin((y + 74) * .05); x2 = SEWER + 5 * math.sin((y + 68) * .05); z, z2 = beach(x, y) + .3, beach(x2, y - 6) + .3
     x2 = SEWER + 5 * math.sin((y - 6 + 74) * .05); w = 2.7 + .4 * math.sin(y)
+    town.flow += [(x, y, z)]
     P.add(hull([(x - w, y, z), (x + w, y, z), (x2 - w, y - 6.2, z2), (x2 + w, y - 6.2, z2), (x, y, z - 1), (x2, y - 6, z2 - 1)], .5), "slime", lambda p: .6, .08)
     if int(-y) % 4 < 3:
         for s in (-1, 1): town.put("Rock_Small", x + s * (w + 1.6), y + rnd.uniform(-2, 2), beach(x, y) - .4, rnd.uniform(0, 360), rnd.uniform(.5, .9))
     y -= 6
-town.ground.append(P)
+town.ground += [*FOAM, P]
 for i in range(11): town.put("Pier", 0, -106 - 12 * i, BEACH + .3)
 for x, y, yaw in ((13, -206, 6), (-14, -186, 178)): town.put("Sailboat" if x > 0 else "Rowboat", x + (5 if x > 0 else 0), y, SEA - .6, yaw)
 town.put("Lamp", 7, -228, BEACH + .3, 180); town.put("Barrel", -5.5, -231, BEACH + .3); town.put("Crate", -5, -226, BEACH + .3, 20)
@@ -170,7 +186,7 @@ for x, y in ((60, -205), (-60, -215), (30, -260), (-20, -270)): town.put("Buoy",
 # the lighthouse on its rock
 P = Part("Town_LighthouseRock"); LX, LY = 142, -168
 for c, r, col in (((LX, LY, -17), (31, 27, 9), "stone"), ((LX, LY, -9.4), (25, 21.5, 2.2), "grass"), ((LX - 22, LY + 16, -17), (13, 11, 5), "stone")): blob(P, c, r, col, 46, .07, .1, .8, 9)
-town.ground.append(P); town.put("Lighthouse", LX, LY, -8, -35, .95)
+town.ground.append(P); town.put("Lighthouse", LX, LY, -8, -35, .95); town.put("Lighthouse_Lamp", LX, LY, -8, -35, .95)
 for i, (x, y) in enumerate(((LX - 29, LY + 24), (LX - 24, LY + 18.5), (LX - 19, LY + 13.5))): town.put("Rock_Small", x, y, -17.4 + i * 2.2, 30 * i, (1.7, 1.7, 1.5))
 for x, y, s in ((LX + 26, LY - 16, 1.2), (LX - 20, LY - 22, 1), (LX + 8, LY - 28, .9)): town.put("Rock_Big", x, y, SEA - 1, rnd.uniform(0, 360), s)
 town.put("Bush", LX + 14, LY + 7, -8); town.put("Flowers", LX - 4, LY - 17, -7.8)
@@ -311,6 +327,7 @@ for a in AREAS:
     out += [f'\t\t["{a.name}"] = {{', "\t\t\tground = { " + ", ".join(f'"{P.name}"' for P in a.ground) + " },", "\t\t\t-- name, where it leads, x, y, z, yaw", "\t\t\ttransfers = {"]
     out += [f'\t\t\t\t{{ to = "{t["to"]}", {", ".join(f"{v:g}" for v in (*t["position"], t["yaw"]))} }},' for t in a.transfers]
     out += ["\t\t\t},", "\t\t\t-- flat floors, from x, y to x, y, and sometimes a height", "\t\t\tfloors = { " + ", ".join("{ " + ", ".join(f"{v:g}" for v in f) + " }" for f in a.floors) + " },", "\t\t\t-- invisible walls, from x, y to x, y", f"\t\t\twalls = {short(a.walls)},"]
+    if hasattr(a, "flow"): out += ["\t\t\t-- the way the sewer water runs: x, y, z", "\t\t\tflow = { " + ", ".join("{ " + ", ".join(f"{v:.4g}" for v in p) + " }" for p in a.flow) + " },"]
     if a.routes:
         out += ["\t\t\t-- monsters: the loop each one walks, and the line its fights happen on", "\t\t\tmonsters = {"]
         out += [f"\t\t\t\t{{ loop = {{ {', '.join(f'{v:g}' for p in loop for v in p)} }}, fights = {{ {', '.join(f'{v:g}' for p in f for v in p)} }} }}," for loop, f in zip(a.routes, a.fights)]; out += ["\t\t\t},"]
@@ -332,8 +349,16 @@ def export(sc, obs, name, home=False):
         if home: o.location = (0, 0, 0)
     bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, name), use_selection=True, export_format="GLB", use_active_scene=True)
     for o, l in zip(obs, old): o.location = l
-export(scenes["Pieces"], stock, NAME + "_Pieces.glb", True)
-for a in AREAS: export(scenes[a.name], [o for o in ground if o.name in [P.name for P in a.ground]], f"{NAME}_Ground_{a.name.replace(' ', '')}.glb")
+# What moves in the game, and what it was cut out of, is in a file of its own.
+MOVING = ("Fountain", "SewerEntrance", "Lighthouse", "Lighthouse_Lamp", "Fountain_Pool", "Water_Drop", "Slime_Chip", "Slime_Bubble", "Town_Sea", "Street1_Sea", "Town_Foam1", "Town_Foam2", "Town_Slime")
+moves = lambda o: o.name.removesuffix("_Piece") in MOVING
+sc = scene_for("Moving")
+movers = [o for o in stock + ground if moves(o)]
+for o in movers: sc.collection.objects.link(o)
+export(sc, movers, NAME + "_Moving.glb", True)
+bpy.context.window.scene = scenes["Town"]; bpy.data.scenes.remove(sc)
+export(scenes["Pieces"], [o for o in stock if not moves(o)], NAME + "_Pieces.glb", True)
+for a in AREAS: export(scenes[a.name], [o for o in ground if o.name in [P.name for P in a.ground] and not moves(o)], f"{NAME}_Ground_{a.name.replace(' ', '')}.glb")
 
 # ---------------------------------------------------------------- light and pictures
 sun = bpy.data.lights.new("Sun", "SUN"); sun.energy = 3.6; sun.angle = .02; sun.color = (1, .92, .8)

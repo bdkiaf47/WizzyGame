@@ -31,7 +31,8 @@ Server owns authoritative player data, economy, transactions and validation. Cli
 - ServerScriptService/World/Areas builds the town and streets when the server starts, with invisible floors and walls, and sets the lighting. Players appear once it is done. Areas are 4,000 studs apart.
 - ServerScriptService/World/TownLayout is made by assets/town/build.py. Do not edit it by hand. TownMeshes has the uploaded mesh IDs.
 - ServerScriptService/World/Travel is the level transfers. The server checks where players are; clients cannot ask to travel. It sends the Travel remote only to darken the screen and show a name.
-- ReplicatedStorage/Shared/Roaming works out where a roaming monster is from the time, so the server and every screen agree. StarterPlayerScripts/World moves the monsters and darkens the screen.
+- ReplicatedStorage/Shared/Roaming works out where a roaming monster is from the time, so the server and every screen agree. StarterPlayerScripts/World/Main moves the monsters and darkens the screen.
+- StarterPlayerScripts/World/Motion moves the sea, foam, boats, fountain, sewer stream and lighthouse lamp. It is only for looks and runs on each player's screen. Areas tags those pieces "Moving", and puts the small pieces it copies in ReplicatedStorage/MovingPieces.
 
 Run the tests during Play, on the server: `require(game.ServerStorage.UnitTest.RunUnitTest)()`.
 
@@ -51,12 +52,13 @@ The fox is owned by MasonO47's Roblox account, and the other two by bdkiaf47's. 
 
 assets/town is a town made in Blender. Its meshes are uploaded to Roblox under bdkiaf47's account, and nothing is stored in the place: World/Areas loads them by their IDs.
 
-- `kit.py` makes the 50 pieces. `build.py` places them. Run `blender --background --factory-startup --python build.py -- <output folder>`, and add `--pictures` for pictures. It also makes the Blender file.
+- `kit.py` makes the 55 pieces. `build.py` places them. Run `blender --background --factory-startup --python build.py -- <output folder>`, and add `--pictures` for pictures. It also makes the Blender file.
 - There are three separate areas: Town, Street 1 (harbor) and Street 2 (overgrown). Those names are placeholders. Areas never touch. Players travel between them through level transfers inside dark passages, so they cannot walk or see through.
 - The sewer entrance is a walk-in tunnel in the town's sea wall, at beach level. The sewer itself is not made yet.
-- `BeachTown_Pieces.glb` has each piece once. The `BeachTown_Ground` files have the ground, sea and shoreline of each area. Everything shares `BeachTown_Color.png`.
+- `BeachTown_Moving.glb` has the pieces that move, and the fountain, lighthouse and sewer entrance they belong to. `BeachTown_Pieces.glb` has every other piece once. The `BeachTown_Ground` files have the ground, sea and shoreline of each area. Everything shares `BeachTown_Color.png`.
 - `build.py` also makes `TownLayout.luau`: where every piece, level transfer, floor and wall goes, and where monsters walk and fight. One unit is one stud. After moving things, copy it to src/ServerScriptService/World.
-- The Roblox models are 111276395073847 (pieces), 125101099520060 (Town ground), 107062102965599 (Street 1 ground) and 71201582010579 (Street 2 ground). After changing a shape, upload its `.glb` again and put the new mesh IDs in TownMeshes. After changing colors, upload the texture too.
+- The sea's pattern repeats every 240 studs from left to right, so it can drift without end. `build.py` and Motion must use the same number.
+- The Roblox models are 103671501833567 (moving), 111276395073847 (pieces), 125101099520060 (Town ground), 107062102965599 (Street 1 ground) and 71201582010579 (Street 2 ground). The older ones still contain the still sea, fountain, lighthouse and sewer entrance, which nothing uses now. After changing a shape, upload its `.glb` again and put the new mesh IDs in TownMeshes. After changing colors, upload the texture too.
 - Roads are 58 studs wide because a fight circle is 57 across, and `build.py` stops if a piece stands on a road or a player could not walk into a transfer.
 - Each area is about 140,000 to 190,000 triangles in 190 to 320 pieces. This has not been tested on phones.
 

@@ -2,6 +2,7 @@
 -- Areas are far apart, so players can only get from one to another through a level transfer.
 local AssetService = game:GetService("AssetService")
 local Lighting = game:GetService("Lighting")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Layout = require(script.Parent.TownLayout)
 local Meshes = require(script.Parent.TownMeshes)
 
@@ -17,13 +18,20 @@ local SHAPE = Enum.CollisionFidelity
 -- How solid each piece is. Anything not listed follows its real shape. NONE can be walked through.
 local NONE = "none"
 local SOLID = {
-	Tree = NONE, Flowers = NONE, Grass = NONE, Shell = NONE, Buoy = NONE, Town_Sea = NONE, Street1_Sea = NONE, Town_Shoreline = NONE,
+	Tree = NONE, Flowers = NONE, Grass = NONE, Shell = NONE, Buoy = NONE, Town_Sea = NONE, Street1_Sea = NONE, Town_Foam1 = NONE, Town_Foam2 = NONE, Town_Slime = NONE, Lighthouse_Lamp = NONE,
+	Fountain_Pool = NONE, Water_Drop = NONE, Slime_Chip = NONE, Slime_Bubble = NONE,
 	Town_Grass = NONE, Street1_Grass = NONE, Street2_Grass = NONE, -- the floors are under these
 	Town_Plaza = SHAPE.Box, Street1_Road = SHAPE.Box, Street1_Sidewalk1 = SHAPE.Box, Street1_Sidewalk2 = SHAPE.Box, Street2_RoadA = SHAPE.Box, Street2_RoadB = SHAPE.Box,
 	Street2_Sidewalk1 = SHAPE.Box, Street2_Sidewalk2 = SHAPE.Box, Street2_Sidewalk3 = SHAPE.Box, Street2_Sidewalk4 = SHAPE.Box,
 	Railing = SHAPE.Box, SeaWall = SHAPE.Box, Crate = SHAPE.Box, Bench = SHAPE.Box, Planter = SHAPE.Box, Barrel = SHAPE.Hull, Lamp = SHAPE.Hull, Bush = SHAPE.Hull,
 	Rock_Small = SHAPE.Hull, Rock_Big = SHAPE.Hull, Rock_Tall = SHAPE.Hull, CrystalRock = SHAPE.Hull, Sandcastle = SHAPE.Hull, Driftwood = SHAPE.Hull, Anchor = SHAPE.Hull,
 }
+
+-- The Motion script moves these on each player's screen.
+local MOVES = { "Town_Sea", "Street1_Sea", "Town_Foam1", "Town_Foam2", "Town_Slime", "Fountain", "Lighthouse_Lamp" }
+local FLOATS = { "Sailboat", "Rowboat", "Buoy" } -- only the ones in the water
+local WATER = -17.4
+local COPIED = { "Fountain_Pool", "Water_Drop", "Slime_Chip", "Slime_Bubble" } -- it makes its own copies of these
 
 -- Layout numbers are x right, y forward, z up. In Roblox, forward is -Z and up is Y.
 local function toRoblox(x, y, z)
@@ -79,8 +87,15 @@ local function place(parts, name, folder, at, yaw, scale)
 	local box = Layout.Meshes[name]
 	local part = source:Clone()
 	part.Size = source.Size * scale
-	part.CFrame = CFrame.new(at) * CFrame.Angles(0, math.rad(yaw), 0) * CFrame.new(toRoblox(box[1], box[2], box[3]) * scale) * TURN
+	local home = CFrame.new(at) * CFrame.Angles(0, math.rad(yaw), 0)
+	part.CFrame = home * CFrame.new(toRoblox(box[1], box[2], box[3]) * scale) * TURN
+	if table.find(MOVES, name) or (table.find(FLOATS, name) and at.Y < WATER) then
+		part:SetAttribute("Home", home)
+		part:SetAttribute("Rest", part.CFrame)
+		part:AddTag("Moving")
+	end
 	part.Parent = folder
+	return part
 end
 
 local function newInvisible(name, folder)
@@ -154,6 +169,14 @@ function Areas.build()
 	while waiting > 0 do
 		task.wait()
 	end
+	local copied = Instance.new("Folder")
+	copied.Name = "MovingPieces"
+	for _, name in COPIED do
+		if parts[name] then
+			parts[name].Parent = copied
+		end
+	end
+	copied.Parent = ReplicatedStorage
 	local all = Instance.new("Folder")
 	all.Name = "Areas"
 	all.Parent = workspace
@@ -161,7 +184,15 @@ function Areas.build()
 		local folder = Instance.new("Folder")
 		folder.Name = area
 		for _, name in layout.ground do
-			place(parts, name, folder, ORIGINS[area], 0, Vector3.one)
+			local part = place(parts, name, folder, ORIGINS[area], 0, Vector3.one)
+			if part and name == "Town_Slime" then
+				local flow = {}
+				for i, point in layout.flow do
+					local at = Areas.point(area, point[1], point[2], point[3])
+					flow[i] = `{at.X},{at.Y},{at.Z}`
+				end
+				part:SetAttribute("Flow", table.concat(flow, ";"))
+			end
 		end
 		for name, places in layout.pieces do
 			for _, text in string.split(places, ",") do
