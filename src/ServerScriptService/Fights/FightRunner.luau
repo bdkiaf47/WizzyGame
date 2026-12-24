@@ -4,21 +4,26 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Data = require(ReplicatedStorage.Shared.FightData)
 local Rules = require(script.Parent.FightRules)
-local TestArea = require(script.Parent.TestArea)
+local Roaming = require(ReplicatedStorage.Shared.Roaming)
+local Areas = require(script.Parent.Parent.World.Areas)
+local Travel = require(script.Parent.Parent.World.Travel)
+local Enemies = require(script.Parent.Enemies)
 local FighterView = require(script.Parent.FighterView)
 local Pets = require(script.Parent.Pets)
 local Party = require(script.Parent.Party)
 local Followers = require(script.Parent.Followers)
 
-local START_DISTANCE = TestArea.Radius - 1 -- stepping onto the stone circle starts a fight
-local JOIN_DISTANCE = TestArea.Radius + 2 -- walk this close to join one
-local FORGET_DISTANCE = TestArea.Radius + 6 -- walk this far to cancel joining, or to fight again after winning
+local RADIUS = 28.5 -- of a fight circle
+local START_DISTANCE = 10 -- getting this close to a roaming monster starts a fight
+local JOIN_DISTANCE = RADIUS + 2 -- walk this close to join one
+local FORGET_DISTANCE = RADIUS + 6 -- walk this far to cancel joining, or to fight again after winning
 local RESPAWN_SECONDS = 8
 local IMPACT_SECONDS = 0.7 -- SpellEffects uses the same moment for impacts
 local AFTER_IMPACT_SECONDS = 0.9
 local CAST_ANIMATION = "rbxassetid://507770453" -- Roblox's built-in point emote
 
 local Runner = {}
+Runner.Radius = RADIUS
 
 -- Where everyone stands, from the middle of the circle: two arcs facing each other, from the players' left to right.
 -- The first to join takes the first place. Anyone joining later takes the first empty one.
@@ -28,7 +33,7 @@ Runner.EnemyPlaces = { Vector3.new(-16.5, 0, -15.5), Vector3.new(-5.7, 0, -21.9)
 Runner.PetPlaces = { Vector3.new(-3.8, 0, 0), Vector3.new(3.8, 0, 0), Vector3.new(0, 0, 4) }
 
 local random = Random.new()
-local spots = {}
+local spots = {} -- one for each monster: where it roams, and its fight
 local parties = {} -- player -> their pets, kept until they leave the game
 local spotOf = {} -- player -> the spot where they are fighting
 local queuedAt = {} -- player -> the spot they are about to join
@@ -55,6 +60,39 @@ local function distanceTo(player, spot)
 		return math.huge
 	end
 	return ((root.Position - spot.home) * Vector3.new(1, 0, 1)).Magnitude
+end
+
+-- While nobody is fighting it, a monster walks its loop and stops for a moment at each corner.
+local function roam(spot, now)
+	if spot.busy or not spot.idleModel or now < (spot.walkAgainAt or 0) then
+		return
+	end
+	local from = Roaming.at(spot.idleModel, now) or spot.home
+	spot.corner = (spot.corner or 0) % #spot.loop + 1
+	spot.idleModel:PivotTo(CFrame.new(from + Vector3.new(0, Enemies.Height, 0)))
+	spot.walkAgainAt = now + Roaming.walk(spot.idleModel, from, spot.loop[spot.corner], now) + random:NextNumber(1, 4)
+end
+
+local function touchesMonster(player, spot)
+	local _, _, root = bodyOf(player)
+	local at = root and spot.idleModel and Roaming.at(spot.idleModel, workspace:GetServerTimeNow())
+	return at ~= nil and (root.Position - at).Magnitude < START_DISTANCE
+end
+
+local function newCircle(position)
+	local circle = Instance.new("Part")
+	circle.Name = "FightCircle"
+	circle.Shape = Enum.PartType.Cylinder
+	circle.Size = Vector3.new(0.2, RADIUS * 2, RADIUS * 2)
+	circle.CFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
+	circle.Color = Color3.fromRGB(205, 185, 145)
+	circle.Material = Enum.Material.SmoothPlastic
+	circle.Anchored = true
+	circle.CanCollide = false
+	circle.CanTouch = false
+	circle.CanQuery = false
+	circle.Parent = workspace
+	return circle
 end
 
 local function sendState(spot, extra)
@@ -98,10 +136,10 @@ local function release(player, toStart)
 	FighterView.clear(character)
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if root then
-		if toStart then
-			character:PivotTo(TestArea.Start + Vector3.new(random:NextNumber(-4, 4), 0, 0))
-		end
 		root.Anchored = false
+		if toStart then
+			task.spawn(Travel.toTown, player)
+		end
 	end
 end
 
@@ -153,9 +191,10 @@ local function addEnemy(spot)
 	local slot = #spot.fight.enemies + 1
 	local id = `enemy{slot}`
 	local position = spot.home + Runner.EnemyPlaces[slot]
-	local model = spot.idleModel or TestArea.newEnemy(position)
+	local model = spot.idleModel or Enemies.new(position)
 	spot.idleModel = nil
-	model:PivotTo(TestArea.enemyCFrame(position))
+	model:RemoveTag(Roaming.Tag)
+	model:PivotTo(Enemies.fightingAt(position))
 	spot.models[id] = model
 	Rules.addEnemy(spot.fight, id)
 end
@@ -296,14 +335,19 @@ local function resetSpot(spot, wait)
 		removePets(spot, id)
 	end
 	spot.models, spot.players, spot.idleModel = {}, {}, nil
+	spot.circle:Destroy()
 	task.wait(wait)
-	spot.idleModel = TestArea.newEnemy(spot.home)
+	spot.idleModel = Enemies.new(spot.home)
+	spot.walkAgainAt = nil
 	spot.busy = false
 end
 
 local function startFight(spot, player)
 	spot.busy = true
 	spot.phase = "moving"
+	-- The fight happens on the road, as near to the monster as there is room for the circle.
+	spot.home = Roaming.closestOnLine(Roaming.at(spot.idleModel, workspace:GetServerTimeNow()), spot.from, spot.to)
+	spot.circle = newCircle(spot.home)
 	spot.fight = Rules.new(function(n)
 		return random:NextInteger(1, n)
 	end)
@@ -345,7 +389,7 @@ end
 
 local function lookForFights()
 	for _, player in Players:GetPlayers() do
-		if not parties[player] or spotOf[player] or not bodyOf(player) then
+		if not parties[player] or spotOf[player] or Travel.isTravelling(player) or not bodyOf(player) then
 			continue
 		end
 		for _, spot in spots do
@@ -359,7 +403,7 @@ local function lookForFights()
 					queuedAt[player] = nil
 					remotes.FightState:FireClient(player, { phase = "free" })
 				end
-			elseif not spot.busy and distance < START_DISTANCE then
+			elseif not spot.busy and touchesMonster(player, spot) then
 				task.spawn(startFight, spot, player)
 				break
 			elseif spot.busy and (spot.phase == "choosing" or spot.phase == "resolving") and distance < JOIN_DISTANCE and #spot.fight.players < Data.MaxPlayers then
@@ -408,9 +452,9 @@ end
 
 function Runner.start(fightRemotes)
 	remotes = fightRemotes
-	TestArea.build()
-	for _, home in TestArea.EnemyHomes do
-		table.insert(spots, { home = home, models = {}, pets = {}, players = {}, idleModel = TestArea.newEnemy(home) })
+	for _, monster in Areas.monsters() do
+		local home = monster.loop[1]
+		table.insert(spots, { home = home, loop = monster.loop, from = monster.from, to = monster.to, models = {}, pets = {}, players = {}, idleModel = Enemies.new(home) })
 	end
 
 	local function onPlayer(player)
@@ -440,6 +484,9 @@ function Runner.start(fightRemotes)
 
 	task.spawn(function()
 		while true do
+			for _, spot in spots do
+				roam(spot, workspace:GetServerTimeNow())
+			end
 			lookForFights()
 			updateFollowers()
 			task.wait(0.2)

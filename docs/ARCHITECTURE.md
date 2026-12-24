@@ -21,10 +21,17 @@ Server owns authoritative player data, economy, transactions and validation. Cli
 
 - ReplicatedStorage/Shared/FightData: spells, creatures and their moves, the enemy and all balance numbers.
 - ServerScriptService/Fights/FightRules: the rules only, with no world or timing. Tested by ServerStorage/UnitTest.
-- ServerScriptService/Fights/FightRunner: starting, joining, timing, cleanup and where everyone stands (PlayerPlaces and EnemyPlaces). FighterView shows health and effects over heads. TestArea builds the placeholder scenery and enemies in code, and Pets builds the pets. The server decides where a pet stands; SpellEffects moves it on each player's screen.
+- ServerScriptService/Fights/FightRunner: starting, joining, timing, cleanup and where everyone stands (PlayerPlaces and EnemyPlaces). FighterView shows health and effects over heads. Each monster roams a loop until a player gets close, and its fight happens at the nearest point on its fight line. Enemies builds the placeholder enemy, and Pets builds the pets. The server decides where a pet stands; SpellEffects moves it on each player's screen.
 - ServerScriptService/Fights/Party: which pets a player owns and has in their three slots, and what changes are allowed. Nothing is saved. Followers creates the first pet beside each player outside fights.
 - StarterPlayerScripts/Interface: Ui has the shared building blocks for screens. GameMenu is the menu with the Character, Pets and Deck tabs. The Pets tab asks the server to equip a pet, and the answer comes back through the FightParty remote.
 - StarterPlayerScripts/Fight: the starting pet choice, card screen, camera and spell effects. PetFollow moves the pet beside each player, and PetMotion swings the legs, head and tail of pets that have joints. Clients only send requests through the FightAction remote; the server decides every result.
+
+## World
+
+- ServerScriptService/World/Areas builds the town and streets when the server starts, with invisible floors and walls, and sets the lighting. Players appear once it is done. Areas are 4,000 studs apart.
+- ServerScriptService/World/TownLayout is made by assets/town/build.py. Do not edit it by hand. TownMeshes has the uploaded mesh IDs.
+- ServerScriptService/World/Travel is the level transfers. The server checks where players are; clients cannot ask to travel. It sends the Travel remote only to darken the screen and show a name.
+- ReplicatedStorage/Shared/Roaming works out where a roaming monster is from the time, so the server and every screen agree. StarterPlayerScripts/World moves the monsters and darkens the screen.
 
 Run the tests during Play, on the server: `require(game.ServerStorage.UnitTest.RunUnitTest)()`.
 
@@ -39,5 +46,18 @@ Pet models are made in Blender and uploaded to Roblox. Each folder in assets/pet
 - assets/pets/PetC is a fish that was Pet C before. No creature uses it now. It is 826 triangles in six parts and Roblox model 91873765694180.
 
 The fox is owned by MasonO47's Roblox account, and the other two by bdkiaf47's. Nothing is stored in the place: ServerScriptService/Fights/Pets loads each model's meshes by their IDs when the server starts, and uses the simple placeholder shapes if they do not load. After changing a model, upload it again and put the new mesh and texture IDs in Pets.
+
+### The beach town
+
+assets/town is a town made in Blender. Its meshes are uploaded to Roblox under bdkiaf47's account, and nothing is stored in the place: World/Areas loads them by their IDs.
+
+- `kit.py` makes the 50 pieces. `build.py` places them. Run `blender --background --factory-startup --python build.py -- <output folder>`, and add `--pictures` for pictures. It also makes the Blender file.
+- There are three separate areas: Town, Street 1 (harbor) and Street 2 (overgrown). Those names are placeholders. Areas never touch. Players travel between them through level transfers inside dark passages, so they cannot walk or see through.
+- The sewer entrance is a walk-in tunnel in the town's sea wall, at beach level. The sewer itself is not made yet.
+- `BeachTown_Pieces.glb` has each piece once. The `BeachTown_Ground` files have the ground, sea and shoreline of each area. Everything shares `BeachTown_Color.png`.
+- `build.py` also makes `TownLayout.luau`: where every piece, level transfer, floor and wall goes, and where monsters walk and fight. One unit is one stud. After moving things, copy it to src/ServerScriptService/World.
+- The Roblox models are 111276395073847 (pieces), 125101099520060 (Town ground), 107062102965599 (Street 1 ground) and 71201582010579 (Street 2 ground). After changing a shape, upload its `.glb` again and put the new mesh IDs in TownMeshes. After changing colors, upload the texture too.
+- Roads are 58 studs wide because a fight circle is 57 across, and `build.py` stops if a piece stands on a road or a player could not walk into a transfer.
+- Each area is about 140,000 to 190,000 triangles in 190 to 320 pieces. This has not been tested on phones.
 
 Use separate development places. Integration main is not production; publishing is a separate human-controlled action.

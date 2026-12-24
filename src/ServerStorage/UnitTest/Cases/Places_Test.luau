@@ -2,14 +2,13 @@
 -- filled from the left as the players see it. Left is -X, and the enemies' side is -Z.
 return function(t)
 	local Runner = require(game.ServerScriptService.Fights.FightRunner)
-	local TestArea = require(game.ServerScriptService.Fights.TestArea)
 	local expect = t.expect
 
 	local function checkSide(places, count, towardMiddle)
 		expect.equal(#places, count)
 		for i, place in places do
 			local mirror = places[count + 1 - i]
-			expect.truthy(place.Magnitude < TestArea.Radius - 2.5) -- fully on the stone circle
+			expect.truthy(place.Magnitude < Runner.Radius - 2.5) -- fully on the stone circle
 			expect.truthy(math.abs(place.X + mirror.X) < 0.01 and math.abs(place.Z - mirror.Z) < 0.01)
 			if i > 1 then
 				expect.truthy(place.X - places[i - 1].X > 10.5) -- room for pets on both sides

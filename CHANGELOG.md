@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a beachside town with two streets, modeled in Blender. It replaces the test area. Both streets are separate areas entered through level transfers, and seven placeholder monsters roam them. Walk up to one to start a fight on the road. Leaving or losing a fight takes you back to town. The sewer entrance under the sea wall can be walked into, but the sewer itself is not built yet. The street names are placeholders.
 - Refined the earth dragon: a shorter snout, ear fins, chest plates, bigger and brighter crystals, and clearer colors. Its legs, head and tail now move like the fox's, with shorter steps for its big feet, and it is slightly bigger.
 - Added a Pets tab to the menu with three slots for equipping pets. Your first equipped pet now walks beside you outside fights. All equipped pets appear in fights, share one deck, and step forward for their own cards, and each card names its pet. Players still own only their starting pet.
 - Pet A is now a low-poly fire fox with moving legs, head and tail. All pets take 1 second to run to the middle instead of 0.4, and the next turn waits until the pet is home.

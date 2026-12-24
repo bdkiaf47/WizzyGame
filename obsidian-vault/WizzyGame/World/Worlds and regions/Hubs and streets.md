@@ -18,6 +18,7 @@ How the main areas of the world are laid out, inspired by the structure of Wizar
 ## How it works
 
 - Main hub areas connect to a system of streets.
+- A street is its own area, entered through a level transfer. Players cannot walk straight through from the hub.
 - Monsters roam the streets.
 - The monsters on the streets are related to quests.
 

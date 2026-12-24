@@ -19,15 +19,34 @@ local menu = GameMenu.new(function(slot, creatureId)
 end)
 local inFight = false
 
+-- Street lamps standing between the fight camera and the circle are hidden on this player's screen until the fight ends.
+local hiddenLamps = {}
+local function hideLamps(center)
+	for _, lamp in hiddenLamps do
+		lamp.LocalTransparencyModifier = 0
+	end
+	hiddenLamps = {}
+	if center then
+		for _, part in workspace:GetPartBoundsInBox(CFrame.new(center + Vector3.new(0, 8, 36)), Vector3.new(70, 16, 24)) do
+			if part.Name == "Lamp" then
+				part.LocalTransparencyModifier = 1
+				table.insert(hiddenLamps, part)
+			end
+		end
+	end
+end
+
 -- During a fight the camera shows both sides. Afterward it follows the player again.
 local function moveCamera(center)
 	local camera = workspace.CurrentCamera
 	if center and not inFight then
 		camera.CameraType = Enum.CameraType.Scriptable
+		hideLamps(center)
 		local view = CFrame.lookAt(center + Vector3.new(0, 22, 42), center + Vector3.new(0, 0, 9))
 		TweenService:Create(camera, TweenInfo.new(0.8), { CFrame = view }):Play()
 	elseif not center and inFight then
 		camera.CameraType = Enum.CameraType.Custom
+		hideLamps(nil)
 	end
 	inFight = center ~= nil
 end
