@@ -19,7 +19,7 @@ Update 1 already has players with health, one card a round, and in-world fights,
 
 - You pick up to three creatures instead of a spell set
 - Your creatures stand in front of you during the fight, and each card shows which one it comes from
-- A few placeholder creatures that lead to different playstyles
+- A few placeholder creatures with three moves each that lead to different playstyles
 - Fights with up to three players and four enemies
 
 ## Decide first
@@ -42,7 +42,7 @@ Each step ends with something we can try.
 
 - Final creature designs, names or types
 - Catching or collecting creatures
-- Levels, equipment or saved progress
+- Evolution, levels, Curios or saved progress
 
 ## Done when
 

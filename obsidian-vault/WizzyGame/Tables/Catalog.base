@@ -13,6 +13,7 @@ views:
       - creature_type
       - role
       - region
+      - evolves_into
       - attacks
       - acquired_from
   - type: table
@@ -66,14 +67,14 @@ views:
       - attacks
       - drops
   - type: table
-    name: Items
+    name: Curios
     filters:
       and:
-        - 'type == "item"'
+        - 'type == "curio"'
     order:
       - file.name
       - status
-      - slot
+      - kind
       - rarity
       - used_by
       - grants

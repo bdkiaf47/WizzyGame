@@ -6,7 +6,7 @@ type: area
 Currencies, vendors, prices and possible trading.
 
 - **Agreed direction:** [[Vision#Economy]]
-- **Related areas:** [[Equipment and loot]], [[Multiplayer and social]], [[Progression]]
+- **Related areas:** [[Curios and loot]], [[Multiplayer and social]], [[Progression]]
 
 ## Open questions
 

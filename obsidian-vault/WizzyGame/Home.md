@@ -10,7 +10,7 @@ This vault is the shared source of truth for our game's design. New here, or an 
 - [[Update roadmap]]: what we are building, in what order, and what to decide first
 - [[Open questions]]: every unanswered question in the vault
 - [[Design status.base|Design status]]: notes by status, including those waiting for approval
-- [[Catalog.base|Catalog]]: tables of creatures, attacks, enemies, items and quests
+- [[Catalog.base|Catalog]]: tables of creatures, attacks, enemies, Curios and quests
 - [[Glossary]]: the terms we use
 
 ## Game design
@@ -24,7 +24,7 @@ This vault is the shared source of truth for our game's design. New here, or an 
 - [[Progression]]
 - [[Enemies and bosses]]
 - [[Dungeons and endgame]]
-- [[Equipment and loot]]
+- [[Curios and loot]]
 - [[Quests]]
 - [[Economy]]
 - [[Multiplayer and social]]

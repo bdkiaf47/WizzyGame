@@ -30,6 +30,6 @@ This was recorded on one developer's word that both agree.
 - How players get creatures
 - Whether the deck is built by hand or comes from the creatures in the party
 - Whether creatures have types, which would replace schools of magic
-- Who uses equipment
+- Who uses gear, now called [[Curios]]
 
-These are open questions in [[Creatures]], [[Decks]], [[Creature types]] and [[Equipment and loot]]. How players and creatures take part in a fight is in [[Fight rules]].
+These are open questions in [[Creatures]], [[Decks]], [[Creature types]] and [[Curios]]. How players and creatures take part in a fight is in [[Fight rules]].

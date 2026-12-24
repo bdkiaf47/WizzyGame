@@ -6,7 +6,7 @@ type: area
 How the creatures in a party become a deck of attack cards, and how players draw from it.
 
 - **Agreed direction:** [[Vision#Attack cards and decks]]
-- **Related areas:** [[Creatures]], [[Attacks]], [[Combat]], [[Equipment and loot]]
+- **Related areas:** [[Creatures]], [[Attacks]], [[Combat]], [[Curios and loot]]
 
 ## Open questions
 

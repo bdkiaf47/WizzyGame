@@ -25,7 +25,7 @@ The next updates are planned in detail. Later ones are lighter on purpose, becau
 
 7. [[Update 7 - First hub and region]]: replace the test area with a real hub and streets worth exploring
 8. [[Update 8 - Quests and story]]: give players a reason to go places, and start our story
-9. [[Update 9 - Equipment, loot and shops]]: give players things to earn, wear and spend on
+9. [[Update 9 - Curios, loot and shops]]: give players things to earn, wear and spend on
 
 ### Stage 4: Make it an adventure with friends
 

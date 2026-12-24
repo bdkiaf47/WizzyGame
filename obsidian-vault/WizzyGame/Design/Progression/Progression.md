@@ -6,7 +6,7 @@ type: area
 How players and their creatures grow.
 
 - **Agreed direction:** [[Vision#Progression]]
-- **Related areas:** [[Creatures]], [[Creature types]], [[Attacks]], [[Equipment and loot]], [[Quests]]
+- **Related areas:** [[Creatures]], [[Creature types]], [[Attacks]], [[Curios and loot]], [[Quests]]
 
 ## Open questions
 

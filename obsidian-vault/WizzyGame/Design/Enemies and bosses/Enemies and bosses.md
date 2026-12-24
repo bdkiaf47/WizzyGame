@@ -6,7 +6,7 @@ type: area
 Enemy types, behavior and boss mechanics.
 
 - **Agreed direction:** [[Vision#Enemies and bosses]]
-- **Related areas:** [[Creatures]], [[Combat]], [[Dungeons and endgame]], [[Worlds and regions]], [[Equipment and loot]]
+- **Related areas:** [[Creatures]], [[Combat]], [[Dungeons and endgame]], [[Worlds and regions]], [[Curios and loot]]
 
 ## Open questions
 

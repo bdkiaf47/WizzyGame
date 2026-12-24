@@ -13,13 +13,13 @@ Players are not wizards. They choose creatures to bring, and those creatures dec
 
 Wizard101 is still the main inspiration for how fights work. Our worlds, characters, creatures, attacks, story, art direction and progression must be our own.
 
-This page is the agreed general direction. It does not settle specifics: names, numbers, formulas, creatures, attacks, lore, quests, equipment and world structure are all still open. Where a line says "may" or "potential", even the feature itself is undecided. See [[Agree on the general game direction]].
+This page is the agreed general direction. It does not settle specifics: names, numbers, formulas, creatures, attacks, lore, quests, Curios and world structure are all still open. Where a line says "may" or "potential", even the feature itself is undecided. See [[Agree on the general game direction]].
 
 ## World and exploration
 
 - A shared multiplayer world that players explore freely in third person.
 - Several connected fantasy worlds and regions, each with its own environments, cultures, enemies, settlements and stories.
-- Central social hubs for meeting players, taking quests, buying equipment and preparing creatures for adventures. How hubs connect to the areas around them is in [[Hubs and streets]].
+- Central social hubs for meeting players, taking quests, buying Curios and preparing creatures for adventures. How hubs connect to the areas around them is in [[Hubs and streets]].
 - New regions open gradually through character progression and quests.
 - Roaming enemies, hidden areas, optional encounters, secret locations and discoverable rewards.
 - Spaces that fit exploration, socializing and several fights at once.
@@ -63,7 +63,7 @@ This should not feel like a traditional 2D card game. Cards are how players choo
 - Single-target and area attacks, and damage and healing over time.
 - Shields, traps, buffs, debuffs, resistance manipulation and other interactions.
 - More attacks to discover, unlock or learn through progression and various activities.
-- Potential attack enhancements, variants and equipment-granted attacks.
+- Potential attack enhancements, variants and attacks granted by Curios.
 
 Variety and strategic usefulness matter. Progression should not be only a chase for attacks with bigger damage numbers.
 
@@ -91,11 +91,11 @@ This replaces the schools of magic from our earlier direction. Whether creatures
 ## Progression
 
 - Persistent progression through experience, quests, combat and exploration.
-- Growing access to creatures, attacks, equipment, regions and harder encounters.
+- Growing access to creatures, attacks, Curios, regions and harder encounters.
 - Attributes that affect combat.
 - Meaningful specialization and varied builds.
-- New attacks for creatures as they progress.
-- Long-term goals through creature collections, equipment, achievements and difficult content.
+- Creatures that evolve and learn new moves. See [[Evolution]].
+- Long-term goals through creature collections, Curios, achievements and difficult content.
 - Both investment in creatures and knowledge of the combat system are rewarded.
 
 ## Enemies and bosses
@@ -113,18 +113,18 @@ This replaces the schools of magic from our earlier direction. Whether creatures
 - Cooperative adventures that may need coordinated groups and specialized parties.
 - Optional bosses and challenges outside the main story.
 - Rare rewards tied to specific bosses and dungeons.
-- Repeatable content that encourages better creatures, equipment and strategies.
+- Repeatable content that encourages better creatures, Curios and strategies.
 - Long-term challenges that stay relevant after ordinary questing.
 
-## Equipment and loot
+## Curios and loot
 
-- Collectible equipment. Whether the player, their creatures or both use it is open.
-- Equipment contributes to statistics, specialization and builds, and may grant attacks or unique benefits.
+- Collectible gear called [[Curios]]. Whether the player, their creatures or both wear them is open.
+- Curios contribute to statistics, specialization and builds, and may grant attacks or unique benefits.
 - Rewards come from combat, quests, exploration, crafting, merchants and other activities.
-- Hard encounters offer rare and desirable equipment.
-- Different equipment combinations suit different playstyles.
+- Hard encounters offer rare and desirable Curios.
+- Different combinations of Curios suit different playstyles.
 - Players can customize their appearance and show off accomplishments.
-- Inventory and storage hold equipment, items, crafting materials and other collectibles.
+- Inventory and storage hold Curios, items, crafting materials and other collectibles.
 
 ## Quests and narrative
 
@@ -133,12 +133,12 @@ This replaces the schools of magic from our earlier direction. Whether creatures
 - Main quests, side quests and optional challenges. Repeatable activities are a potential addition.
 - Characters who act as instructors, merchants, quest givers, adversaries and story figures.
 - Objectives involving combat, exploration, discovery, interaction, item collection and dungeons.
-- Quest rewards that advance players, creatures, equipment and access to content.
+- Quest rewards that advance players, creatures, Curios and access to content.
 - Reasons to travel that go beyond defeating stronger enemies.
 
 ## Economy
 
-- Earnable in-game currencies for equipment, consumables and other goods.
+- Earnable in-game currencies for Curios, consumables and other goods.
 - Merchants and vendors throughout the world.
 - Loot and materials from combat, quests, exploration and supplementary activities.
 - Meaningful rewards and spending throughout progression.
@@ -152,7 +152,7 @@ This replaces the schools of magic from our earlier direction. Whether creatures
 - Ways to help players met naturally in the world.
 - Fights and creatures that everyone nearby can see.
 - Social hubs and gathering places.
-- Ways to display rare creatures, equipment, cosmetics, achievements and titles.
+- Ways to display rare creatures, Curios, cosmetics, achievements and titles.
 - Features that encourage friendships and regular cooperative play.
 
 ## Supplementary gameplay

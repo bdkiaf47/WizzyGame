@@ -13,7 +13,7 @@ implemented_in: []
 
 **Goal:** Create our first real challenge for a prepared group.
 
-It brings together everything so far: creatures, decks, levels, equipment and teamwork.
+It brings together everything so far: creatures, decks, levels, Curios and teamwork.
 
 ## What players will notice
 

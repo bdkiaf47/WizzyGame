@@ -46,7 +46,7 @@ Each step ends with something we can try.
 
 - Trading creatures
 - Upgrading attacks
-- Equipment
+- Curios
 
 ## Done when
 

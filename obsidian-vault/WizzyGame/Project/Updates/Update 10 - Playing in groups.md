@@ -6,7 +6,7 @@ approved_by: []
 goal: "Make playing with friends easy and strategic"
 size: Medium
 builds_on:
-  - "[[Update 9 - Equipment, loot and shops]]"
+  - "[[Update 9 - Curios, loot and shops]]"
 implemented_in: []
 ---
 # Update 10 - Playing in groups

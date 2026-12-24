@@ -6,7 +6,7 @@ type: area
 Multi-fight areas and long-term challenges.
 
 - **Agreed direction:** [[Vision#Dungeons and endgame]]
-- **Related areas:** [[Enemies and bosses]], [[Equipment and loot]], [[Multiplayer and social]]
+- **Related areas:** [[Enemies and bosses]], [[Curios and loot]], [[Multiplayer and social]]
 
 ## Open questions
 

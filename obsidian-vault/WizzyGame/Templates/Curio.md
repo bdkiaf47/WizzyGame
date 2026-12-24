@@ -1,8 +1,8 @@
 ---
-type: item
+type: curio
 status: idea
 approved_by: []
-slot: ""
+kind: ""
 rarity: ""
 used_by: ""
 grants: []
