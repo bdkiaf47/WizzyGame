@@ -40,7 +40,7 @@ How players get creatures is still open. See [[Creatures]].
 - Strategic, card-based, turn-based fights against computer-controlled enemies that physically take place in the 3D world.
 - Fights start by approaching enemies, entering hostile areas or interacting with set encounters.
 - Players move from free movement into combat positions without leaving the environment.
-- Nearby players can see the whole fight: players, enemies, any creatures that appear, effects and attack animations.
+- Nearby players can see the whole fight: players, their creatures, enemies, effects and attack animations.
 - Nearby players can join eligible fights in progress.
 - Rounds involve choosing an attack card, choosing a target, committing, and resolving actions in sequence.
 - Fights work both solo and cooperatively.

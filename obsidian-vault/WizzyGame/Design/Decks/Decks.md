@@ -11,8 +11,8 @@ How the creatures in a party become a deck of attack cards, and how players draw
 ## Open questions
 
 - [ ] Do players build the deck by hand, or does it come from the creatures they bring?
-- [ ] Are the cards of all three creatures shuffled into one deck?
-- [ ] How many cards can a deck hold, and what sets that limit?
+- [x] Are the cards of all three creatures shuffled into one deck? → [[Fight rules]]
+- [x] How many cards can a deck hold, and what sets that limit? → [[Fight rules]]
 - [ ] How many copies of one card are allowed?
 - [ ] How large is a hand, and when do players draw or discard?
 - [ ] What happens when the deck runs out?

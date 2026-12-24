@@ -18,25 +18,23 @@ Update 1 already has players with health, one card a round, and in-world fights,
 ## What players will notice
 
 - You pick up to three creatures instead of a spell set
-- Your cards come from those creatures, and each card shows which one
+- Your creatures stand in front of you during the fight, and each card shows which one it comes from
 - A few placeholder creatures that lead to different playstyles
 - Fights with up to three players and four enemies
 
 ## Decide first
 
-- How many enemies one player and two players face. See [[Fight rules]].
-- Whether creatures appear in the fight, and when. See [[Creatures]].
-- How many cards each creature provides, and whether all three share one deck. See [[Creatures]] and [[Decks]].
-- What happens to an enemy that joined with a player who then leaves. In Update 1 the remaining player has to fight both.
+- The main rules are settled in [[Fight rules]].
+- What happens to the enemies that came with a player who then leaves. In Update 1 the remaining player has to fight them all.
 
 ## Build steps
 
 Each step ends with something we can try.
 
-1. Agree on the points above
+1. Agree on the point above
 2. Turn the current spells into cards from a few placeholder creatures
 3. Choosing up to three creatures, and drawing cards from all of them
-4. Showing the creatures in the fight, in the way we chose
+4. Showing creatures in front of their player, and having the right one act when its card is played
 5. Three players and up to four enemies, including joining and leaving
 6. Adjust the numbers for one, two and three players
 
