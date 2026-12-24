@@ -1,8 +1,9 @@
 ---
 type: design
-status: proposed
+status: approved
 approved_by:
   - bdkiaf47
+  - MasonO47
 related:
   - "[[Starting creature and cards]]"
   - "[[Creature levels]]"
