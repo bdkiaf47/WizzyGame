@@ -11,7 +11,6 @@ Enemy types, behavior and boss mechanics.
 ## Open questions
 
 - [ ] Are ordinary enemies the same creatures players can have?
-- [ ] Can enemies bring parties of their own?
 - [ ] What separates ordinary, elite and boss enemies?
 - [ ] How do enemies choose their actions?
 - [ ] Do enemies use decks, ability pools or both?

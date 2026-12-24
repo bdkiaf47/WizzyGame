@@ -27,11 +27,9 @@ This was recorded on one developer's word that both agree.
 
 ## What this does not decide
 
-- Whether all three creatures fight at once, and what happens when one is defeated
 - How players get creatures
 - Whether the deck is built by hand or comes from the creatures in the party
 - Whether creatures have types, which would replace schools of magic
-- Whether the player can be hurt or act in a fight
 - Who uses equipment
 
-These are open questions in [[Creatures]], [[Decks]], [[Creature types]], [[Combat]] and [[Equipment and loot]].
+These are open questions in [[Creatures]], [[Decks]], [[Creature types]] and [[Equipment and loot]]. How players and creatures take part in a fight is in [[Fight rules]].

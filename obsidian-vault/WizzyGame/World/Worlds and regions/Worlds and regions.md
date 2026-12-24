@@ -12,7 +12,7 @@ The places in the game and how they connect.
 
 - [ ] What is the setting, and what makes it ours?
 - [ ] How many worlds do we want at launch, and how do they connect?
-- [ ] What is the main hub like?
+- [ ] What is the main hub like? Its layout is in [[Hubs and streets]].
 - [ ] What makes each region distinct to play in, not only to look at?
 
 ## Notes in this area

@@ -3,44 +3,42 @@ type: update
 update: 2
 status: proposed
 approved_by: []
-goal: "Turn the fight we have into one fought by a party of creatures"
-size: Large
+goal: "Make creatures decide the cards, and grow fights to three players against four enemies"
+size: Medium
 builds_on:
   - "[[First playable version]]"
 implemented_in: []
 ---
 # Update 2 - First creatures
 
-**Goal:** Turn the fight we have into one fought by a party of creatures.
+**Goal:** Make creatures decide the cards, and grow fights to three players against four enemies.
 
-This is the biggest change to how fights work, so it comes before polish or content. The cards, energy, rounds, joining and in-world fights from Update 1 can mostly be reused. The wizard parts are replaced.
+Update 1 already has players with health, one card a round, and in-world fights, so most of it stays. The two fixed spell sets are replaced by creatures, and fights get bigger.
 
 ## What players will notice
 
-- Up to three creatures fight for you
-- Each card shows which creature it belongs to, and that creature performs the attack
-- Each creature has its own health
-- A few placeholder creatures that play differently
-- A friend can still join, bringing their own creatures
+- You pick up to three creatures instead of a spell set
+- Your cards come from those creatures, and each card shows which one
+- A few placeholder creatures that lead to different playstyles
+- Fights with up to three players and four enemies
 
 ## Decide first
 
-- Whether all three creatures fight at once or one at a time. Almost everything else here depends on it. See [[Creatures]].
-- Whether players play one card a round or one for each creature. See [[Combat]].
-- Whether the party shares one deck, and what happens to a defeated creature's cards. See [[Decks]].
-- Whether the player can be hurt, and what counts as losing. See [[Combat]].
-- How many enemies a full party faces, alone and with a friend. See [[Combat]].
+- How many enemies one player and two players face. See [[Fight rules]].
+- Whether creatures appear in the fight, and when. See [[Creatures]].
+- How many cards each creature provides, and whether all three share one deck. See [[Creatures]] and [[Decks]].
+- What happens to an enemy that joined with a player who then leaves. In Update 1 the remaining player has to fight both.
 
 ## Build steps
 
 Each step ends with something we can try.
 
-1. Agree on the rules above, then try a few rounds on paper
-2. One creature fighting in place of the player
-3. A full party of three, with cards drawn from all of them
-4. Defeated creatures, winning and losing
-5. A friend joining with their own party
-6. Adjust the numbers until solo and two-player fights both feel fair
+1. Agree on the points above
+2. Turn the current spells into cards from a few placeholder creatures
+3. Choosing up to three creatures, and drawing cards from all of them
+4. Showing the creatures in the fight, in the way we chose
+5. Three players and up to four enemies, including joining and leaving
+6. Adjust the numbers for one, two and three players
 
 ## Not in this update
 
@@ -50,7 +48,7 @@ Each step ends with something we can try.
 
 ## Done when
 
-- No wizard casting is left in the fight
-- We can always tell which creature a card belongs to
+- The fixed Attack and Support sets are gone
+- We can always tell which creature a card comes from
 - Bringing different creatures changes how we play
-- Two players with full parties can follow what is happening
+- A full 3v4 fight is easy to follow and does not drag

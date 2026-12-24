@@ -49,6 +49,6 @@ Each step ends with something we can try.
 ## Done when
 
 - Players can see what they will get next
-- A new attack changes how a creature plays, and is more than a bigger number
+- A new attack changes how someone plays, and is more than a bigger number
 - A higher level helps, but good choices still matter
 - Trying a new creature does not feel like starting over

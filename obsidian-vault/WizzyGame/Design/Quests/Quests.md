@@ -6,7 +6,7 @@ type: area
 Quest structure, objectives and rewards.
 
 - **Agreed direction:** [[Vision#Quests and narrative]]
-- **Related areas:** [[Story and lore]], [[Characters]], [[Progression]], [[Exploration]]
+- **Related areas:** [[Hubs and streets]], [[Story and lore]], [[Characters]], [[Progression]], [[Exploration]]
 
 ## Open questions
 

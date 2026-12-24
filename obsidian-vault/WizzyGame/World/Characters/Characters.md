@@ -3,7 +3,7 @@ type: area
 ---
 # Characters
 
-The people and story figures that players meet. Creatures that fight for players are in [[Creatures]].
+The people and story figures that players meet. Creatures that players bring with them are in [[Creatures]].
 
 - **Agreed direction:** [[Vision#Quests and narrative]]
 - **Related areas:** [[Story and lore]], [[Quests]], [[Worlds and regions]]

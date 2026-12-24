@@ -14,7 +14,7 @@ How approved designs are built in Roblox. General code conventions stay in the r
 - [ ] What data must be saved for each player?
 - [ ] How do designers change creature, attack and enemy values without editing code?
 - [ ] How do we test and tune combat balance?
-- [ ] How many creatures can be on screen before weaker devices struggle?
+- [ ] How many fights, monsters and creatures can be on screen before weaker devices struggle?
 - [ ] What performance do we need on low-end devices?
 
 ## Notes in this area

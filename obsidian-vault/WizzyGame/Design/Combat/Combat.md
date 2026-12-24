@@ -10,14 +10,14 @@ How fights start, play out and end, including status effects.
 
 ## Open questions
 
-- [ ] How many players and enemies can be in one fight, when each player may bring three creatures?
-- [ ] Does a player play one card a round, or one for each creature?
-- [ ] Can the player be targeted or hurt, or only their creatures?
+- [x] How many players and enemies can be in one fight? → [[Fight rules]]
+- [x] Does a player play one card a round, or one for each creature? → [[Fight rules]]
+- [x] Can the player be hurt, or only their creatures? → [[Fight rules]]
 - [ ] Does the player do anything in a fight besides choosing cards?
 - [ ] Do sides act in turn, or does everyone choose at once and then resolve in order?
 - [ ] What decides who goes first?
 - [ ] Is there a time limit for choosing, and what happens when it runs out?
-- [ ] What resource pays for attacks, how is it built up, and do creatures share it?
+- [ ] What resource pays for attacks, and how is it built up?
 - [ ] Can attacks miss or critically hit?
 - [ ] When can another player join, and does the fight get harder?
 - [ ] Can players flee, and what does defeat cost?

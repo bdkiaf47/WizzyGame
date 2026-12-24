@@ -6,7 +6,7 @@ type: area
 Moving through the shared world and finding things in it.
 
 - **Agreed direction:** [[Vision#World and exploration]]
-- **Related areas:** [[Worlds and regions]], [[Quests]], [[Multiplayer and social]]
+- **Related areas:** [[Hubs and streets]], [[Worlds and regions]], [[Quests]], [[Multiplayer and social]]
 
 ## Open questions
 

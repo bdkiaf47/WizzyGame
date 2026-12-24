@@ -9,7 +9,7 @@ builds_on:
   - "[[Update 9 - Equipment, loot and shops]]"
 implemented_in: []
 ---
-# Update 10 - Groups and bigger fights
+# Update 10 - Playing in groups
 
 **Goal:** Make playing with friends easy and strategic.
 
@@ -18,14 +18,13 @@ In this note a group means players playing together, and a party means one playe
 ## What players will notice
 
 - Forming a group and finding your friends
-- Fights with more than two players
+- Travelling and fighting as a full group of three
 - Ways to find help for hard fights
 - Protection against people who join only to be annoying
 
 ## Decide first
 
-- The largest group and the largest fight. Four players with full parties would mean twelve creatures on one side. See [[Multiplayer and social]] and [[Combat]].
-- How enemies scale with more players. See [[Combat]].
+- The largest group. A full fight holds three players, so a larger group would have to split up. See [[Multiplayer and social]] and [[Fight rules]].
 - Whether strangers can always join your fight. See [[Multiplayer and social]].
 - How to keep large fights quick. See [[Attack effects and animation]].
 
@@ -33,8 +32,8 @@ In this note a group means players playing together, and a party means one playe
 
 Each step ends with something we can try.
 
-1. Raise the fight size and check the pacing
-2. Create, join and leave groups, and see where members are
+1. Create, join and leave groups, and see where members are
+2. Starting and joining fights together
 3. Joining rules and protection from nuisance behavior
 4. Finding other players for a hard fight
 

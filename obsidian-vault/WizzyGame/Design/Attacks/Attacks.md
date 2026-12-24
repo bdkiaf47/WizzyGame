@@ -3,7 +3,7 @@ type: area
 ---
 # Attacks
 
-What creatures' attacks do, how they are acquired and how they stay useful. Each attack appears as a card. For now "attack" also covers healing, shields and other support.
+What the attacks from creatures do, how they are acquired and how they stay useful. Each attack appears as a card. For now "attack" also covers healing, shields and other support.
 
 - **Agreed direction:** [[Vision#Attack cards and decks]]
 - **Related areas:** [[Creatures]], [[Combat]], [[Decks]], [[Creature types]], [[Attack effects and animation]], [[Progression]]

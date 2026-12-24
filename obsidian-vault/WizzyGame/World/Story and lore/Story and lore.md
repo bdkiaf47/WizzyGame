@@ -12,7 +12,7 @@ The overarching story, history and rules of the world.
 
 - [ ] What is the central conflict?
 - [ ] Who is the player in this world?
-- [ ] Where do creatures come from, and why do they fight alongside people?
+- [ ] Where do creatures come from, and why do they lend people their attacks?
 - [ ] Is there still magic in this world, and what is it?
 - [ ] What tone do we want: whimsical, serious or a mix?
 

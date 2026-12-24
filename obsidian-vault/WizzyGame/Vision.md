@@ -9,7 +9,7 @@ implemented_in: []
 
 A fully 3D fantasy MMORPG on Roblox about adventuring with creatures: exploring, building a party of up to three creatures, strategic card-based combat against computer-controlled enemies, and playing solo or together.
 
-Players are not wizards. Their creatures do the fighting, and the cards players draw are their creatures' attacks. See [[Change from wizards to creatures]].
+Players are not wizards. They choose creatures to bring, and those creatures decide which attack cards they draw. The players themselves are the ones who can be hurt in a fight. See [[Change from wizards to creatures]].
 
 Wizard101 is still the main inspiration for how fights work. Our worlds, characters, creatures, attacks, story, art direction and progression must be our own.
 
@@ -19,7 +19,7 @@ This page is the agreed general direction. It does not settle specifics: names, 
 
 - A shared multiplayer world that players explore freely in third person.
 - Several connected fantasy worlds and regions, each with its own environments, cultures, enemies, settlements and stories.
-- Central social hubs for meeting players, taking quests, buying equipment and preparing creatures for adventures.
+- Central social hubs for meeting players, taking quests, buying equipment and preparing creatures for adventures. How hubs connect to the areas around them is in [[Hubs and streets]].
 - New regions open gradually through character progression and quests.
 - Roaming enemies, hidden areas, optional encounters, secret locations and discoverable rewards.
 - Spaces that fit exploration, socializing and several fights at once.
@@ -28,27 +28,28 @@ This page is the agreed general direction. It does not settle specifics: names, 
 ## Creatures and parties
 
 - Each player has a party of at most three creatures.
-- Creatures fight on the player's behalf.
+- The creatures in a party determine which attack cards the player can draw.
 - Players can play solo with their own party, or team up with other players who bring theirs.
-- Creatures differ in their attacks, strengths, weaknesses and roles, so which creatures a player brings matters.
+- Creatures differ in their attacks and roles, so which creatures a player brings matters.
 - Each creature has its own look and sounds.
 
-How players get creatures, and whether all three fight at once, are still open. See [[Creatures]].
+How players get creatures is still open. See [[Creatures]].
 
 ## In-world turn-based combat
 
 - Strategic, card-based, turn-based fights against computer-controlled enemies that physically take place in the 3D world.
 - Fights start by approaching enemies, entering hostile areas or interacting with set encounters.
-- Players and their creatures move from free movement into combat positions without leaving the environment.
-- Nearby players can see the whole fight: players, their creatures, enemies, effects and attack animations.
+- Players move from free movement into combat positions without leaving the environment.
+- Nearby players can see the whole fight: players, enemies, any creatures that appear, effects and attack animations.
 - Nearby players can join eligible fights in progress.
 - Rounds involve choosing an attack card, choosing a target, committing, and resolving actions in sequence.
 - Fights work both solo and cooperatively.
 - Players manage resources, weighing immediate action against preparing stronger attacks.
 - Targeting, resistances, weaknesses and status effects matter tactically.
+- Fight sizes and other basic rules are in [[Fight rules]].
 - Clear victory and defeat conditions, rewards, and a seamless return to exploration.
 
-This should not feel like a traditional 2D card game. Cards are how players tell their creatures what to do; the fighting happens in the 3D world.
+This should not feel like a traditional 2D card game. Cards are how players choose attacks; the fighting happens in the 3D world.
 
 ## Attack cards and decks
 
@@ -68,9 +69,9 @@ Variety and strategic usefulness matter. Progression should not be only a chase 
 
 ## Attacks and visual presentation
 
-- Creatures visibly perform their attacks, with distinct animations.
-- Attacks can include 3D objects, projectiles, constructs, environmental phenomena and effects.
-- Creatures visibly interact with their targets.
+- Distinct animations for attacks.
+- Attacks can include creatures, 3D objects, projectiles, constructs, environmental phenomena and effects.
+- Creatures that appear in an attack visibly interact with its target.
 - Each attack has its own visual and audio identity.
 - Active status effects, protections, buffs and debuffs are visible.
 - Powerful attacks feel cinematic, while multiplayer fights keep a reasonable pace.
@@ -82,8 +83,8 @@ Creatures and their attacks should be one of the game's most recognizable and vi
 
 This replaces the schools of magic from our earlier direction. Whether creatures are grouped into types at all is open. See [[Creature types]]. Either way, we want:
 
-- Creatures with distinct combat identities and playstyles.
-- Strengths, weaknesses, resistances and strategic roles that differ between creatures.
+- Creatures that give players distinct combat identities and playstyles.
+- Attacks with different strengths, weaknesses and strategic roles, depending on the creature.
 - Creatures that work well together, within one party and across a group of players.
 - Offensive, defensive, supportive, healing and other party builds.
 

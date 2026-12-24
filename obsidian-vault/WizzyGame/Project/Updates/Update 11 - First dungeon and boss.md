@@ -6,7 +6,7 @@ approved_by: []
 goal: "Create our first real challenge for a prepared group"
 size: Large
 builds_on:
-  - "[[Update 10 - Groups and bigger fights]]"
+  - "[[Update 10 - Playing in groups]]"
 implemented_in: []
 ---
 # Update 11 - First dungeon and boss

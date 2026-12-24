@@ -20,12 +20,14 @@ Quests connect fights, exploration and characters into one adventure.
 - Characters to talk to
 - A quest list and clear directions
 - The first chapter of the main story, plus a few side quests
+- Quests that send you down the streets after the monsters there
 - Rewards that feed into leveling and creatures
 
 ## Decide first
 
 - The central conflict and the player's place in it. See [[Story and lore]].
 - The first important characters. See [[Characters]].
+- Which quests use which street monsters. See [[Hubs and streets]].
 - How many quests can be active, and how groups share progress. See [[Quests]].
 - The tone of the writing. See [[Story and lore]].
 
