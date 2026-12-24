@@ -1,4 +1,4 @@
--- Tests that every pet can be built and moved as one piece, that Pets A and C use their real models, and that legs move.
+-- Tests that every pet can be built and moved as one piece, that all three use their real models, and that legs move.
 return function(t)
 	local Data = require(game.ReplicatedStorage.Shared.FightData)
 	local Pets = require(game.ServerScriptService.Fights.Pets)
@@ -56,7 +56,7 @@ return function(t)
 		local tail = pet:FindFirstChild("Tail")
 		pet:Destroy()
 		expect.truthy(head)
-		expect.truthy(head.Position.Z < FAR.Z - 1 and tail.Position.Z > FAR.Z + 1)
+		expect.truthy(head.Position.Z < FAR.Z - 0.5 and tail.Position.Z > FAR.Z + 1)
 		expect.truthy(head.TextureID ~= "")
 		expect.equal(joints, 11)
 		expect.truthy(math.abs(lowest - FAR.Y) < 0.1)
@@ -65,6 +65,13 @@ return function(t)
 
 	t.test("Pet A is the fox, with full steps", function()
 		expect.equal(checkMovingPet("PetA"), nil)
+	end)
+
+	t.test("Pet B is the shadow cat, with slightly short steps and its crystals", function()
+		expect.equal(checkMovingPet("PetB"), 0.8)
+		local pet, crystals = withModel("PetB", "Crystals")
+		pet:Destroy()
+		expect.truthy(crystals)
 	end)
 
 	-- Longer steps would push its big feet through each other.
@@ -82,5 +89,23 @@ return function(t)
 		expect.truthy(math.abs(forward(rest, "LowerHindR")) < 0.001)
 		expect.truthy(forward(run, "UpperFrontL") < -0.3 and forward(run, "UpperHindR") < -0.3)
 		expect.truthy(forward(run, "UpperFrontR") > 0.3 and forward(run, "UpperHindL") > 0.3)
+	end)
+
+	t.test("only Pet B bends its knees far, and only on the legs coming forward", function()
+		local PetMotion = require(game.StarterPlayer.StarterPlayerScripts.Fight.PetMotion)
+		for id in Data.Creatures do
+			local pet = withModel(id, "Head")
+			local bends = pet:GetAttribute("BendsKnees")
+			pet:Destroy()
+			expect.equal(bends, if id == "PetB" then true else nil)
+		end
+		local function bend(pose, name)
+			local _, angle = pose[name]:ToAxisAngle()
+			return math.abs(angle)
+		end
+		local rest, step = PetMotion.kneePose(0, 0, 0), PetMotion.kneePose(0, 1, 0)
+		expect.truthy(bend(rest, "LowerFrontL") < 0.001 and bend(rest, "LowerHindR") < 0.001)
+		expect.truthy(bend(step, "LowerFrontL") > 0.9 and bend(step, "LowerHindR") > 0.9)
+		expect.truthy(bend(step, "LowerFrontR") < 0.3 and bend(step, "LowerHindL") < 0.3)
 	end)
 end

@@ -30,6 +30,22 @@ function PetMotion.pose(cycle, run, now)
 	return pose
 end
 
+-- A more natural step: each paw tucks up as it comes forward, and the knee gives a little while the paw is on the ground.
+-- The numbers are tuned for the shadow cat, so its front and back paws never touch and stay on the ground.
+function PetMotion.kneePose(cycle, run, now)
+	local pose = PetMotion.pose(cycle, run, now)
+	pose.Body = CFrame.new(0, 0.05 * run * (1 + math.abs(math.sin(cycle))), 0) * CFrame.Angles(0.05 * run * math.sin(cycle * 2), 0, 0)
+	for leg, offset in LEGS do
+		local swing = cycle + offset
+		local hind = leg == "HindL" or leg == "HindR"
+		local lift = math.max(0, math.cos(swing + (if hind then 0.3 else -0.25))) -- back paws lift early, front paws late
+		local give = math.max(0, -math.cos(swing))
+		pose["Upper" .. leg] = CFrame.Angles(run * (0.45 * math.sin(swing) + 0.4 * lift + 0.12 * give), 0, 0)
+		pose["Lower" .. leg] = CFrame.Angles(-run * ((if hind then 1.05 else 1.5) * lift + 0.25 * give), 0, 0)
+	end
+	return pose
+end
+
 function PetMotion.step(seconds)
 	if seconds <= 0 then
 		return
@@ -47,7 +63,8 @@ function PetMotion.step(seconds)
 			state.run += (math.min(speed / FULL_SPEED, 1) - state.run) * math.min(seconds * 14, 1)
 			state.cycle += direction * math.min(speed * STEPS_PER_STUD, MAX_STEPS) * 2 * math.pi * seconds
 			-- A pet with big feet has a Stride below 1, for shorter steps.
-			for name, turn in PetMotion.pose(state.cycle, state.run * (pet:GetAttribute("Stride") or 1), os.clock()) do
+			local pose = if pet:GetAttribute("BendsKnees") then PetMotion.kneePose else PetMotion.pose
+			for name, turn in pose(state.cycle, state.run * (pet:GetAttribute("Stride") or 1), os.clock()) do
 				local piece = pet:FindFirstChild(name)
 				local joint = piece and piece:FindFirstChild("Joint")
 				if joint then

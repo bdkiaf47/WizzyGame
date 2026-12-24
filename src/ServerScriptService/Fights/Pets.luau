@@ -45,6 +45,21 @@ local MODELS = {
 		LowerHindL = { "rbxassetid://136718082842068", Vector3.new(-0.3449, 0.3817, 0.6889), Vector3.new(-0.325, 0.62, 0.6), "UpperHindL" },
 		LowerHindR = { "rbxassetid://129080221455615", Vector3.new(0.3449, 0.3817, 0.6889), Vector3.new(0.325, 0.62, 0.6), "UpperHindR" },
 	} },
+	-- The shadow cat. The crystals have no joint, so they float steadily while its body bounces.
+	PetB = { knees = true, stride = 0.8, scale = 1.3, lift = -1.3, texture = "rbxassetid://110276692824925", pieces = {
+		Body = { "rbxassetid://101905890831678", Vector3.new(0, 1.1461, -0.1229), Vector3.new(0, 1.08, 0), "Root" },
+		Head = { "rbxassetid://85523701858244", Vector3.new(0, 1.9175, -0.674), Vector3.new(0, 1.46, -0.58), "Body" },
+		Tail = { "rbxassetid://124128276779451", Vector3.new(0.0105, 1.6246, 1.1533), Vector3.new(0, 1.1361, 0.6384), "Body" },
+		UpperFrontL = { "rbxassetid://112683639767524", Vector3.new(-0.2543, 0.9846, -0.5519), Vector3.new(-0.265, 1.06, -0.55), "Body" },
+		UpperFrontR = { "rbxassetid://112357616428989", Vector3.new(0.2543, 0.9846, -0.5519), Vector3.new(0.265, 1.06, -0.55), "Body" },
+		UpperHindL = { "rbxassetid://136663204673575", Vector3.new(-0.2563, 0.9203, 0.4503), Vector3.new(-0.265, 1.1, 0.46), "Body" },
+		UpperHindR = { "rbxassetid://115409986843814", Vector3.new(0.2563, 0.9203, 0.4503), Vector3.new(0.265, 1.1, 0.46), "Body" },
+		LowerFrontL = { "rbxassetid://113475911996502", Vector3.new(-0.2663, 0.3984, -0.6471), Vector3.new(-0.265, 0.72, -0.55), "UpperFrontL" },
+		LowerFrontR = { "rbxassetid://115439881332616", Vector3.new(0.2663, 0.3984, -0.6471), Vector3.new(0.265, 0.72, -0.55), "UpperFrontR" },
+		LowerHindL = { "rbxassetid://90719618342664", Vector3.new(-0.2668, 0.3743, 0.5962), Vector3.new(-0.265, 0.6, 0.52), "UpperHindL" },
+		LowerHindR = { "rbxassetid://105011229852860", Vector3.new(0.2668, 0.3743, 0.5962), Vector3.new(0.265, 0.6, 0.52), "UpperHindR" },
+		Crystals = { "rbxassetid://109431291443309", Vector3.new(-0.063, 1.2182, 0.2673) },
+	} },
 	-- The earth dragon. Its feet are big, so it takes short steps.
 	PetC = { turn = true, stride = 0.32, scale = 0.78, lift = -1.3, texture = "rbxassetid://116889882640265", pieces = {
 		Body = { "rbxassetid://117869940484255", Vector3.new(0.0059, 2.3399, 0.0823), Vector3.new(0, 1.2, 0.1), "Root" },
@@ -123,6 +138,7 @@ function Pets.new(creatureId, position)
 	if loaded[creatureId] then
 		local real = MODELS[creatureId]
 		model:SetAttribute("Stride", real.stride)
+		model:SetAttribute("BendsKnees", real.knees)
 		for _, piece in loaded[creatureId] do
 			local p = piece:Clone()
 			if real.pieces[p.Name][3] then
