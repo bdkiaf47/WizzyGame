@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Pet C is now a low-poly earth dragon with emerald crystals, stone armor and moss, instead of the fish. No pet uses the fish now; its files stay in `assets/pets/PetC`.
 - Players and enemies now stand in two arcs facing each other instead of straight rows, and the first player to join stands on the left. Fight circles are half again as big, so there is more space between everyone. The camera is centered behind the players, and health bars scale with the view so they do not overlap. The layout is proposed in the design vault for both of us to approve.
 - Pet C is now a low-poly fish in fights instead of a green placeholder. Your first pet still stands on your left, but level with you, so you no longer hide it.
 - Played and discarded cards now stay gone for the whole fight, and the screen shows how many are left in your deck. Fights now take up to three players against four enemies, on bigger circles with a higher camera.

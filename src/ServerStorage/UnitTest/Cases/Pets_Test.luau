@@ -23,7 +23,7 @@ return function(t)
 	end)
 
 	-- The model is downloaded when the game starts, so it may take a moment.
-	t.test("Pet C is a fish that faces the enemies and floats above the ground", function()
+	t.test("Pet C is the earth dragon, facing the enemies with its feet on the ground", function()
 		local pet, tail
 		local start = os.clock()
 		repeat
@@ -32,13 +32,13 @@ return function(t)
 				task.wait(0.5)
 			end
 			pet = Pets.new("PetC", FAR)
-			tail = pet:FindFirstChild("TailFin")
+			tail = pet:FindFirstChild("Tail")
 		until tail or os.clock() - start > 10
-		local body = pet:FindFirstChild("Body")
+		local head, foot = pet:FindFirstChild("Head"), pet:FindFirstChild("FrontLeftLeg")
 		pet:Destroy()
 		expect.truthy(tail)
-		expect.truthy(tail.Position.Z > FAR.Z + 1)
+		expect.truthy(tail.Position.Z > FAR.Z + 1 and head.Position.Z < FAR.Z - 1)
 		expect.truthy(tail.TextureID ~= "")
-		expect.truthy(body.Position.Y - body.Size.Y / 2 > FAR.Y)
+		expect.truthy(math.abs(foot.Position.Y - foot.Size.Y / 2 - FAR.Y) < 0.1)
 	end)
 end

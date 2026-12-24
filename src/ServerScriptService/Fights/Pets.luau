@@ -31,13 +31,15 @@ local LOOKS = {
 
 -- Real models, made in Blender (assets/pets) and uploaded to Roblox. Each piece: its mesh, and its place from the middle of the body.
 local MODELS = {
-	PetC = { scale = 0.7, lift = 0.3, texture = "rbxassetid://70371413266120", pieces = {
-		Body = { "rbxassetid://121943265774264", Vector3.zero },
-		Brows = { "rbxassetid://135297177727995", Vector3.new(0, 0.38, 1.323) },
-		DorsalFin = { "rbxassetid://137677573554054", Vector3.new(0, 1.41, 0.03) },
-		LeftFin = { "rbxassetid://122003774259908", Vector3.new(1.449, -0.654, -0.096) },
-		RightFin = { "rbxassetid://89129382314732", Vector3.new(-1.449, -0.654, -0.096) },
-		TailFin = { "rbxassetid://73814573473573", Vector3.new(0, 0.5, -2.38) },
+	-- The earth dragon
+	PetC = { scale = 0.7, lift = 0.133, texture = "rbxassetid://133999192004276", pieces = {
+		Body = { "rbxassetid://132162346977298", Vector3.zero },
+		Head = { "rbxassetid://85503091422270", Vector3.new(0.005, 0.72, 1.963) },
+		Tail = { "rbxassetid://127830549715496", Vector3.new(0.004, -0.562, -2.507) },
+		FrontLeftLeg = { "rbxassetid://101149918311002", Vector3.new(1.025, -1.107, 1.036) },
+		FrontRightLeg = { "rbxassetid://137578262805048", Vector3.new(-1.015, -1.1, 1.036) },
+		BackLeftLeg = { "rbxassetid://87027809148717", Vector3.new(1.049, -1.131, -0.545) },
+		BackRightLeg = { "rbxassetid://81031743181210", Vector3.new(-1.039, -1.131, -0.546) },
 	} },
 }
 local TURN = CFrame.Angles(0, math.pi, 0) -- the uploaded models face +Z
