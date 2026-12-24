@@ -22,7 +22,7 @@ One simple menu for looking at your character and your deck. This was recorded o
 - **Opening the menu:** a button on the left of the screen, or the M key. The same key or an X closes it.
 - **During a fight:** the menu closes and its button is hidden.
 - **Character tab:** the player's avatar, name, health and three creature slots. Slots without a creature are shown as empty.
-- **Deck tab:** one card for each move, with its energy cost, its effect and how many copies are in the deck, plus the deck's total. Players can look at the deck but not change it yet.
+- **Deck tab:** one card for each move, with its energy cost, its effect and how many copies are in the deck, plus the deck's total. Players can look at the deck but not change it yet. Changing it is described in [[Deck building]].
 
 ```
 +--------------------------------------+

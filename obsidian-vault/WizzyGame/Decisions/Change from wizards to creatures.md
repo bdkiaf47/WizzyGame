@@ -28,7 +28,6 @@ This was recorded on one developer's word that both agree.
 ## What this does not decide
 
 - How players get creatures
-- Whether the deck is built by hand or comes from the creatures in the party
 - Whether creatures have types, which would replace schools of magic
 
-These are open questions in [[Creatures]], [[Decks]] and [[Creature types]]. Gear is covered in [[Curios]]. How players and creatures take part in a fight is in [[Fight rules]].
+These are open questions in [[Creatures]] and [[Creature types]]. How decks are made is in [[Deck building]]. Gear is covered in [[Curios]]. How players and creatures take part in a fight is in [[Fight rules]].

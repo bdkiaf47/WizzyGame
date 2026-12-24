@@ -25,7 +25,7 @@ Replace the two test spell sets with creatures, starting with one. This was reco
 
 - A player chooses one of three placeholder creatures when they join. More can be earned later.
 - Each creature starts with 3 moves.
-- The deck has 3 copies of the card for each move. One creature with 3 moves makes a 9-card deck.
+- The starting deck has 3 copies of the card for each move, which is the most allowed. See [[Deck building]]. One creature with 3 moves makes a 9-card deck.
 - Every starting creature has at least one move that does damage, so it can win a fight alone.
 - Nothing is saved yet, so the player chooses again each time they join. The choice lasts until they leave the game.
 
@@ -45,8 +45,9 @@ Group Heal is not used by any creature for now.
 
 - Earning more creatures, or bringing more than one
 - Saving
+- Changing how many copies of a card are in the deck
 - Showing creatures in a fight
 
 ## Open questions
 
-- [ ] Do two creatures that share a move each add 3 copies of it?
+- [x] Do two creatures that share a move each add 3 copies of it? → No, 3 is the most for any one card. See [[Deck building]]

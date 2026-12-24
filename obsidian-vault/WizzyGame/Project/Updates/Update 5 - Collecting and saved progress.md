@@ -20,13 +20,13 @@ Choosing a party is the main strategy between fights. Saving comes with it becau
 - A way to gain new creatures
 - A collection showing the creatures you own
 - A screen for choosing which creatures to bring, up to three
-- Control over your cards, if we decide decks are built by hand
-- Your creatures and party are still there next time you play
+- Choosing how many copies of each card go in your deck, up to 3. See [[Deck building]]
+- Your creatures, party and deck are still there next time you play
 
 ## Decide first
 
 - How players get creatures. This shapes the whole game. See [[Creatures]].
-- Whether players build decks by hand, with which limits, or creatures bring fixed cards. See [[Decks]].
+- The smallest and largest deck allowed. See [[Deck building]].
 - Whether players can save more than one party. See [[Decks]].
 - What is saved for each player, and what happens if loading fails. See [[Technical design]].
 
@@ -38,7 +38,8 @@ Each step ends with something we can try.
 2. Build saving and loading, and test leaving, crashing and rejoining
 3. Gaining more creatures
 4. Build the collection and party screens, including on phones
-5. Check that a bad party cannot get a player stuck
+5. Changing card copies from the Deck tab
+6. Check that a bad party or deck cannot get a player stuck
 
 ## Not in this update
 
