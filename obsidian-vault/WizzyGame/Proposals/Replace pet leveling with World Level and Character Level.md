@@ -1,7 +1,8 @@
 ---
 type: proposal
-status: proposed
+status: approved
 approved_by:
+  - bdkiaf47
   - MasonO47
 changes:
   - "[[Vision]]"
@@ -34,3 +35,5 @@ If we both agree:
 
 
 ## Outcome
+
+Approved by both developers. See [[Players level up and pets do not]].

@@ -1,7 +1,8 @@
 ---
 type: design
-status: proposed
+status: approved
 approved_by:
+  - bdkiaf47
   - MasonO47
 related:
   - "[[Progression]]"
@@ -21,7 +22,7 @@ How players grow, and how their pets learn new moves. Pets do not have levels of
 - Players have a **Character Level** and a **World Level**.
 - World Level gives the player training points.
 - A training point teaches one of the player's pets a new move.
-- Each pet has 2 moves that can be unlocked this way, on top of the 3 it starts with.
+- Each pet has 2 moves that can be unlocked this way, on top of the 3 it starts with. That makes 5 moves at most.
 - Points from a world's World Level can only be used on pets from that world.
 - Pets do not evolve or change form.
 

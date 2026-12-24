@@ -12,6 +12,7 @@ views:
       - status
       - creature_type
       - role
+      - world
       - region
       - attacks
       - acquired_from

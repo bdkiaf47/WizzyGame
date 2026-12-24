@@ -8,6 +8,8 @@ The places in the game and how they connect.
 - **Agreed direction:** [[Vision#World and exploration]]
 - **Related areas:** [[Exploration]], [[Story and lore]], [[Characters]], [[Creatures]], [[Enemies and bosses]]
 
+Each pet belongs to a world, which decides whose training points it can use. See [[World Level and Character Level]].
+
 ## Open questions
 
 - [ ] What is the setting, and what makes it ours?

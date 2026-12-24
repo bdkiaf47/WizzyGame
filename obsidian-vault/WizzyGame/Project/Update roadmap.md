@@ -19,7 +19,7 @@ The next updates are planned in detail. Later ones are lighter on purpose, becau
 ### Stage 2: Make it worth coming back
 
 5. [[Update 5 - Collecting and saved progress]]: let players gain creatures, choose their party and keep it when they leave
-6. [[Update 6 - Levels and growth]]: give players a reason to keep fighting and watch their creatures grow
+6. [[Update 6 - Levels and growth]]: give players a reason to keep fighting and teach their creatures new moves
 
 ### Stage 3: Make it a world
 

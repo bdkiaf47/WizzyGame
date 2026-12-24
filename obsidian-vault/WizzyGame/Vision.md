@@ -94,7 +94,7 @@ This replaces the schools of magic from our earlier direction. Whether creatures
 - Growing access to creatures, attacks, Curios, regions and harder encounters.
 - Attributes that affect combat.
 - Meaningful specialization and varied builds.
-- Creatures that level up and learn new moves. See [[Creature levels]].
+- Players who level up and teach their creatures new moves. See [[World Level and Character Level]].
 - Long-term goals through creature collections, Curios, achievements and difficult content.
 - Both investment in creatures and knowledge of the combat system are rewarded.
 

@@ -3,7 +3,7 @@ type: update
 update: 6
 status: idea
 approved_by: []
-goal: "Give players a reason to keep fighting and watch their creatures grow"
+goal: "Give players a reason to keep fighting and teach their creatures new moves"
 size: Medium
 builds_on:
   - "[[Update 5 - Collecting and saved progress]]"
@@ -11,26 +11,22 @@ implemented_in: []
 ---
 # Update 6 - Levels and growth
 
-**Goal:** Give players a reason to keep fighting and watch their creatures grow.
+**Goal:** Give players a reason to keep fighting and teach their creatures new moves.
 
 With saving in place, progress can finally mean something.
 
-> [!note] This plan may change
-> [[Replace pet leveling with World Level and Character Level]] would remove pet levels. The steps below still describe pets leveling up.
-
 ## What players will notice
 
-- Experience from fights, and a clear moment when a creature levels up
-- Creatures learning new moves at certain levels
+- Experience from fights, and a clear moment when you level up
+- Training points that you spend to teach a pet one of its two extra moves
 - Attributes that grow or can be chosen
 - Enemies of different levels
 
 ## Decide first
 
-- Whether the player levels up too, or only their creatures. See [[Progression]].
+- What Character Level does, and how players raise it and World Level. See [[World Level and Character Level]].
 - Whether there is a level cap, and how quickly levels should come. See [[Progression]].
-- How a new creature catches up with the rest of the party. See [[Progression]].
-- At which levels creatures learn moves, and the most they can know. See [[Creature levels]].
+- How often training points come, and whether they can be taken back. See [[World Level and Character Level]].
 - How friends of different levels can still enjoy playing together. See [[Progression]].
 
 ## Build steps
@@ -40,7 +36,7 @@ Each step ends with something we can try.
 1. Plan the first stretch of levels and what each one gives
 2. Experience, leveling up and its celebration
 3. Attributes and their effect in fights
-4. Creatures learning new moves at certain levels, which adds cards to the deck
+4. Earning training points and spending them on new moves, which add cards to choose from
 5. Enemies at several levels, balanced against real parties
 
 ## Not in this update

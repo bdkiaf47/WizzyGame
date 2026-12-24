@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Proposed replacing pet leveling with World Level and Character Level, and letting decks be as small as 1 card and run out during a fight. The game has not changed yet.
+- Agreed to replace pet leveling with World Level and Character Level, and to let decks be as small as 1 card and run out during a fight. The game has not changed yet.
 - Proposed deck building in the design vault: players choose how many copies of each card to bring, up to 3. The game still uses 3 of each.
 - Replaced the two test spell sets with three placeholder pets. Players choose one when they join, and it gives them a 9-card deck: 3 copies of each of its 3 moves. Added a menu (button or M key) with a Character tab and a Deck tab.
 - Named our gear Curios and proposed creature levels in the design vault: creatures start with 3 moves and learn more by leveling up. There is no evolution.

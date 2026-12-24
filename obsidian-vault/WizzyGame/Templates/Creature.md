@@ -4,6 +4,7 @@ status: idea
 approved_by: []
 creature_type: ""
 role: ""
+world: ""
 region: ""
 attacks: []
 acquired_from: []
@@ -17,7 +18,7 @@ implemented_in: []
 ## How it fights
 
 
-## Moves and the levels they unlock
+## Three starting moves, and two to unlock
 
 
 ## Strengths and weaknesses

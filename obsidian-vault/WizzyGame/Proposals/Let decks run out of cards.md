@@ -1,7 +1,8 @@
 ---
 type: proposal
-status: proposed
+status: approved
 approved_by:
+  - bdkiaf47
   - MasonO47
 changes:
   - "[[Deck building]]"
@@ -40,3 +41,5 @@ Still to decide:
 - [ ] Does a card thrown away with the Discard button also stay gone for the fight?
 
 ## Outcome
+
+Approved by both developers. See [[Played cards do not come back]].
