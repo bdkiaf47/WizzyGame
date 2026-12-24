@@ -1,7 +1,8 @@
 ---
 type: proposal
-status: proposed
+status: approved
 approved_by:
+  - bdkiaf47
   - MasonO47
 changes:
   - "[[Fight rules]]"
@@ -36,3 +37,5 @@ Still to decide:
 - [ ] If two pets share a move, which one steps forward when that card is played?
 
 ## Outcome
+
+Approved by both developers. See [[Pets stand around their player]].

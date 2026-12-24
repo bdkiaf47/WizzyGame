@@ -22,7 +22,8 @@ The basic shape of a fight, which everything else in [[Combat]] builds on.
 
 - **Players are the fighters.** Only players can be hurt on their side of a fight.
 - **Creatures decide the cards.** The creatures in a player's party determine which attack cards that player can draw. Creatures have no health and cannot be targeted or defeated.
-- **Creatures stand in front of their player** for the whole fight.
+- **Creatures stand around their player** for the whole fight: the first to the left, the second to the right and the third behind.
+- **The creature whose card is played acts.** It moves to the center, attacks the enemy and returns to its spot.
 - **Each move a creature knows adds cards to the deck.** Players choose how many copies of each, up to a limit. See [[Deck building]]. Players can teach creatures more moves. See [[World Level and Character Level]]. The cards from all of a player's creatures are shuffled into one deck.
 - **One card a round.** Each player plays one card a round, however many creatures they bring.
 - **Enemies stay when a player leaves** mid-fight, even if the remaining players are outnumbered.
@@ -37,4 +38,5 @@ The basic shape of a fight, which everything else in [[Combat]] builds on.
 
 ## Open questions
 
+- [ ] If two creatures share a move, which one steps forward when that card is played?
 - [ ] Can boss fights use different numbers?
