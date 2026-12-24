@@ -29,8 +29,10 @@ local function hideLamps(center)
 	if center then
 		for _, part in workspace:GetPartBoundsInBox(CFrame.new(center + Vector3.new(0, 8, 36)), Vector3.new(70, 16, 24)) do
 			if part.Name == "Lamp" then
-				part.LocalTransparencyModifier = 1
-				table.insert(hiddenLamps, part)
+				for _, piece in { part, part:FindFirstChild("Glow") } do
+					piece.LocalTransparencyModifier = 1
+					table.insert(hiddenLamps, piece)
+				end
 			end
 		end
 	end

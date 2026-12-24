@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Pet B is now a low-poly shadow cat with a curled tail, a gold collar and floating crystals, instead of the purple placeholder. Its head and tail move like the other pets', and its knees bend further so its paws tuck up with each step.
+- Improved the lighting: a moody dusk with heavy clouds, cool shadows, haze, glowing street lamps and a green glow in the sewer. Added screen effects: glow, sun rays, muted colors with more contrast, and slightly blurry distant scenery.
 - The town now moves: waves and foam on the sea, falling water in the fountain, green water flowing out of the sewer, and a turning light in the lighthouse. Boats and buoys rock on the water.
 - Added a beachside town with two streets, modeled in Blender. It replaces the test area. Both streets are separate areas entered through level transfers, and seven placeholder monsters roam them. Walk up to one to start a fight on the road. Leaving or losing a fight takes you back to town. The sewer entrance under the sea wall can be walked into, but the sewer itself is not built yet. The street names are placeholders.
 - Refined the earth dragon: a shorter snout, ear fins, chest plates, bigger and brighter crystals, and clearer colors. Its legs, head and tail now move like the fox's, with shorter steps for its big feet, and it is slightly bigger.

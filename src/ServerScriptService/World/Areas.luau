@@ -1,9 +1,9 @@
 -- Builds the town and the streets from TownLayout and the meshes in TownMeshes when the server starts.
 -- Areas are far apart, so players can only get from one to another through a level transfer.
 local AssetService = game:GetService("AssetService")
-local Lighting = game:GetService("Lighting")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Layout = require(script.Parent.TownLayout)
+local Look = require(script.Parent.Look)
 local Meshes = require(script.Parent.TownMeshes)
 
 local Areas = {}
@@ -79,6 +79,8 @@ local function loadMesh(name)
 	return part
 end
 
+local LAMP_GLASS = Vector3.new(0, 4.3, -1.2) -- from the middle of a street lamp
+
 local function place(parts, name, folder, at, yaw, scale)
 	local source = parts[name]
 	if not source then
@@ -93,6 +95,9 @@ local function place(parts, name, folder, at, yaw, scale)
 		part:SetAttribute("Home", home)
 		part:SetAttribute("Rest", part.CFrame)
 		part:AddTag("Moving")
+	end
+	if name == "Lamp" then
+		Look.addGlow(part, LAMP_GLASS)
 	end
 	part.Parent = folder
 	return part
@@ -152,12 +157,7 @@ end
 
 -- Waits until everything is in the world.
 function Areas.build()
-	-- Warmer shadows. The sky's own light turns them bright blue.
-	Lighting.EnvironmentDiffuseScale = 0.35
-	Lighting.EnvironmentSpecularScale = 0.3
-	Lighting.OutdoorAmbient = Color3.fromRGB(150, 142, 135)
-	Lighting.Brightness = 2.6
-
+	Look.apply()
 	local parts, waiting = {}, 0
 	for name in Layout.Meshes do
 		waiting += 1
@@ -168,6 +168,13 @@ function Areas.build()
 	end
 	while waiting > 0 do
 		task.wait()
+	end
+	-- Every copy of a piece gets its light too.
+	if parts.Lamp then
+		Look.addLight(parts.Lamp, LAMP_GLASS, Color3.fromRGB(255, 176, 92), 2.4, 30)
+	end
+	if parts.SewerEntrance then
+		Look.addLight(parts.SewerEntrance, Vector3.new(0, 3, -3), Color3.fromRGB(150, 255, 90), 1.6, 24)
 	end
 	local copied = Instance.new("Folder")
 	copied.Name = "MovingPieces"

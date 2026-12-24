@@ -28,8 +28,9 @@ Server owns authoritative player data, economy, transactions and validation. Cli
 
 ## World
 
-- ServerScriptService/World/Areas builds the town and streets when the server starts, with invisible floors and walls, and sets the lighting. Players appear once it is done. Areas are 4,000 studs apart.
+- ServerScriptService/World/Areas builds the town and streets when the server starts, with invisible floors and walls. Players appear once it is done. Areas are 4,000 studs apart.
 - ServerScriptService/World/TownLayout is made by assets/town/build.py. Do not edit it by hand. TownMeshes has the uploaded mesh IDs.
+- ServerScriptService/World/Look has all the lighting, clouds and screen effects. It sets them when the server starts, so changes made to Lighting in Studio do not show in the game. Change the numbers there instead. The one exception is Lighting.LightingStyle: a running game cannot change it, so set it to Realistic in each Studio place.
 - ServerScriptService/World/Travel is the level transfers. The server checks where players are; clients cannot ask to travel. It sends the Travel remote only to darken the screen and show a name.
 - ReplicatedStorage/Shared/Roaming works out where a roaming monster is from the time, so the server and every screen agree. StarterPlayerScripts/World/Main moves the monsters and darkens the screen.
 - StarterPlayerScripts/World/Motion moves the sea, foam, boats, fountain, sewer stream and lighthouse lamp. It is only for looks and runs on each player's screen. Areas tags those pieces "Moving", and puts the small pieces it copies in ReplicatedStorage/MovingPieces.
