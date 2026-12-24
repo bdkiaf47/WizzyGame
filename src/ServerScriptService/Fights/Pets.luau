@@ -45,18 +45,22 @@ local MODELS = {
 		LowerHindL = { "rbxassetid://136718082842068", Vector3.new(-0.3449, 0.3817, 0.6889), Vector3.new(-0.325, 0.62, 0.6), "UpperHindL" },
 		LowerHindR = { "rbxassetid://129080221455615", Vector3.new(0.3449, 0.3817, 0.6889), Vector3.new(0.325, 0.62, 0.6), "UpperHindR" },
 	} },
-	-- The earth dragon
-	PetC = { turn = true, scale = 0.7, lift = 0.133, texture = "rbxassetid://133999192004276", pieces = {
-		Body = { "rbxassetid://132162346977298", Vector3.zero },
-		Head = { "rbxassetid://85503091422270", Vector3.new(0.005, 0.72, 1.963) },
-		Tail = { "rbxassetid://127830549715496", Vector3.new(0.004, -0.562, -2.507) },
-		FrontLeftLeg = { "rbxassetid://101149918311002", Vector3.new(1.025, -1.107, 1.036) },
-		FrontRightLeg = { "rbxassetid://137578262805048", Vector3.new(-1.015, -1.1, 1.036) },
-		BackLeftLeg = { "rbxassetid://87027809148717", Vector3.new(1.049, -1.131, -0.545) },
-		BackRightLeg = { "rbxassetid://81031743181210", Vector3.new(-1.039, -1.131, -0.546) },
+	-- The earth dragon. Its feet are big, so it takes short steps.
+	PetC = { turn = true, stride = 0.32, scale = 0.78, lift = -1.3, texture = "rbxassetid://116889882640265", pieces = {
+		Body = { "rbxassetid://117869940484255", Vector3.new(0.0059, 2.3399, 0.0823), Vector3.new(0, 1.2, 0.1), "Root" },
+		Head = { "rbxassetid://92022889420946", Vector3.new(0, 2.9262, -1.6939), Vector3.new(0, 2.15, -1.13), "Body" },
+		Tail = { "rbxassetid://76131050760812", Vector3.new(0.0013, 1.5477, 2.6118), Vector3.new(0, 1.42, 1.29), "Body" },
+		UpperFrontL = { "rbxassetid://103258110183074", Vector3.new(-0.9633, 1.2741, -0.7676), Vector3.new(-0.86, 1.42, -0.72), "Body" },
+		UpperFrontR = { "rbxassetid://93235779057633", Vector3.new(0.961, 1.2725, -0.7676), Vector3.new(0.86, 1.42, -0.72), "Body" },
+		UpperHindL = { "rbxassetid://106134331546195", Vector3.new(-0.9898, 1.2529, 0.8499), Vector3.new(-0.9, 1.36, 0.86), "Body" },
+		UpperHindR = { "rbxassetid://93960893562870", Vector3.new(0.9897, 1.2257, 0.8499), Vector3.new(0.9, 1.36, 0.86), "Body" },
+		LowerFrontL = { "rbxassetid://107565036770801", Vector3.new(-1.02, 0.49, -1.1096), Vector3.new(-0.9996, 0.82, -0.89), "UpperFrontL" },
+		LowerFrontR = { "rbxassetid://85116043548010", Vector3.new(1.02, 0.5022, -1.1131), Vector3.new(0.9996, 0.82, -0.89), "UpperFrontR" },
+		LowerHindL = { "rbxassetid://111289797673666", Vector3.new(-1.06, 0.4919, 0.7984), Vector3.new(-1.0388, 0.82, 1.01), "UpperHindL" },
+		LowerHindR = { "rbxassetid://90498425312334", Vector3.new(1.06, 0.4942, 0.7996), Vector3.new(1.0388, 0.82, 1.01), "UpperHindR" },
 	} },
 }
-local TURN = CFrame.Angles(0, math.pi, 0) -- for uploaded models that face +Z
+local TURN = CFrame.Angles(0, math.pi, 0) -- for meshes that were uploaded facing +Z
 local loaded = {} -- creature id -> finished pieces to copy. Until these arrive, the simple shapes are used.
 
 for id, look in MODELS do
@@ -69,7 +73,7 @@ for id, look in MODELS do
 				p.TextureID = look.texture
 				p.Material = Enum.Material.SmoothPlastic
 				p.Size *= look.scale
-				p.CFrame = CFrame.new(0, look.lift, 0) * (if look.turn then TURN else CFrame.identity) * CFrame.new(piece[2] * look.scale)
+				p.CFrame = CFrame.new(piece[2] * look.scale + Vector3.new(0, look.lift, 0)) * (if look.turn then TURN else CFrame.identity)
 				table.insert(pieces, p)
 			end
 			loaded[id] = pieces
@@ -118,6 +122,7 @@ function Pets.new(creatureId, position)
 	end
 	if loaded[creatureId] then
 		local real = MODELS[creatureId]
+		model:SetAttribute("Stride", real.stride)
 		for _, piece in loaded[creatureId] do
 			local p = piece:Clone()
 			if real.pieces[p.Name][3] then

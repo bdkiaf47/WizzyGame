@@ -46,7 +46,8 @@ function PetMotion.step(seconds)
 			state.at = at
 			state.run += (math.min(speed / FULL_SPEED, 1) - state.run) * math.min(seconds * 14, 1)
 			state.cycle += direction * math.min(speed * STEPS_PER_STUD, MAX_STEPS) * 2 * math.pi * seconds
-			for name, turn in PetMotion.pose(state.cycle, state.run, os.clock()) do
+			-- A pet with big feet has a Stride below 1, for shorter steps.
+			for name, turn in PetMotion.pose(state.cycle, state.run * (pet:GetAttribute("Stride") or 1), os.clock()) do
 				local piece = pet:FindFirstChild(name)
 				local joint = piece and piece:FindFirstChild("Joint")
 				if joint then

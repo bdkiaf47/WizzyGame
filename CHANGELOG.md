@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Refined the earth dragon: a shorter snout, ear fins, chest plates, bigger and brighter crystals, and clearer colors. Its legs, head and tail now move like the fox's, with shorter steps for its big feet, and it is slightly bigger.
 - Added a Pets tab to the menu with three slots for equipping pets. Your first equipped pet now walks beside you outside fights. All equipped pets appear in fights, share one deck, and step forward for their own cards, and each card names its pet. Players still own only their starting pet.
 - Pet A is now a low-poly fire fox with moving legs, head and tail. All pets take 1 second to run to the middle instead of 0.4, and the next turn waits until the pet is home.
 - Pet C is now a low-poly earth dragon with emerald crystals, stone armor and moss, instead of the fish. No pet uses the fish now; its files stay in `assets/pets/PetC`.

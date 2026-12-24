@@ -35,7 +35,7 @@ Git tracks scripts and intentional technical manifests/docs. Studio MCP can crea
 Pet models are made in Blender and uploaded to Roblox. Each folder in assets/pets has the uploaded `.glb`, its texture, a preview and `build.py`, which rebuilds all of them and the Blender file. Blender files stay out of Git because Blender saves personal folder paths in them.
 
 - assets/pets/PetA is Pet A, a fire fox. It is 4,020 triangles in eleven parts (body, head, tail, and an upper and lower part for each leg) joined where they bend. It is Roblox model 83406525836701. `build.py` makes the Blender model, and `export.py` splits it into parts, makes the `.glb` and texture, and prints where each part goes. It has no preview.
-- assets/pets/EarthDragon is Pet C. It is 4,236 triangles in seven parts (body, head, tail, four legs), so they can move separately. It is Roblox model 128251941225764.
+- assets/pets/EarthDragon is Pet C. It is 3,938 triangles in eleven parts, split and named like the fox's. It is Roblox model 110293773998777. `build.py` also prints where each part goes and bends. The first version was model 128251941225764, which nothing uses now. Its Stride in Pets shortens its steps so its big feet do not run into each other.
 - assets/pets/PetC is a fish that was Pet C before. No creature uses it now. It is 826 triangles in six parts and Roblox model 91873765694180.
 
 The fox is owned by MasonO47's Roblox account, and the other two by bdkiaf47's. Nothing is stored in the place: ServerScriptService/Fights/Pets loads each model's meshes by their IDs when the server starts, and uses the simple placeholder shapes if they do not load. After changing a model, upload it again and put the new mesh and texture IDs in Pets.

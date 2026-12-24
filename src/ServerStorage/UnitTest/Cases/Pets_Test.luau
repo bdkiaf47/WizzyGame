@@ -42,8 +42,9 @@ return function(t)
 		return pet, piece
 	end
 
-	t.test("Pet A is a fox that faces the enemies, stands on the ground and has every joint", function()
-		local pet, head = withModel("PetA", "Head")
+	-- Checks that a pet faces the enemies, stands on the ground and has every joint, and returns the pet's stride.
+	local function checkMovingPet(id)
+		local pet, head = withModel(id, "Head")
 		local joints, lowest = 0, math.huge
 		for _, part in pet:GetChildren() do
 			if part:FindFirstChild("Joint") then
@@ -51,12 +52,24 @@ return function(t)
 				lowest = math.min(lowest, part.Position.Y - part.Size.Y / 2)
 			end
 		end
+		local stride = pet:GetAttribute("Stride")
+		local tail = pet:FindFirstChild("Tail")
 		pet:Destroy()
 		expect.truthy(head)
-		expect.truthy(head.Position.Z < FAR.Z - 1)
+		expect.truthy(head.Position.Z < FAR.Z - 1 and tail.Position.Z > FAR.Z + 1)
 		expect.truthy(head.TextureID ~= "")
 		expect.equal(joints, 11)
 		expect.truthy(math.abs(lowest - FAR.Y) < 0.1)
+		return stride
+	end
+
+	t.test("Pet A is the fox, with full steps", function()
+		expect.equal(checkMovingPet("PetA"), nil)
+	end)
+
+	-- Longer steps would push its big feet through each other.
+	t.test("Pet C is the earth dragon, with short steps", function()
+		expect.equal(checkMovingPet("PetC"), 0.32)
 	end)
 
 	t.test("legs rest when standing, and opposite legs swing together when running", function()
@@ -69,15 +82,5 @@ return function(t)
 		expect.truthy(math.abs(forward(rest, "LowerHindR")) < 0.001)
 		expect.truthy(forward(run, "UpperFrontL") < -0.3 and forward(run, "UpperHindR") < -0.3)
 		expect.truthy(forward(run, "UpperFrontR") > 0.3 and forward(run, "UpperHindL") > 0.3)
-	end)
-
-	t.test("Pet C is the earth dragon, facing the enemies with its feet on the ground", function()
-		local pet, tail = withModel("PetC", "Tail")
-		local head, foot = pet:FindFirstChild("Head"), pet:FindFirstChild("FrontLeftLeg")
-		pet:Destroy()
-		expect.truthy(tail)
-		expect.truthy(tail.Position.Z > FAR.Z + 1 and head.Position.Z < FAR.Z - 1)
-		expect.truthy(tail.TextureID ~= "")
-		expect.truthy(math.abs(foot.Position.Y - foot.Size.Y / 2 - FAR.Y) < 0.1)
 	end)
 end
