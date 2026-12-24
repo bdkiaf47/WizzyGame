@@ -1,8 +1,9 @@
 ---
 type: proposal
-status: proposed
+status: approved
 approved_by:
   - bdkiaf47
+  - MasonO47
 changes:
   - "[[Fight rules]]"
 ---
@@ -39,3 +40,7 @@ Still to decide:
 
 - [ ] In what order do enemies fill their spots? For now they fill from the left, like the players.
 - [ ] When someone leaves, does the next player to join take the empty spot? For now they do.
+
+## Outcome
+
+Approved by both developers. See [[Fighters stand in two arcs]].
