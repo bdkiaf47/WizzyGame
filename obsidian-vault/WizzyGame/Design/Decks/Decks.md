@@ -15,7 +15,7 @@ How the creatures in a party become a deck of attack cards, and how players draw
 - [x] How many cards does a deck start with? → [[Starting creature and cards]]
 - [x] How many copies of one card are allowed? → [[Deck building]]
 - [ ] How large is a hand, and when do players draw or discard?
-- [ ] What happens when the deck runs out?
+- [ ] What happens when the deck runs out? Being decided in [[Let decks run out of cards]]
 - [ ] Can players save several parties and decks and switch between them?
 
 ## Notes in this area

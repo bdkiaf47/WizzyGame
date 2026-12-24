@@ -10,8 +10,7 @@ How players and their creatures grow.
 
 ## Open questions
 
-- [x] Do creatures level up? → [[Creature levels]]
-- [ ] Does the player level up too?
+- [ ] Do creatures level up, or only the player? Being decided in [[Replace pet leveling with World Level and Character Level]]
 - [ ] Is there a level cap?
 - [ ] Which attributes exist, and what do they affect?
 - [ ] How do players specialize beyond choosing creatures?

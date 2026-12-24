@@ -15,6 +15,9 @@ implemented_in: []
 
 With saving in place, progress can finally mean something.
 
+> [!note] This plan may change
+> [[Replace pet leveling with World Level and Character Level]] would remove pet levels. The steps below still describe pets leveling up.
+
 ## What players will notice
 
 - Experience from fights, and a clear moment when a creature levels up

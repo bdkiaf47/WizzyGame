@@ -1,6 +1,6 @@
 ---
 type: design
-status: proposed
+status: discussing
 approved_by:
   - bdkiaf47
 related:
@@ -10,6 +10,9 @@ related:
 implemented_in: []
 ---
 # Creature levels
+
+> [!note] May be replaced
+> [[Replace pet leveling with World Level and Character Level]] would replace this note.
 
 ## Purpose
 
