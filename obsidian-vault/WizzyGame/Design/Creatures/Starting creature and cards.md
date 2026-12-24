@@ -50,5 +50,5 @@ Group Heal is not used by any creature for now.
 
 ## Open questions
 
-- [ ] How should Pet C win alone once played cards stop coming back? Its 3 Quick Hits do 45 damage, and the test enemy has 70 health.
+- [ ] How should Pet C win alone once played cards stop coming back? Its 3 Quick Hits do 45 damage, and the test enemy has 70 health. Being decided in [[Start with Pet A or Pet B and receive Pet C later]]
 - [x] Do two creatures that share a move each add 3 copies of it? → No, 3 is the most for any one card. See [[Deck building]]

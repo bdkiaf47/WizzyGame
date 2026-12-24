@@ -1,8 +1,9 @@
 ---
 type: design
-status: proposed
+status: approved
 approved_by:
   - bdkiaf47
+  - MasonO47
 related:
   - "[[Creatures]]"
   - "[[World Level and Character Level]]"
@@ -35,5 +36,5 @@ The basic shape of a fight, which everything else in [[Combat]] builds on.
 
 ## Open questions
 
-- [ ] When a player leaves mid-fight, do the enemies that came with them leave too?
+- [ ] When a player leaves mid-fight, do the enemies that came with them leave too? MasonO47 proposes no: the enemies stay, even if the remaining players are outnumbered.
 - [ ] Can boss fights use different numbers?

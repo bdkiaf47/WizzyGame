@@ -26,9 +26,9 @@ Update 1 already has players with health, one card a round, and in-world fights,
 ## Decide first
 
 - The main rules are settled in [[Fight rules]].
-- What a player can do with no cards left, and whether discarded cards come back. See [[Deck building]].
-- How Pet C wins alone once played cards stop coming back. See [[Starting creature and cards]].
-- What happens to the enemies that came with a player who then leaves. In Update 1 the remaining player has to fight them all.
+- What a player can do with no cards left, and whether discarded cards come back. Being decided in [[Decide what happens with no cards left]].
+- Whether Pet C is a starting pet. Being decided in [[Start with Pet A or Pet B and receive Pet C later]].
+- What happens to the enemies that came with a player who then leaves. In Update 1 the remaining player has to fight them all. See the open question in [[Fight rules]].
 
 ## Build steps
 

@@ -31,7 +31,7 @@ A player with Pet A could keep 3 Big Hit and 3 Power Up, but only 1 Quick Hit. T
 
 ## Open questions
 
-- [ ] What can a player do once they have no cards left?
-- [ ] Does a card thrown away with the Discard button also stay gone for the fight?
+- [ ] What can a player do once they have no cards left? Being decided in [[Decide what happens with no cards left]]
+- [ ] Does a card thrown away with the Discard button also stay gone for the fight? Being decided in [[Decide what happens with no cards left]]
 - [ ] What is the largest deck allowed? Three creatures could fill 27 cards with their starting moves, and 45 with every move unlocked.
 - [ ] Must every deck include a card that does damage, so nobody gets stuck?
