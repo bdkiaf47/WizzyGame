@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Named our gear Curios and proposed creature evolution in the design vault: creatures start with 3 moves, and some evolve up to twice, gaining a move each time.
+- Named our gear Curios and proposed creature levels in the design vault: creatures start with 3 moves and learn more by leveling up. There is no evolution.
 - Proposed the basic fight rules (only players can be hurt, one card a round, up to 3v4) and the hub-and-street world layout in the design vault.
 - Changed the design direction from wizards to creatures: each player has a party of up to three, and those creatures decide which attack cards the player draws. Updated the vault and roadmap to match. The game itself still uses the wizard version.
 - Added a detailed update roadmap to the design vault, with a note for each planned update. ROADMAP.md now covers only team setup.

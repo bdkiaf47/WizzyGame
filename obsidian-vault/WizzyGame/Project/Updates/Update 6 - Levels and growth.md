@@ -17,18 +17,17 @@ With saving in place, progress can finally mean something.
 
 ## What players will notice
 
-- Experience from fights, and a clear moment when something levels up
-- Some creatures evolving, up to twice, with a new look and a new move each time
+- Experience from fights, and a clear moment when a creature levels up
+- Creatures learning new moves at certain levels
 - Attributes that grow or can be chosen
 - Enemies of different levels
 
 ## Decide first
 
-- Whether the player, each creature or both level up. See [[Progression]].
+- Whether the player levels up too, or only their creatures. See [[Progression]].
 - Whether there is a level cap, and how quickly levels should come. See [[Progression]].
 - How a new creature catches up with the rest of the party. See [[Progression]].
-- What makes a creature evolve, and which ones do. See [[Evolution]].
-- What makes a creature that never evolves worth bringing. See [[Evolution]].
+- At which levels creatures learn moves, and the most they can know. See [[Creature levels]].
 - How friends of different levels can still enjoy playing together. See [[Progression]].
 
 ## Build steps
@@ -38,7 +37,7 @@ Each step ends with something we can try.
 1. Plan the first stretch of levels and what each one gives
 2. Experience, leveling up and its celebration
 3. Attributes and their effect in fights
-4. Creatures evolving and learning a move, with a moment that celebrates it
+4. Creatures learning new moves at certain levels, which adds cards to the deck
 5. Enemies at several levels, balanced against real parties
 
 ## Not in this update
@@ -50,7 +49,7 @@ Each step ends with something we can try.
 ## Done when
 
 - Players can see what they will get next
-- Evolving a creature feels like a big moment
+- Learning a new move feels like a big moment
 - A new move changes how someone plays, and is more than a bigger number
 - A higher level helps, but good choices still matter
 - Trying a new creature does not feel like starting over

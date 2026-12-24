@@ -5,7 +5,6 @@ approved_by: []
 creature_type: ""
 role: ""
 region: ""
-evolves_into: ""
 attacks: []
 acquired_from: []
 implemented_in: []
@@ -16,6 +15,9 @@ implemented_in: []
 
 
 ## How it fights
+
+
+## Moves and the levels they unlock
 
 
 ## Strengths and weaknesses

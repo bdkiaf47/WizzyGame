@@ -42,7 +42,7 @@ Each step ends with something we can try.
 
 - Final creature designs, names or types
 - Catching or collecting creatures
-- Evolution, levels, Curios or saved progress
+- Levels, Curios or saved progress
 
 ## Done when
 

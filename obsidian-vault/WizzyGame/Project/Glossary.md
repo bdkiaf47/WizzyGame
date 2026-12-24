@@ -14,7 +14,6 @@ One agreed word for each thing, so our notes, code and AI agents all match. Work
 | Creature type | A possible grouping of creatures, replacing schools of magic. Not decided. | Working term |
 | Curio | A piece of gear: an amulet, wristband, back attachment or headgear | Agreed term |
 | Deck | The set of cards a player draws from in a fight | Working term |
-| Evolution | A creature changing into a new form and learning a move | Working term |
 | Group | Players playing together. Not the same as a party. | Working term |
 | Hand | The cards available to choose from during a round | Working term |
 | Hub | A main area that connects to streets | Working term |

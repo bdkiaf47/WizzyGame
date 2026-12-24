@@ -26,7 +26,7 @@ The creatures give the game its identity. Collecting, Curios, enemies and quests
 
 - How many creatures to build first. Each one needs a model, animations and sounds, so start small. See [[Creatures]].
 - Whether creatures have types, and which. See [[Creature types]].
-- Each creature's role and three starting moves, and whether it will evolve later. See [[Evolution]]. Create one note per creature from the Creature template, and one per attack from the Attack template.
+- Each creature's role and three starting moves, and the moves it will learn later. See [[Creature levels]]. Create one note per creature from the Creature template, and one per attack from the Attack template.
 - How strengths, weaknesses and resistances work. See [[Combat]].
 - Whether attacks can miss or critically hit. See [[Combat]].
 - Where creature models and animations come from. See [[Art direction]].
@@ -46,7 +46,7 @@ Each step ends with something we can try.
 
 - Every creature we eventually want
 - Catching or collecting creatures
-- Creatures evolving
+- Creatures leveling up
 
 ## Done when
 

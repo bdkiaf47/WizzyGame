@@ -13,7 +13,7 @@ What the attacks from creatures do, how they are acquired and how they stay usef
 - [ ] What information does every attack card need?
 - [ ] Which kinds of attack exist, and what is each for?
 - [ ] Does each attack belong to one creature, or can several creatures share it?
-- [x] How do creatures gain new attacks? → [[Evolution]]
+- [x] How do creatures gain new attacks? → [[Creature levels]]
 - [ ] Do we want attack upgrades or variants?
 - [ ] How do early attacks stay useful later on?
 
