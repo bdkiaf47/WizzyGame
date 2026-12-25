@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed a gap at the end of the town pier where players could fall off and get stuck on the sea floor.
 - Added the sewer, entered through the tunnel in the town's sea wall. It is a separate area with 16 rooms joined by water tunnels, loosely inspired by the layout of RuneScape's Varrock Sewers, and it has its own slimy, rusty, ooze-dripping pieces. Raised sidewalks connect every room: monsters never walk on them, and nobody can be pulled into a fight there. Thirteen placeholder monsters roam the room floors. It is always dark, lit by lamps and grates. Room names, monsters and their numbers are placeholders.
 - Added a day and night cycle. Day and night last 15 minutes each, with a two-minute golden dusk and dawn between them. Day is bright and sunny, and night is the moody look, slightly darker, with the moon and stars. Street lamps turn on at dusk and off at dawn. Every player sees the same time of day. In Studio, press N to skip to the next part.
 - Pet B is now a low-poly shadow cat with a curled tail, a gold collar and floating crystals, instead of the purple placeholder. Its head and tail move like the other pets', and its knees bend further so its paws tuck up with each step.
