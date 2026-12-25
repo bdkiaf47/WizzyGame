@@ -392,6 +392,8 @@ local function lookForFights()
 		if not parties[player] or spotOf[player] or Travel.isTravelling(player) or not bodyOf(player) then
 			continue
 		end
+		-- Nobody is pulled into a fight from a safe sidewalk.
+		local safe = Areas.isSafe(player.Character.HumanoidRootPart.Position)
 		for _, spot in spots do
 			local distance = distanceTo(player, spot)
 			if waitUntilAway[player] == spot then
@@ -399,10 +401,12 @@ local function lookForFights()
 					waitUntilAway[player] = nil
 				end
 			elseif queuedAt[player] == spot then
-				if distance > FORGET_DISTANCE then
+				if distance > FORGET_DISTANCE or safe then
 					queuedAt[player] = nil
 					remotes.FightState:FireClient(player, { phase = "free" })
 				end
+			elseif safe then
+				continue
 			elseif not spot.busy and touchesMonster(player, spot) then
 				task.spawn(startFight, spot, player)
 				break

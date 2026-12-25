@@ -1,4 +1,4 @@
--- Shows the time of day on this player's screen: sun, sky, clouds, screen effects and street lamps.
+-- Shows the time of day on this player's screen: sun, sky, clouds, screen effects and street lamps. Underground it is always dark.
 local CollectionService = game:GetService("CollectionService")
 local Lighting = game:GetService("Lighting")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -18,14 +18,28 @@ for _, class in { "Atmosphere", "BloomEffect", "SunRaysEffect", "ColorCorrection
 	targets[class] = find(Lighting, class)
 end
 -- These stay the same all day. Lighting.LightingStyle must be Realistic too, but scripts can't change it, so it is set in the place.
-Lighting.EnvironmentDiffuseScale = 0.4
 local blur = find(Lighting, "DepthOfFieldEffect") -- only things far away get a little blurry
 blur.FocusDistance, blur.InFocusRadius, blur.FarIntensity, blur.NearIntensity = 60, 180, 0.12, 0
 
 local skipped = 0
 
+-- World/Areas marks the space each underground area takes up.
+local function isUnderground()
+	local at = workspace.CurrentCamera.CFrame.Position
+	local areas = workspace:FindFirstChild("Areas")
+	for _, area in if areas then areas:GetChildren() else {} do
+		local from, to = area:GetAttribute("UndergroundFrom"), area:GetAttribute("UndergroundTo")
+		if from and to and at.X > from.X and at.X < to.X and at.Z > from.Z and at.Z < to.Z then
+			return true
+		end
+	end
+	return false
+end
+
 local function show()
-	local look = DayCycle.look(workspace:GetServerTimeNow() + skipped)
+	local underground = isUnderground()
+	local look = if underground then DayCycle.Underground else DayCycle.look(workspace:GetServerTimeNow() + skipped)
+	Lighting.EnvironmentDiffuseScale = if underground then 0 else 0.4 -- how much the sky lights everything
 	for name, target in targets do
 		for property, value in look[name] do
 			target[property] = value
@@ -57,5 +71,9 @@ end
 
 while true do
 	show()
-	task.wait(EVERY)
+	-- Going in or out of the sewer changes the light at once.
+	local shownAt, underground = os.clock(), isUnderground()
+	repeat
+		task.wait()
+	until os.clock() - shownAt > EVERY or isUnderground() ~= underground
 end

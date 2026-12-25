@@ -4,12 +4,11 @@ return function(t)
 	local Travel = require(game.ServerScriptService.World.Travel)
 	local Runner = require(game.ServerScriptService.Fights.FightRunner)
 	local Roaming = require(game.ReplicatedStorage.Shared.Roaming)
-	local Layout = require(game.ServerScriptService.World.TownLayout)
-	local Meshes = require(game.ServerScriptService.World.TownMeshes)
+	local World = game.ServerScriptService.World
 	local expect = t.expect
 
-	t.test("the town and both streets lead to each other and back", function()
-		for _, street in { "Street 1", "Street 2" } do
+	t.test("the town leads to both streets and the sewer, and back", function()
+		for _, street in { "Street 1", "Street 2", "Sewer" } do
 			expect.truthy(Travel.arrival("Town", street))
 			expect.truthy(Travel.arrival(street, "Town"))
 		end
@@ -25,12 +24,15 @@ return function(t)
 	end)
 
 	t.test("every piece has an uploaded mesh", function()
-		for name in Layout.Meshes do
-			expect.truthy(Meshes.Pieces[name])
+		for _, set in { "Town", "Sewer" } do
+			local meshes = require(World[set .. "Meshes"])
+			for name in require(World[set .. "Layout"]).Meshes do
+				expect.truthy(meshes.Pieces[name])
+			end
 		end
 	end)
 
-	t.test("every street has monsters, and two fights never overlap", function()
+	t.test("the streets and the sewer have monsters, and two fights never overlap", function()
 		local monsters, streets = Areas.monsters(), {}
 		for i, monster in monsters do
 			streets[monster.area] = true
@@ -42,7 +44,20 @@ return function(t)
 				end
 			end
 		end
-		expect.deepEqual(streets, { ["Street 1"] = true, ["Street 2"] = true })
+		expect.deepEqual(streets, { ["Street 1"] = true, ["Street 2"] = true, Sewer = true })
+	end)
+
+	t.test("players arrive on a sidewalk in the sewer, and monsters never walk or fight on one", function()
+		expect.truthy(Areas.isSafe(Travel.arrival("Town", "Sewer").Position))
+		for _, monster in Areas.monsters() do
+			for _, point in { monster.from, monster.to, table.unpack(monster.loop) } do
+				expect.falsy(Areas.isSafe(point))
+			end
+		end
+	end)
+
+	t.test("streets have no safe sidewalks", function()
+		expect.falsy(Areas.isSafe(Areas.point("Street 1", 100, 35)))
 	end)
 
 	t.test("a monster walks from one point to the next and stops there", function()

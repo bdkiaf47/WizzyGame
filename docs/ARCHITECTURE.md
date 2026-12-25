@@ -28,14 +28,15 @@ Server owns authoritative player data, economy, transactions and validation. Cli
 
 ## World
 
-- ServerScriptService/World/Areas builds the town and streets when the server starts, with invisible floors and walls. Players appear once it is done. Areas are 4,000 studs apart.
-- ServerScriptService/World/TownLayout is made by assets/town/build.py. Do not edit it by hand. TownMeshes has the uploaded mesh IDs.
+- ServerScriptService/World/Areas builds the town, streets and sewer when the server starts, with invisible floors and walls. Players appear once it is done. Areas are 4,000 studs apart.
+- ServerScriptService/World/TownLayout is made by assets/town/build.py. Do not edit it by hand. TownMeshes has the uploaded mesh IDs. SewerLayout and SewerMeshes are the same for the sewer, made by assets/sewer/build.py.
+- A layout's `safe` list is its safe sidewalks. Areas builds their floors, and Areas.isSafe tells FightRunner not to start a fight with a player standing on one or let them join one from there. Only the sewer has them now.
 - ReplicatedStorage/Shared/DayCycle has the lengths of day, dusk, night and dawn, and all the lighting, cloud and screen effect numbers for each. It uses the clock all servers share, so every player sees the same sky, and it changes nothing about the game's rules.
-- StarterPlayerScripts/World/Sky shows it on each player's screen and turns the street lamps on and off. Changes made to Lighting in Studio do not show in the game; change the numbers in DayCycle instead. The one exception is Lighting.LightingStyle: a running game cannot change it, so set it to Realistic in each Studio place. In Studio only, N skips to the next part of the day.
-- ServerScriptService/World/Lights makes the lights of the street lamps and the sewer.
+- StarterPlayerScripts/World/Sky shows it on each player's screen and turns the street lamps on and off. Changes made to Lighting in Studio do not show in the game; change the numbers in DayCycle instead. The one exception is Lighting.LightingStyle: a running game cannot change it, so set it to Realistic in each Studio place. Areas marks the space the sewer takes up, and while the camera is inside it Sky shows DayCycle.Underground instead of the time of day. In Studio only, N skips to the next part of the day.
+- ServerScriptService/World/Lights makes the lights of the street lamps, the sewer entrance, and the lamps and light shafts inside the sewer.
 - ServerScriptService/World/Travel is the level transfers. The server checks where players are; clients cannot ask to travel. It sends the Travel remote only to darken the screen and show a name.
 - ReplicatedStorage/Shared/Roaming works out where a roaming monster is from the time, so the server and every screen agree. StarterPlayerScripts/World/Main moves the monsters and darkens the screen.
-- StarterPlayerScripts/World/Motion moves the sea, foam, boats, fountain, sewer stream and lighthouse lamp. It is only for looks and runs on each player's screen. Areas tags those pieces "Moving", and puts the small pieces it copies in ReplicatedStorage/MovingPieces.
+- StarterPlayerScripts/World/Motion moves the sea, foam, boats, fountain, sewer streams, dripping ooze and lighthouse lamp. It is only for looks and runs on each player's screen. Areas tags those pieces "Moving", and puts the small pieces it copies in ReplicatedStorage/MovingPieces.
 
 Run the tests during Play, on the server: `require(game.ServerStorage.UnitTest.RunUnitTest)()`.
 
@@ -58,12 +59,21 @@ assets/town is a town made in Blender. Its meshes are uploaded to Roblox under b
 
 - `kit.py` makes the 55 pieces. `build.py` places them. Run `blender --background --factory-startup --python build.py -- <output folder>`, and add `--pictures` for pictures. It also makes the Blender file.
 - There are three separate areas: Town, Street 1 (harbor) and Street 2 (overgrown). Those names are placeholders. Areas never touch. Players travel between them through level transfers inside dark passages, so they cannot walk or see through.
-- The sewer entrance is a walk-in tunnel in the town's sea wall, at beach level. The sewer itself is not made yet.
+- The sewer entrance is a walk-in tunnel in the town's sea wall, at beach level. It leads to the sewer, described below.
 - `BeachTown_Moving.glb` has the pieces that move, and the fountain, lighthouse and sewer entrance they belong to. `BeachTown_Pieces.glb` has every other piece once. The `BeachTown_Ground` files have the ground, sea and shoreline of each area. Everything shares `BeachTown_Color.png`.
 - `build.py` also makes `TownLayout.luau`: where every piece, level transfer, floor and wall goes, and where monsters walk and fight. One unit is one stud. After moving things, copy it to src/ServerScriptService/World.
 - The sea's pattern repeats every 240 studs from left to right, so it can drift without end. `build.py` and Motion must use the same number.
 - The Roblox models are 103671501833567 (moving), 111276395073847 (pieces), 125101099520060 (Town ground), 107062102965599 (Street 1 ground) and 71201582010579 (Street 2 ground). The older ones still contain the still sea, fountain, lighthouse and sewer entrance, which nothing uses now. After changing a shape, upload its `.glb` again and put the new mesh IDs in TownMeshes. After changing colors, upload the texture too.
 - Roads are 58 studs wide because a fight circle is 57 across, and `build.py` stops if a piece stands on a road or a player could not walk into a transfer.
 - Each area is about 140,000 to 190,000 triangles in 190 to 320 pieces. This has not been tested on phones.
+
+### The sewer
+
+assets/sewer is the sewer, also made in Blender and uploaded under bdkiaf47's account. It uses none of the town's pieces; it only shares the shape-building helpers in assets/town/kit.py.
+
+- `pieces.py` makes the pieces and their grimy colors. `build.py` has the map: rooms, tunnels, water, monsters and props. To rebuild, run `blender --background --factory-startup --python assets/sewer/build.py -- <output folder>`, and add `--pictures` for previews. Copy SewerLayout.luau to World and the other files to assets/sewer.
+- `build.py` stops if rooms overlap, a sidewalk is not connected to the rest, or a fight or its camera does not fit in a room. Tunnels have no monsters because a fight does not fit there.
+- Walls are solid boxes so the player's camera stays inside. The water and ground meshes are not solid; players stand on invisible floors.
+- The Roblox models are 94211572631978 (pieces) and 124735637341698 (ground, roofs and water). After changing a shape, upload its `.glb` again and put the new mesh IDs in SewerMeshes. After changing colors, upload the texture too.
 
 Use separate development places. Integration main is not production; publishing is a separate human-controlled action.

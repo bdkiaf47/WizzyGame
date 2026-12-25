@@ -1,15 +1,17 @@
--- Builds the town and the streets from TownLayout and the meshes in TownMeshes when the server starts.
+-- Builds the town, the streets and the sewer when the server starts, from their layouts and uploaded meshes.
 -- Areas are far apart, so players can only get from one to another through a level transfer.
 local AssetService = game:GetService("AssetService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Layout = require(script.Parent.TownLayout)
 local Lights = require(script.Parent.Lights)
-local Meshes = require(script.Parent.TownMeshes)
+local SETS = {
+	{ layout = require(script.Parent.TownLayout), meshes = require(script.Parent.TownMeshes) },
+	{ layout = require(script.Parent.SewerLayout), meshes = require(script.Parent.SewerMeshes) },
+}
 
 local Areas = {}
 
 -- Where each area's middle is. Far from the baseplate and from each other.
-local ORIGINS = { Town = Vector3.new(4000, 0, 0), ["Street 1"] = Vector3.new(8000, 0, 0), ["Street 2"] = Vector3.new(12000, 0, 0) }
+local ORIGINS = { Town = Vector3.new(4000, 0, 0), ["Street 1"] = Vector3.new(8000, 0, 0), ["Street 2"] = Vector3.new(12000, 0, 0), Sewer = Vector3.new(4000, 0, 6000) }
 local TURN = CFrame.Angles(0, math.pi, 0) -- uploaded meshes face +Z
 local WALL_BOTTOM, WALL_HEIGHT = -30, 110
 local IN_FRONT = 30 -- studs from a transfer to where players arrive
@@ -28,10 +30,26 @@ local SOLID = {
 }
 
 -- The Motion script moves these on each player's screen.
-local MOVES = { "Town_Sea", "Street1_Sea", "Town_Foam1", "Town_Foam2", "Town_Slime", "Fountain", "Lighthouse_Lamp" }
+local MOVES = { "Town_Sea", "Street1_Sea", "Town_Foam1", "Town_Foam2", "Town_Slime", "Fountain", "Lighthouse_Lamp", "Sewer_Drip" }
 local FLOATS = { "Sailboat", "Rowboat", "Buoy" } -- only the ones in the water
 local WATER = -17.4
-local COPIED = { "Fountain_Pool", "Water_Drop", "Slime_Chip", "Slime_Bubble" } -- it makes its own copies of these
+local COPIED = { "Fountain_Pool", "Water_Drop", "Slime_Chip", "Slime_Bubble", "Sludge_Chip", "Sludge_Bubble" } -- it makes its own copies of these
+
+-- Every mesh and area of all the layouts together.
+local boxes, uploads, areas = {}, {}, {}
+for _, set in SETS do
+	for name, box in set.layout.Meshes do
+		boxes[name], uploads[name] = box, set.meshes
+	end
+	for solid, names in set.layout.Solid or {} do
+		for _, name in string.split(names, " ") do
+			SOLID[name] = if solid == NONE then NONE else SHAPE[solid]
+		end
+	end
+	for area, layout in set.layout.Areas do
+		areas[area] = layout
+	end
+end
 
 -- Layout numbers are x right, y forward, z up. In Roblox, forward is -Z and up is Y.
 local function toRoblox(x, y, z)
@@ -44,19 +62,19 @@ end
 
 local function loadMesh(name)
 	local shape = SOLID[name] or SHAPE.PreciseConvexDecomposition
-	local box = Layout.Meshes[name]
+	local box = boxes[name]
 	local size = Vector3.new(box[4], box[6], box[5])
 	local part
 	for attempt = 1, 3 do
 		local ok, result = pcall(function()
-			return AssetService:CreateMeshPartAsync(Content.fromUri(Meshes.Pieces[name]), {
+			return AssetService:CreateMeshPartAsync(Content.fromUri(uploads[name].Pieces[name]), {
 				CollisionFidelity = if shape == NONE then SHAPE.Box else shape,
 				RenderFidelity = Enum.RenderFidelity.Precise,
 			})
 		end)
 		if ok then
 			part = result
-			part.TextureID = Meshes.Texture
+			part.TextureID = uploads[name].Texture
 			break
 		end
 		warn(`{name} did not load (try {attempt}): {result}`)
@@ -80,18 +98,19 @@ local function loadMesh(name)
 end
 
 local LAMP_GLASS = Vector3.new(0, 4.3, -1.2) -- from the middle of a street lamp
+local SEWER_LAMP_GLASS = Vector3.new(0, 9.6, 2.6) -- from the foot of the wall
 
 local function place(parts, name, folder, at, yaw, scale)
 	local source = parts[name]
 	if not source then
 		return
 	end
-	local box = Layout.Meshes[name]
+	local box = boxes[name]
 	local part = source:Clone()
 	part.Size = source.Size * scale
 	local home = CFrame.new(at) * CFrame.Angles(0, math.rad(yaw), 0)
 	part.CFrame = home * CFrame.new(toRoblox(box[1], box[2], box[3]) * scale) * TURN
-	if table.find(MOVES, name) or (table.find(FLOATS, name) and at.Y < WATER) then
+	if table.find(MOVES, name) or string.match(name, "^Sewer_Stream") or (table.find(FLOATS, name) and at.Y < WATER) then
 		part:SetAttribute("Home", home)
 		part:SetAttribute("Rest", part.CFrame)
 		part:AddTag("Moving")
@@ -100,6 +119,8 @@ local function place(parts, name, folder, at, yaw, scale)
 		Lights.addToLamp(part, LAMP_GLASS)
 	elseif name == "SewerEntrance" then
 		Lights.addToSewer(part)
+	elseif name == "Sewer_Lamp" then
+		Lights.addToSewerLamp(part, home * SEWER_LAMP_GLASS)
 	end
 	part.Parent = folder
 	return part
@@ -132,7 +153,7 @@ end
 
 -- Every transfer: where it is, where it leads, and where players arrive when they come out of it.
 Areas.Transfers = {}
-for area, layout in Layout.Areas do
+for area, layout in areas do
 	for _, transfer in layout.transfers do
 		local at = CFrame.new(Areas.point(area, transfer[1], transfer[2], transfer[3])) * CFrame.Angles(0, math.rad(transfer[4]), 0)
 		table.insert(Areas.Transfers, { area = area, to = transfer.to, at = at, arrive = at * CFrame.new(0, 3.5, IN_FRONT) * CFrame.Angles(0, math.pi, 0) })
@@ -145,7 +166,7 @@ Areas.Start = CFrame.new(Areas.point("Town", 0, -45, 3.5))
 -- Every monster: the loop it walks, and the line its fights happen on.
 function Areas.monsters()
 	local list = {}
-	for area, layout in Layout.Areas do
+	for area, layout in areas do
 		for _, monster in layout.monsters or {} do
 			local loop, line = {}, monster.fights
 			for i = 1, #monster.loop, 2 do
@@ -157,10 +178,42 @@ function Areas.monsters()
 	return list
 end
 
+-- The sidewalks where nobody can be attacked, as from and to corners.
+local safe = {}
+for area, layout in areas do
+	for _, walk in layout.safe or {} do
+		local a, b = Areas.point(area, walk[1], walk[2]), Areas.point(area, walk[3], walk[4])
+		table.insert(safe, { a:Min(b), a:Max(b) })
+	end
+end
+
+function Areas.isSafe(position)
+	for _, walk in safe do
+		if position.X >= walk[1].X and position.X <= walk[2].X and position.Z >= walk[1].Z and position.Z <= walk[2].Z then
+			return true
+		end
+	end
+	return false
+end
+
+-- Underground areas keep the same light all day. The Sky script finds them by the space they take up.
+local function markUnderground(area, layout, folder)
+	local low, high = Vector3.one * math.huge, Vector3.one * -math.huge
+	for _, floor in layout.floors do
+		local a, b = Areas.point(area, floor[1], floor[2]), Areas.point(area, floor[3], floor[4])
+		low, high = low:Min(a):Min(b), high:Max(a):Max(b)
+	end
+	folder:SetAttribute("UndergroundFrom", low - Vector3.new(50, 0, 50))
+	folder:SetAttribute("UndergroundTo", high + Vector3.new(50, 0, 50))
+	for _, shaft in layout.shafts do
+		Lights.addShaft(folder, Areas.point(area, shaft[1], shaft[2]), shaft[3])
+	end
+end
+
 -- Waits until everything is in the world.
 function Areas.build()
 	local parts, waiting = {}, 0
-	for name in Layout.Meshes do
+	for name in boxes do
 		waiting += 1
 		task.spawn(function()
 			parts[name] = loadMesh(name)
@@ -181,14 +234,15 @@ function Areas.build()
 	local all = Instance.new("Folder")
 	all.Name = "Areas"
 	all.Parent = workspace
-	for area, layout in Layout.Areas do
+	for area, layout in areas do
 		local folder = Instance.new("Folder")
 		folder.Name = area
 		for _, name in layout.ground do
 			local part = place(parts, name, folder, ORIGINS[area], 0, Vector3.one)
-			if part and name == "Town_Slime" then
+			local points = if name == "Town_Slime" then layout.flow else layout.flows and layout.flows[name]
+			if part and points then
 				local flow = {}
-				for i, point in layout.flow do
+				for i, point in points do
 					local at = Areas.point(area, point[1], point[2], point[3])
 					flow[i] = `{at.X},{at.Y},{at.Z}`
 				end
@@ -208,8 +262,14 @@ function Areas.build()
 		for _, floor in layout.floors do
 			addFloor(area, folder, floor)
 		end
+		for _, walk in layout.safe or {} do
+			addFloor(area, folder, { walk[1], walk[2], walk[3], walk[4], layout.safeHeight + 0.1 })
+		end
 		for _, wall in layout.walls do
 			addWall(area, folder, wall)
+		end
+		if layout.underground then
+			markUnderground(area, layout, folder)
 		end
 		folder.Parent = all
 		task.wait()

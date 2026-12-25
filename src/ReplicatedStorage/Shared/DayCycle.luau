@@ -46,6 +46,17 @@ NIGHTTIME.Lighting = { GeographicLatitude = 62, Brightness = 3, ColorShift_Top =
 NIGHTTIME.Atmosphere = { Density = 0.36, Offset = 0, Haze = 2.2, Glare = 0, Color = rgb(150, 160, 196), Decay = rgb(92, 84, 120) }
 NIGHTTIME.Clouds = { Cover = 0.7, Density = 0.65, Color = rgb(150, 152, 190) }
 
+-- Inside the sewer it is always this dark, with no sun or moon. Its lamps give most of the light.
+DayCycle.Underground = {
+	Lamps = 1,
+	Lighting = { ClockTime = 12, GeographicLatitude = 62, Brightness = 0, ColorShift_Top = rgb(0, 0, 0), Ambient = rgb(165, 172, 140), OutdoorAmbient = rgb(165, 172, 140), EnvironmentSpecularScale = 0, ShadowSoftness = 0.5 },
+	Atmosphere = { Density = 0.3, Offset = 0, Haze = 2.4, Glare = 0, Color = rgb(74, 86, 44), Decay = rgb(40, 48, 24) },
+	BloomEffect = { Intensity = 0.7, Size = 30, Threshold = 1.7 },
+	SunRaysEffect = { Intensity = 0, Spread = 0.8 },
+	ColorCorrectionEffect = { Saturation = 0.05, Contrast = 0.05, Brightness = 0.01, TintColor = rgb(246, 255, 226) },
+	Clouds = { Cover = 0.7, Density = 0.65, Color = rgb(60, 66, 50) },
+}
+
 -- When each look is reached (in seconds), and the hour then. Between two of them, everything changes evenly.
 local STEPS = {
 	{ 0, 8.6, SUNNY },

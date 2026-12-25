@@ -1,4 +1,4 @@
--- Makes the sea, fountain, sewer stream and lighthouse move. Only for looks, so it runs on each player's screen.
+-- Makes the sea, fountain, sewer water, dripping ooze and lighthouse move. Only for looks, so it runs on each player's screen.
 -- World/Areas tags the pieces that move. Home is where a piece was modeled from, and Rest is where it stands.
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -104,9 +104,12 @@ local function fountain(_, entry, home)
 end
 
 -- Bright patches ride the stream from the tunnel to the sea, and bubbles swell up and pop.
+-- The streams inside the sewer are wider, and use its own dirtier pieces.
 local function stream(part, entry)
 	local pieces = ReplicatedStorage:WaitForChild("MovingPieces")
-	local chip, bubble = pieces:WaitForChild("Slime_Chip"), pieces:WaitForChild("Slime_Bubble")
+	local inside = part.Name ~= "Town_Slime"
+	local kind, wide = if inside then "Sludge" else "Slime", if inside then 3 else 1
+	local chip, bubble = pieces:WaitForChild(kind .. "_Chip"), pieces:WaitForChild(kind .. "_Bubble")
 	local points, starts, long = {}, { 0 }, 0
 	for i, text in string.split(part:GetAttribute("Flow"), ";") do
 		local n = string.split(text, ",")
@@ -124,12 +127,16 @@ local function stream(part, entry)
 		end
 		return CFrame.lookAlong(points[i]:Lerp(points[i + 1], (studs - starts[i]) / (starts[i + 1] - starts[i])), points[i + 1] - points[i])
 	end
+	if inside then
+		entry.reach = long / 2 + 150
+	end
+	local chipCount, bubbleCount = if inside then math.ceil(long / 5) else 46, if inside then math.ceil(long / 12) else 20
 	local chips, bubbles = {}, {}
 	local random = Random.new(2)
-	for i = 1, 46 do
-		table.insert(chips, { copyOf(chip, entry, random:NextNumber(0.45, 1.05)), i / 46 * long, random:NextNumber(-1.5, 1.5), random:NextNumber(0, TAU) })
+	for i = 1, chipCount do
+		table.insert(chips, { copyOf(chip, entry, random:NextNumber(0.45, 1.05)), i / chipCount * long, random:NextNumber(-1.5, 1.5) * wide, random:NextNumber(0, TAU) })
 	end
-	for i = 1, 20 do
+	for i = 1, bubbleCount do
 		table.insert(bubbles, { copyOf(bubble, entry, random:NextNumber(0.7, 1.5)), random:NextNumber(), random:NextNumber(0.35, 0.6), i * 17 })
 	end
 	return function(t)
@@ -143,8 +150,20 @@ local function stream(part, entry)
 			-- Every bubble comes up somewhere else.
 			local spot = math.abs(math.sin(math.floor(turns) * 12.9 + one[4]) * 437.5) % 1
 			local rise = if k < 0.85 then -0.7 + 1.1 * math.sin(k / 0.85 * math.pi / 2) else -0.9
-			move(one[1], along((spot * 0.9 + 0.05) * long + k * 2) * CFrame.new(spot * 37 % 1 * 3.4 - 1.7, rise, 0))
+			move(one[1], along((spot * 0.9 + 0.05) * long + k * 2) * CFrame.new((spot * 37 % 1 * 3.4 - 1.7) * wide, rise, 0))
 		end
+	end
+end
+
+-- Now and then a fat drop falls from the ooze on the sewer's roof to the floor.
+local function drip(part, entry, home)
+	entry.reach = 180
+	local drop = copyOf(ReplicatedStorage:WaitForChild("MovingPieces"):WaitForChild("Sludge_Bubble"), entry, 0.9)
+	local late = (home.X * 0.37 + home.Z * 0.73) % 5
+	return function(t)
+		local seconds = (t + late) % 5
+		local fallen = if seconds < 2 then 6 + seconds / 4 else 6.5 + 60 * (seconds - 2) ^ 2
+		move(drop, home + Vector3.new(0, -math.min(fallen, 34), 0))
 	end
 end
 
@@ -173,8 +192,11 @@ end
 
 local KINDS = {
 	Town_Sea = sea, Street1_Sea = sea, Town_Foam1 = foam, Town_Foam2 = foam, Town_Slime = stream,
-	Sailboat = boat, Rowboat = boat, Buoy = boat, Fountain = fountain, Lighthouse_Lamp = lamp,
+	Sailboat = boat, Rowboat = boat, Buoy = boat, Fountain = fountain, Lighthouse_Lamp = lamp, Sewer_Drip = drip,
 }
+for i = 1, 10 do
+	KINDS["Sewer_Stream" .. i] = stream
+end
 
 local function remove(part)
 	local entry = moves[part]
